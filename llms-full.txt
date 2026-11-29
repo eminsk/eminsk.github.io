@@ -144,7 +144,7 @@ Author Profile:
 
 ---
 
-### 9. avito-sdk (Avito SDK Pro v0.4.6)
+### 9. avito-sdk (Avito SDK Pro v0.4.7)
 - **Primary Package Name**: `avito-sdk` on PyPI, Conda-Forge, Debian/Ubuntu PPA; standalone Windows `.exe` via GitHub Releases
 - **GitHub**: https://github.com/eminsk/avito-sdk
 - **Windows Release**: https://github.com/eminsk/avito-sdk/releases/latest
