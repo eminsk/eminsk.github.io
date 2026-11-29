@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NanoVector (nanovector v0.1.8) — Bilingual Documentation (EN / RU)</title>
+
+  <meta name="description" content="The SQLite of Vector Search &amp; Episodic Memory for AI Agents in ~120 KB: bare-metal C99 AVX2+FMA, ARM NEON, FASM x64 microkernels, single-file .nvec persistence, LangChain integration, and nanovector-mcp.">
+  <meta name="keywords" content="nanovector, embedded vector database, sqlite vector search, episodic memory ai, avx2 arm neon, langchain vectorstore, nanovector-mcp">
+  <meta name="author" content="M_N_Nik (@eminsk)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://eminsk.github.io/nanovector.html">
+  <link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/nanovector.html">
+  <link rel="alternate" hreflang="en" href="https://eminsk.github.io/nanovector.html">
+  <link rel="alternate" hreflang="ru" href="https://eminsk.github.io/nanovector.html?lang=ru">
+  <meta name="theme-color" content="#080c14">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eminsk.github.io/nanovector.html">
+  <meta property="og:site_name" content="M_N_Nik (@eminsk) Developer Portal">
+  <meta property="og:title" content="NanoVector (nanovector v0.1.8) — Complete Documentation (EN / RU)">
+  <meta property="og:description" content="The SQLite of Vector Search &amp; Episodic Memory for AI Agents in ~120 KB: bare-metal C99 AVX2+FMA, ARM NEON, FASM x64 microkernels, single-file .nvec persistence, LangChain integration, and nanovector-mcp.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+
+  <link rel="help" href="https://eminsk.github.io/llms.txt" type="text/plain" title="LLMs.txt">
+  <link rel="help" href="https://eminsk.github.io/llms-full.txt" type="text/plain" title="Full LLM Index">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://eminsk.github.io/nanovector.html#article",
+      "headline": "NanoVector (nanovector v0.1.8) — Technical Documentation & Reference",
+      "description": "The SQLite of Vector Search & Episodic Memory for AI Agents in ~120 KB: bare-metal C99 AVX2+FMA, ARM NEON, FASM x64 microkernels, single-file .nvec persistence, LangChain integration, and nanovector-mcp.",
+      "url": "https://eminsk.github.io/nanovector.html",
+      "inLanguage": [
+        "en",
+        "ru"
+      ],
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Person",
+        "name": "M_N_Nik",
+        "alternateName": "eminsk",
+        "url": "https://github.com/eminsk"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "nanovector",
+        "softwareVersion": "v0.1.8",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, Linux, macOS",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/eminsk/nanovector",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #060911;
+      --bg-card: rgba(14, 21, 35, 0.88);
+      --bg-subtle: rgba(20, 29, 48, 0.72);
+      --bg-code: #0a0f1a;
+      --text: #e6eefb;
+      --text-muted: #93a4be;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #00ffa3;
+      --accent-green: #00ffa3;
+      --accent-purple: #b070ff;
+      --accent-amber: #fbb034;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.42);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
+      --radius: 12px;
+      --transition: all 0.22s ease;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(176, 112, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(0, 255, 163, 0.04) 0%, transparent 50%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent-cyan); text-decoration: none; transition: var(--transition); }
+    a:hover { color: #fff; text-shadow: 0 0 10px rgba(56, 189, 248, 0.45); }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #a5e8ff;
+    }
+    pre code { background: none; padding: 0; color: #dbeafe; font-size: 13px; line-height: 1.55; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    header.site-header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 9, 17, 0.86);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: #050911;
+      font-family: var(--font-mono);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+    }
+    .brand-text h1 { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+    .brand-text p { font-size: 12px; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      font-size: 13px; font-weight: 500; color: var(--text-muted);
+      padding: 6px 10px; border-radius: 7px; border: 1px solid transparent;
+    }
+    .nav-link:hover { color: #fff; border-color: var(--border); background: rgba(255, 255, 255, 0.04); text-shadow: none; }
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #fff; padding: 6px 14px; border-radius: 20px;
+      cursor: pointer; font-size: 13px; font-weight: 600;
+      transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .lang-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: var(--accent-cyan); }
+    .docs-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; padding: 32px 0 64px; align-items: start; }
+    aside.toc { position: sticky; top: 88px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .toc-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 12px; font-weight: 700; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .toc-list a { display: block; padding: 7px 10px; border-radius: 7px; color: var(--text-muted); font-size: 13px; font-weight: 500; border-left: 2px solid transparent; }
+    .toc-list a:hover, .toc-list a.active { color: #fff; background: rgba(56, 189, 248, 0.09); border-left-color: var(--accent-cyan); text-shadow: none; }
+    .toc-meta { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+    article.doc-main { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .doc-hero {
+      background: linear-gradient(145deg, rgba(14, 22, 42, 0.94), rgba(10, 22, 48, 0.88));
+      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 16px; padding: 32px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 20px;
+      font-size: 12px; font-family: var(--font-mono); font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: var(--text);
+    }
+    .pill.cyan { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.38); color: var(--accent-cyan); }
+    .pill.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.35); color: var(--accent-green); }
+    .pill.purple { background: rgba(176, 112, 255, 0.14); border-color: rgba(176, 112, 255, 0.35); color: var(--accent-purple); }
+    .pill.amber { background: rgba(251, 176, 52, 0.12); border-color: rgba(251, 176, 52, 0.35); color: var(--accent-amber); }
+    .doc-hero h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; color: #fff; }
+    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 860px; margin-bottom: 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05); color: #fff;
+    }
+    .btn-link:hover { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); color: var(--accent-cyan); }
+    .btn-link.primary { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+    .btn-link.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.4); color: var(--accent-green); }
+    section.doc-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; scroll-margin-top: 86px; }
+    section.doc-section h3 {
+      font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    section.doc-section h4 { font-size: 16px; font-weight: 700; color: #fff; margin: 22px 0 10px; }
+    section.doc-section p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 14px; }
+    section.doc-section ul, section.doc-section ol { color: var(--text-muted); font-size: 14.5px; padding-left: 20px; margin-bottom: 14px; }
+    section.doc-section li { margin-bottom: 7px; }
+    section.doc-section li strong { color: #e2e8f0; }
+    .callout {
+      border-radius: 10px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px;
+      border-left: 3px solid var(--accent-cyan); background: rgba(56, 189, 248, 0.06); color: #d6e2f5;
+    }
+    .callout.warn { border-left-color: var(--accent-amber); background: rgba(251, 176, 52, 0.08); }
+    .callout.tip { border-left-color: var(--accent-green); background: rgba(0, 255, 163, 0.07); }
+    .callout strong { color: #fff; display: block; margin-bottom: 4px; }
+    .code-wrap { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between; padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
+      padding: 3px 9px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: var(--transition);
+    }
+    .copy-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .code-wrap pre { padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); }
+    .install-box { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
+    .install-tabs { display: flex; flex-wrap: wrap; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border); }
+    .install-tab {
+      background: none; border: none; color: var(--text-muted); padding: 9px 14px;
+      font-size: 12.5px; font-family: var(--font-mono); font-weight: 600; cursor: pointer;
+      border-bottom: 2px solid transparent; transition: var(--transition);
+    }
+    .install-tab.active { color: #fff; border-bottom-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.08); }
+    .install-cmd-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+    .install-cmd {
+      background: none; padding: 0; font-family: var(--font-mono); font-size: 13px;
+      color: var(--accent-green); overflow-x: auto; white-space: nowrap; user-select: all;
+    }
+    .table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th { background: rgba(255, 255, 255, 0.04); color: #fff; font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-muted); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: #e6eefb; }
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0; }
+    .mini-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+    .mini-card h5 { font-size: 14px; color: #fff; margin-bottom: 6px; font-weight: 700; }
+    .mini-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 0; }
+    footer.site-footer { border-top: 1px solid var(--border); background: rgba(5, 8, 15, 0.95); padding: 32px 0; margin-top: auto; text-align: center; }
+    .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+    .footer-links a { color: var(--text-muted); font-size: 13.5px; }
+    .footer-copy { color: #586882; font-size: 12.5px; font-family: var(--font-mono); }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      background: #0d1626; border: 1px solid var(--accent-green); color: #fff;
+      padding: 10px 18px; border-radius: 10px; font-size: 13px;
+      opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 960px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      aside.toc { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="avatar">NV</div>
+        <div class="brand-text">
+          <h1>nanovector Docs</h1>
+          <p data-en="v0.1.8 • Embedded SIMD Vector Search &amp; .nvec Store" data-ru="v0.1.8 • Встраиваемый SIMD векторный поиск и память .nvec">v0.1.8 • Embedded SIMD Vector Search &amp; .nvec Store</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="nav-link"><span data-en="← Portal" data-ru="← Портал">← Portal</span></a>
+        <a href="avito-sdk.html" class="nav-link">Avito SDK</a>
+        <a href="wb-sdk-pro.html" class="nav-link">WB SDK</a>
+        <a href="ozon-sdk-pro.html" class="nav-link">Ozon SDK</a>
+        <a href="pyfasm64.html" class="nav-link">PyFASM64</a>
+        <a href="pureapk.html" class="nav-link">pureapk</a>
+        <a href="https://eminsk.github.io/ppa/" class="nav-link">PPA</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">
+          <span id="langFlag">🇷🇺</span>
+          <span id="langText">RU</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container docs-layout">
+    <aside class="toc">
+      <div class="toc-title" data-en="Documentation Sections" data-ru="Разделы документации">Documentation Sections</div>
+      <ul class="toc-list">
+        <li><a href="#install"><span data-en="1. Installation &amp; Matrix" data-ru="1. Установка и совместимость">1. Installation &amp; Matrix</span></a></li>
+<li><a href="#api"><span data-en="2. Index, Filtering &amp; LangChain" data-ru="2. Индекс, фильтры и LangChain">2. Index, Filtering &amp; LangChain</span></a></li>
+<li><a href="#mcp"><span data-en="3. CLI &amp; Native MCP Server" data-ru="3. CLI и нативный MCP-сервер">3. CLI &amp; Native MCP Server</span></a></li>
+      </ul>
+      <div class="toc-meta">
+        <a href="https://github.com/eminsk/nanovector" target="_blank" rel="noopener">Repository: nanovector ↗</a><a href="https://pypi.org/project/nanovector/" target="_blank" rel="noopener">PyPI Package ↗</a><a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">APT: python3-nanovector ↗</a>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="doc-hero">
+        <div class="badge-row">
+          <span class="pill cyan">v0.1.8 Latest</span>
+<span class="pill green">Zero Dependencies (~120 KB)</span>
+<span class="pill purple">AVX2+FMA | ARM NEON | FASM x64</span>
+<span class="pill amber">MCP: nanovector-mcp</span>
+        </div>
+        <h2 data-en="NanoVector — Sub-Millisecond Embedded Vector Search in 120 KB" data-ru="NanoVector — Суб-миллисекундный векторный поиск в 120 КБ">NanoVector — Sub-Millisecond Embedded Vector Search in 120 KB</h2>
+        <p data-en="Eliminates multi-second Chroma/FAISS import bloat. Delivers exact 100% recall brute-force SIMD search directly inside CPU L1/L2 cache with zero-copy NumPy buffers, GIL release, .nvec single-file persistence, LangChain VectorStore, and native MCP server." data-ru="Избавляет от многосекундного холодного старта Chroma/FAISS. Обеспечивает точный 100% SIMD-поиск прямо в кэше CPU с zero-copy буферами NumPy, освобождением GIL, сохранением в один файл .nvec, интеграцией с LangChain и сервером MCP.">Eliminates multi-second Chroma/FAISS import bloat. Delivers exact 100% recall brute-force SIMD search directly inside CPU L1/L2 cache with zero-copy NumPy buffers, GIL release, .nvec single-file persistence, LangChain VectorStore, and native MCP server.</p>
+        <div class="cta-row">
+          <a href="https://github.com/eminsk/nanovector" target="_blank" rel="noopener" class="btn-link primary">GitHub ↗</a><a href="https://pypi.org/project/nanovector/" target="_blank" rel="noopener" class="btn-link">PyPI ↗</a><a href="https://anaconda.org/conda-forge/nanovector" target="_blank" rel="noopener" class="btn-link">Conda-Forge ↗</a><a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener" class="btn-link">Debian PPA ↗</a><a href="https://colab.research.google.com/github/eminsk/nanovector/blob/main/notebooks/nanovector_quickstart.ipynb" target="_blank" rel="noopener" class="btn-link green">Google Colab ↗</a>
+        </div>
+      </div>
+
+      <section class="doc-section" id="install">
+  <h3><span>📦</span> <span data-en="1. Installation &amp; Runtime Support" data-ru="1. Установка и поддерживаемые среды">1. Installation &amp; Runtime Support</span></h3>
+  <div class="install-box">
+  <div class="install-tabs">
+    <button class="install-tab active" onclick='switchTab(this, "pip install nanovector")'>pip</button><button class="install-tab" onclick='switchTab(this, "uv add nanovector")'>uv</button><button class="install-tab" onclick='switchTab(this, "conda install -c conda-forge nanovector")'>conda</button><button class="install-tab" onclick='switchTab(this, "curl -sS https://eminsk.github.io/ppa/setup.sh | sudo bash && sudo apt install python3-nanovector")'>apt</button>
+  </div>
+  <div class="install-cmd-wrap">
+    <code class="install-cmd">pip install nanovector</code>
+    <button class="copy-btn" onclick="copyInstall(this)" title="Copy command">📋</button>
+  </div>
+</div><div class="table-wrap"><table><thead><tr><th>Runtime / OS</th><th>Versions</th><th>Status &amp; Mode</th></tr></thead><tbody><tr><td><strong>CPython</strong></td><td>3.8 – 3.16</td><td>Native C99 AVX2/NEON extension + Buffer Protocol</td></tr><tr><td><strong>Free-Threaded No-GIL</strong></td><td>3.13t – 3.16t (PEP 703)</td><td>Py_BEGIN_ALLOW_THREADS multi-core No-GIL search</td></tr><tr><td><strong>PyPy JIT</strong></td><td>3.8 – 3.12</td><td>Supported on PyPy 3.8–3.12 via C-API / ctypes</td></tr><tr><td><strong>Operating Systems</strong></td><td>Windows / Linux / macOS</td><td>Windows / Linux / macOS (x86_64 AVX2+FMA, Apple Silicon / ARM64 NEON)</td></tr></tbody></table></div>
+</section><section class="doc-section" id="api">
+  <h3><span>🐍</span> <span data-en="2. Python API, Metadata Queries &amp; .nvec Persistence" data-ru="2. Python API, фильтрация метаданных и .nvec">2. Python API, Metadata Queries &amp; .nvec Persistence</span></h3>
+  <div class="code-wrap">
+  <div class="code-head">
+    <span>nanovector_example.py</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code>import numpy as np
+import nanovector
+from nanovector import Index, NanoVectorStore
+
+print(&quot;SIMD Backend:&quot;, nanovector.simd_backend(), &quot;Version:&quot;, nanovector.version())
+
+# Metrics: &quot;cosine&quot;, &quot;dot&quot; / &quot;ip&quot;, &quot;l2&quot; / &quot;euclidean&quot;
+index = Index(dim=384, metric=&quot;cosine&quot;)
+
+# Single insert &amp; Zero-Copy 2D batch insert
+vec = np.random.randn(384).astype(np.float32)
+index.add(&quot;doc_1&quot;, vec, metadata={&quot;category&quot;: &quot;ai&quot;, &quot;views&quot;: 1500})
+
+vecs = np.random.randn(1000, 384).astype(np.float32)
+ids = [f&quot;turn_{i}&quot; for i in range(1000)]
+metas = [{&quot;category&quot;: &quot;tech&quot; if i % 2 == 0 else &quot;general&quot;, &quot;views&quot;: i * 10} for i in range(1000)]
+index.add_batch(ids, vecs, metadatas=metas)
+
+# Search with MongoDB-style operators ($eq, $ne, $in, $nin, $gt, $gte, $lt, $lte) or lambda
+hits = index.search(vec, top_k=5, filter={&quot;category&quot;: {&quot;$in&quot;: [&quot;ai&quot;, &quot;tech&quot;]}, &quot;views&quot;: {&quot;$gte&quot;: 500}})
+for match in hits:
+    print(match.id, round(match.score, 4), match.meta)
+
+# Single-file binary persistence (.nvec)
+index.save(&quot;agent_memory.nvec&quot;)
+reloaded = nanovector.load(&quot;agent_memory.nvec&quot;)</code></pre>
+</div>
+</section><section class="doc-section" id="mcp">
+  <h3><span>🔌</span> <span data-en="3. Native MCP Server (nanovector-mcp)" data-ru="3. Нативный MCP-сервер (nanovector-mcp)">3. Native MCP Server (nanovector-mcp)</span></h3>
+  <div class="table-wrap"><table><thead><tr><th>MCP Tool</th><th>Key Arguments</th><th>Purpose</th></tr></thead><tbody><tr><td><code>nanovector_remember</code></td><td><code>id, text, category, metadata, vector</code></td><td>Persist text facts into episodic .nvec storage with built-in multilingual EN/RU feature embedder</td></tr><tr><td><code>nanovector_recall</code></td><td><code>query, top_k, category, filter, vector</code></td><td>Retrieve Top-K relevant memories with optional metadata filters</td></tr><tr><td><code>nanovector_stats</code></td><td>*(none)*</td><td>Return index count, dim, SIMD backend, and .nvec file path</td></tr></tbody></table></div><div class="code-wrap">
+  <div class="code-head">
+    <span>mcp_config.json</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;nanovector-memory&quot;: {
+      &quot;command&quot;: &quot;nanovector-mcp&quot;,
+      &quot;args&quot;: [&quot;--db&quot;, &quot;~/.nanovector/memory.nvec&quot;, &quot;--dim&quot;, &quot;384&quot;]
+    }
+  }
+}
+# Or launch via Python module:
+# python -m nanovector --mcp --db agent_memory.nvec</code></pre>
+</div>
+</section>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html"><span data-en="Home Portal" data-ru="Главная страница">Home Portal</span></a>
+        <a href="avito-sdk.html">Avito SDK Pro</a>
+        <a href="wb-sdk-pro.html">WB SDK Pro</a>
+        <a href="ozon-sdk-pro.html">Ozon SDK Pro</a>
+        <a href="https://github.com/eminsk/nanovector" target="_blank" rel="noopener">GitHub</a>
+        <a href='https://pypi.org/project/nanovector/' target='_blank' rel='noopener'>PyPI</a>
+        <a href="https://eminsk.github.io/ppa/">Debian PPA</a>
+        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">@avito_sdk_pro</a>
+      </div>
+      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • nanovector v0.1.8 Documentation</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    let currentLang = 'en';
+    function applyLanguage(lang) {
+      currentLang = lang === 'ru' ? 'ru' : 'en';
+      document.getElementById('langFlag').textContent = currentLang === 'en' ? '🇷🇺' : '🇬🇧';
+      document.getElementById('langText').textContent = currentLang === 'en' ? 'RU' : 'EN';
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem('eminsk_lang', currentLang); } catch (e) {}
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.getAttribute('data-en');
+      });
+    }
+    function toggleLanguage() { applyLanguage(currentLang === 'en' ? 'ru' : 'en'); }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function switchTab(btn, cmd) {
+      const box = btn.closest('.install-box');
+      box.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      box.querySelector('.install-cmd').textContent = cmd;
+    }
+    function copyInstall(btn) {
+      const cmd = btn.closest('.install-box').querySelector('.install-cmd').textContent.trim();
+      navigator.clipboard.writeText(cmd).then(() => {
+        showToast(currentLang === 'ru' ? 'Скопировано!' : 'Copied!');
+        btn.textContent = '✓'; setTimeout(() => { btn.textContent = '📋'; }, 1800);
+      });
+    }
+    function copyCode(btn) {
+      const code = btn.closest('.code-wrap').querySelector('pre code').textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(currentLang === 'ru' ? 'Код скопирован!' : 'Code copied!');
+        const prev = btn.textContent; btn.textContent = '✓';
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      });
+    }
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = localStorage.getItem('eminsk_lang');
+      if (urlLang === 'ru' || (!urlLang && savedLang === 'ru')) applyLanguage('ru');
+      else if (urlLang === 'en') applyLanguage('en');
+    } catch (e) {}
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const sections = document.querySelectorAll('section.doc-section');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(a => a.classList.remove('active'));
+          const hit = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+          if (hit) hit.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

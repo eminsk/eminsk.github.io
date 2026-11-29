@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FASM Modern SDK (v1.73.36 + fasmg) — Bilingual Documentation (EN / RU)</title>
+
+  <meta name="description" content="Next-generation modular platform &amp; extended standard library for Flat Assembler (FASM 1.73.36 &amp; fasmg) across Windows, Linux, and macOS: Fluent Dark UI, HTTPS/TLS WinINet stack, zero-allocation JSON parser, and FNV-1a data structures.">
+  <meta name="keywords" content="fasm modern sdk, flat assembler win64 ui, ui_fluent.inc, net_https.inc, json_fast.inc, fasmg, pyfasm64">
+  <meta name="author" content="M_N_Nik (@eminsk)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://eminsk.github.io/fasm-modern-sdk.html">
+  <link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/fasm-modern-sdk.html">
+  <link rel="alternate" hreflang="en" href="https://eminsk.github.io/fasm-modern-sdk.html">
+  <link rel="alternate" hreflang="ru" href="https://eminsk.github.io/fasm-modern-sdk.html?lang=ru">
+  <meta name="theme-color" content="#080c14">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eminsk.github.io/fasm-modern-sdk.html">
+  <meta property="og:site_name" content="M_N_Nik (@eminsk) Developer Portal">
+  <meta property="og:title" content="FASM Modern SDK (v1.73.36 + fasmg) — Complete Documentation (EN / RU)">
+  <meta property="og:description" content="Next-generation modular platform &amp; extended standard library for Flat Assembler (FASM 1.73.36 &amp; fasmg) across Windows, Linux, and macOS: Fluent Dark UI, HTTPS/TLS WinINet stack, zero-allocation JSON parser, and FNV-1a data structures.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+
+  <link rel="help" href="https://eminsk.github.io/llms.txt" type="text/plain" title="LLMs.txt">
+  <link rel="help" href="https://eminsk.github.io/llms-full.txt" type="text/plain" title="Full LLM Index">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://eminsk.github.io/fasm-modern-sdk.html#article",
+      "headline": "FASM Modern SDK (v1.73.36 + fasmg) — Technical Documentation & Reference",
+      "description": "Next-generation modular platform & extended standard library for Flat Assembler (FASM 1.73.36 & fasmg) across Windows, Linux, and macOS: Fluent Dark UI, HTTPS/TLS WinINet stack, zero-allocation JSON parser, and FNV-1a data structures.",
+      "url": "https://eminsk.github.io/fasm-modern-sdk.html",
+      "inLanguage": [
+        "en",
+        "ru"
+      ],
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Person",
+        "name": "M_N_Nik",
+        "alternateName": "eminsk",
+        "url": "https://github.com/eminsk"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "fasm-modern-sdk",
+        "softwareVersion": "v1.73.36",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, Linux, macOS",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/eminsk/fasm-modern-sdk",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #060911;
+      --bg-card: rgba(14, 21, 35, 0.88);
+      --bg-subtle: rgba(20, 29, 48, 0.72);
+      --bg-code: #0a0f1a;
+      --text: #e6eefb;
+      --text-muted: #93a4be;
+      --accent-cyan: #fb923c;
+      --accent-blue: #38bdf8;
+      --accent-green: #00ffa3;
+      --accent-purple: #b070ff;
+      --accent-amber: #fbb034;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.42);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
+      --radius: 12px;
+      --transition: all 0.22s ease;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(176, 112, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(0, 255, 163, 0.04) 0%, transparent 50%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent-cyan); text-decoration: none; transition: var(--transition); }
+    a:hover { color: #fff; text-shadow: 0 0 10px rgba(56, 189, 248, 0.45); }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #a5e8ff;
+    }
+    pre code { background: none; padding: 0; color: #dbeafe; font-size: 13px; line-height: 1.55; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    header.site-header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 9, 17, 0.86);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: #050911;
+      font-family: var(--font-mono);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+    }
+    .brand-text h1 { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+    .brand-text p { font-size: 12px; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      font-size: 13px; font-weight: 500; color: var(--text-muted);
+      padding: 6px 10px; border-radius: 7px; border: 1px solid transparent;
+    }
+    .nav-link:hover { color: #fff; border-color: var(--border); background: rgba(255, 255, 255, 0.04); text-shadow: none; }
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #fff; padding: 6px 14px; border-radius: 20px;
+      cursor: pointer; font-size: 13px; font-weight: 600;
+      transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .lang-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: var(--accent-cyan); }
+    .docs-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; padding: 32px 0 64px; align-items: start; }
+    aside.toc { position: sticky; top: 88px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .toc-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 12px; font-weight: 700; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .toc-list a { display: block; padding: 7px 10px; border-radius: 7px; color: var(--text-muted); font-size: 13px; font-weight: 500; border-left: 2px solid transparent; }
+    .toc-list a:hover, .toc-list a.active { color: #fff; background: rgba(56, 189, 248, 0.09); border-left-color: var(--accent-cyan); text-shadow: none; }
+    .toc-meta { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+    article.doc-main { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .doc-hero {
+      background: linear-gradient(145deg, rgba(14, 22, 42, 0.94), rgba(10, 22, 48, 0.88));
+      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 16px; padding: 32px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 20px;
+      font-size: 12px; font-family: var(--font-mono); font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: var(--text);
+    }
+    .pill.cyan { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.38); color: var(--accent-cyan); }
+    .pill.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.35); color: var(--accent-green); }
+    .pill.purple { background: rgba(176, 112, 255, 0.14); border-color: rgba(176, 112, 255, 0.35); color: var(--accent-purple); }
+    .pill.amber { background: rgba(251, 176, 52, 0.12); border-color: rgba(251, 176, 52, 0.35); color: var(--accent-amber); }
+    .doc-hero h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; color: #fff; }
+    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 860px; margin-bottom: 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05); color: #fff;
+    }
+    .btn-link:hover { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); color: var(--accent-cyan); }
+    .btn-link.primary { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+    .btn-link.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.4); color: var(--accent-green); }
+    section.doc-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; scroll-margin-top: 86px; }
+    section.doc-section h3 {
+      font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    section.doc-section h4 { font-size: 16px; font-weight: 700; color: #fff; margin: 22px 0 10px; }
+    section.doc-section p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 14px; }
+    section.doc-section ul, section.doc-section ol { color: var(--text-muted); font-size: 14.5px; padding-left: 20px; margin-bottom: 14px; }
+    section.doc-section li { margin-bottom: 7px; }
+    section.doc-section li strong { color: #e2e8f0; }
+    .callout {
+      border-radius: 10px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px;
+      border-left: 3px solid var(--accent-cyan); background: rgba(56, 189, 248, 0.06); color: #d6e2f5;
+    }
+    .callout.warn { border-left-color: var(--accent-amber); background: rgba(251, 176, 52, 0.08); }
+    .callout.tip { border-left-color: var(--accent-green); background: rgba(0, 255, 163, 0.07); }
+    .callout strong { color: #fff; display: block; margin-bottom: 4px; }
+    .code-wrap { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between; padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
+      padding: 3px 9px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: var(--transition);
+    }
+    .copy-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .code-wrap pre { padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); }
+    .install-box { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
+    .install-tabs { display: flex; flex-wrap: wrap; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border); }
+    .install-tab {
+      background: none; border: none; color: var(--text-muted); padding: 9px 14px;
+      font-size: 12.5px; font-family: var(--font-mono); font-weight: 600; cursor: pointer;
+      border-bottom: 2px solid transparent; transition: var(--transition);
+    }
+    .install-tab.active { color: #fff; border-bottom-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.08); }
+    .install-cmd-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+    .install-cmd {
+      background: none; padding: 0; font-family: var(--font-mono); font-size: 13px;
+      color: var(--accent-green); overflow-x: auto; white-space: nowrap; user-select: all;
+    }
+    .table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th { background: rgba(255, 255, 255, 0.04); color: #fff; font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-muted); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: #e6eefb; }
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0; }
+    .mini-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+    .mini-card h5 { font-size: 14px; color: #fff; margin-bottom: 6px; font-weight: 700; }
+    .mini-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 0; }
+    footer.site-footer { border-top: 1px solid var(--border); background: rgba(5, 8, 15, 0.95); padding: 32px 0; margin-top: auto; text-align: center; }
+    .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+    .footer-links a { color: var(--text-muted); font-size: 13.5px; }
+    .footer-copy { color: #586882; font-size: 12.5px; font-family: var(--font-mono); }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      background: #0d1626; border: 1px solid var(--accent-green); color: #fff;
+      padding: 10px 18px; border-radius: 10px; font-size: 13px;
+      opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 960px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      aside.toc { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="avatar">FM</div>
+        <div class="brand-text">
+          <h1>fasm-modern-sdk Docs</h1>
+          <p data-en="v1.73.36 • Modern Standard Library &amp; Toolchain for Flat Assembler" data-ru="v1.73.36 • Современный SDK и стандартная библиотека для FASM">v1.73.36 • Modern Standard Library &amp; Toolchain for Flat Assembler</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="nav-link"><span data-en="← Portal" data-ru="← Портал">← Portal</span></a>
+        <a href="avito-sdk.html" class="nav-link">Avito SDK</a>
+        <a href="wb-sdk-pro.html" class="nav-link">WB SDK</a>
+        <a href="ozon-sdk-pro.html" class="nav-link">Ozon SDK</a>
+        <a href="pyfasm64.html" class="nav-link">PyFASM64</a>
+        <a href="pureapk.html" class="nav-link">pureapk</a>
+        <a href="https://eminsk.github.io/ppa/" class="nav-link">PPA</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">
+          <span id="langFlag">🇷🇺</span>
+          <span id="langText">RU</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container docs-layout">
+    <aside class="toc">
+      <div class="toc-title" data-en="Documentation Sections" data-ru="Разделы документации">Documentation Sections</div>
+      <ul class="toc-list">
+        <li><a href="#modules"><span data-en="1. SDK Include Library" data-ru="1. Модули SDK (include/)">1. SDK Include Library</span></a></li>
+<li><a href="#quickstart"><span data-en="2. Self-Compilation &amp; Examples" data-ru="2. Самокомпиляция и примеры">2. Self-Compilation &amp; Examples</span></a></li>
+      </ul>
+      <div class="toc-meta">
+        <a href="https://github.com/eminsk/fasm-modern-sdk" target="_blank" rel="noopener">Repository: fasm-modern-sdk ↗</a>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="doc-hero">
+        <div class="badge-row">
+          <span class="pill amber">FASM v1.73.36 + fasmg</span>
+<span class="pill green">Self-Compiling (0.1s)</span>
+<span class="pill cyan">Fluent Dark UI • TLS • JSON</span>
+<span class="pill purple">Backend for PyFASM64</span>
+        </div>
+        <h2 data-en="FASM Modern SDK — Extended Standard Library for Flat Assembler" data-ru="FASM Modern SDK — Расширенная стандартная библиотека Flat Assembler">FASM Modern SDK — Extended Standard Library for Flat Assembler</h2>
+        <p data-en="Elevates Flat Assembler (FASM 1.73.36 &amp; FASM 2 fasmg) into a zero-CRT native application platform: hardware-dark Fluent UI controls, WinINet TLS 1.2/1.3 HTTPS client with gzip/deflate decoding, zero-allocation JSON extraction, O(1) FNV-1a dictionaries, and pre-configured backend support for PyFASM64." data-ru="Превращает Flat Assembler (FASM 1.73.36 и fasmg) в платформу для современных нативных приложений без CRT: Fluent Dark UI контролы, HTTPS/TLS клиент (gzip/deflate), парсер JSON без аллокаций, хэш-таблицы FNV-1a за O(1) и нативный бэкенд для PyFASM64.">Elevates Flat Assembler (FASM 1.73.36 &amp; FASM 2 fasmg) into a zero-CRT native application platform: hardware-dark Fluent UI controls, WinINet TLS 1.2/1.3 HTTPS client with gzip/deflate decoding, zero-allocation JSON extraction, O(1) FNV-1a dictionaries, and pre-configured backend support for PyFASM64.</p>
+        <div class="cta-row">
+          <a href="https://github.com/eminsk/fasm-modern-sdk" target="_blank" rel="noopener" class="btn-link primary">GitHub ↗</a>
+        </div>
+      </div>
+
+      <section class="doc-section" id="modules">
+  <h3><span>🧩</span> <span data-en="1. Extended Standard Library Modules (include/)" data-ru="1. Модули стандартной библиотеки (include/)">1. Extended Standard Library Modules (include/)</span></h3>
+  <div class="table-wrap"><table><thead><tr><th>Header Module</th><th>Capabilities</th></tr></thead><tbody><tr><td><code>include/ui_fluent.inc</code></td><td>Windows 10/11 Dark Mode (DwmSetWindowAttribute), rounded owner-draw buttons, Pill Tabs, rich list cards, copyable code blocks</td></tr><tr><td><code>include/net_https.inc</code></td><td>Direct WinINet HTTPS/TLS 1.2–1.3 client with automatic gzip & deflate decompression</td></tr><tr><td><code>include/json_fast.inc</code></td><td>Zero-allocation <code>JsonGetStr</code> / <code>JsonGetInt</code> JSON query primitives & HTML/string unescaping</td></tr><tr><td><code>include/data_structures.inc</code></td><td>64-bit FNV-1a hash tables (O(1) dict get/set/delete), dynamic vectors, vectorized string helpers</td></tr><tr><td><code>include/syntax_color.inc</code></td><td>Real-time syntax highlighting engine for Python, C++, Rust, JS snippets</td></tr><tr><td><code>include/core/</code> &amp; <code>include/fasmg/</code></td><td>Cross-platform Win64/Linux/macOS equates, structs, macros, and CALM headers</td></tr></tbody></table></div>
+</section><section class="doc-section" id="quickstart">
+  <h3><span>⚡</span> <span data-en="2. Self-Compiling Toolchain &amp; Reference Apps" data-ru="2. Самокомпиляция тулчейна и эталонные приложения">2. Self-Compiling Toolchain &amp; Reference Apps</span></h3>
+  <div class="install-box">
+  <div class="install-tabs">
+    <button class="install-tab active" onclick='switchTab(this, "git clone https://github.com/eminsk/fasm-modern-sdk.git && cd fasm-modern-sdk")'>git clone</button><button class="install-tab" onclick='switchTab(this, "build.bat")'>win build</button><button class="install-tab" onclick='switchTab(this, "./build.sh")'>unix build</button>
+  </div>
+  <div class="install-cmd-wrap">
+    <code class="install-cmd">git clone https://github.com/eminsk/fasm-modern-sdk.git &amp;&amp; cd fasm-modern-sdk</code>
+    <button class="copy-btn" onclick="copyInstall(this)" title="Copy command">📋</button>
+  </div>
+</div><div class="code-wrap">
+  <div class="code-head">
+    <span>Using SDK headers in FASM Win64</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code>format PE64 GUI 5.0
+entry start
+
+include &#x27;win64a.inc&#x27;
+include &#x27;ui_fluent.inc&#x27;
+include &#x27;net_https.inc&#x27;
+include &#x27;json_fast.inc&#x27;
+include &#x27;data_structures.inc&#x27;
+
+; Pre-built cross-platform compiler binaries in bin/:
+;   fasm.exe, fasm.linux, fasm.darwin, fasmg.exe, fasmg.x64
+; Reference examples in examples/:
+;   MinimalFluentApp (~3 KB pure FASM)
+;   StackOverflowSearchPro (~189 KB zero-CRT desktop client)</code></pre>
+</div>
+</section>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html"><span data-en="Home Portal" data-ru="Главная страница">Home Portal</span></a>
+        <a href="avito-sdk.html">Avito SDK Pro</a>
+        <a href="wb-sdk-pro.html">WB SDK Pro</a>
+        <a href="ozon-sdk-pro.html">Ozon SDK Pro</a>
+        <a href="https://github.com/eminsk/fasm-modern-sdk" target="_blank" rel="noopener">GitHub</a>
+        
+        <a href="https://eminsk.github.io/ppa/">Debian PPA</a>
+        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">@avito_sdk_pro</a>
+      </div>
+      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • fasm-modern-sdk v1.73.36 Documentation</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    let currentLang = 'en';
+    function applyLanguage(lang) {
+      currentLang = lang === 'ru' ? 'ru' : 'en';
+      document.getElementById('langFlag').textContent = currentLang === 'en' ? '🇷🇺' : '🇬🇧';
+      document.getElementById('langText').textContent = currentLang === 'en' ? 'RU' : 'EN';
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem('eminsk_lang', currentLang); } catch (e) {}
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.getAttribute('data-en');
+      });
+    }
+    function toggleLanguage() { applyLanguage(currentLang === 'en' ? 'ru' : 'en'); }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function switchTab(btn, cmd) {
+      const box = btn.closest('.install-box');
+      box.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      box.querySelector('.install-cmd').textContent = cmd;
+    }
+    function copyInstall(btn) {
+      const cmd = btn.closest('.install-box').querySelector('.install-cmd').textContent.trim();
+      navigator.clipboard.writeText(cmd).then(() => {
+        showToast(currentLang === 'ru' ? 'Скопировано!' : 'Copied!');
+        btn.textContent = '✓'; setTimeout(() => { btn.textContent = '📋'; }, 1800);
+      });
+    }
+    function copyCode(btn) {
+      const code = btn.closest('.code-wrap').querySelector('pre code').textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(currentLang === 'ru' ? 'Код скопирован!' : 'Code copied!');
+        const prev = btn.textContent; btn.textContent = '✓';
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      });
+    }
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = localStorage.getItem('eminsk_lang');
+      if (urlLang === 'ru' || (!urlLang && savedLang === 'ru')) applyLanguage('ru');
+      else if (urlLang === 'en') applyLanguage('en');
+    } catch (e) {}
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const sections = document.querySelectorAll('section.doc-section');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(a => a.classList.remove('active'));
+          const hit = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+          if (hit) hit.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

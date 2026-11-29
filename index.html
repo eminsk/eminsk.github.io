@@ -1257,7 +1257,7 @@
             <span class="card-version">v1.14.0 • PyPI, APT & Runtime</span>
             <span class="repo-star-badge" data-repo="pyapk">⭐ <span class="star-num">0</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/pyapk" target="_blank" rel="noopener">pureapk (pyapk)</a></h3>
+          <h3 class="card-title"><a href="pureapk.html">pureapk (pyapk)</a></h3>
           <div class="card-subtitle">Zero-Dependency Android 15 (16KB) APK Engine, Native Runtime & Crash Telemetry</div>
           <p class="card-desc" data-en="Pure Python engine for building, modifying, repacking, and signing Android APKs without Java, Android Studio, or SDK. Includes full Android 15 16KB ELF page alignment (tag 0xd935), v1/v2/v3 signatures, built-in crash telemetry & diagnostics, native Python 3.10 runtime seeding, and multi-store packaging."
              data-ru="100% чистый Python-движок сборки, модификации и подписи Android APK без Java, Android Studio и SDK. Включает выравнивание 16KB для Android 15 (тег 0xd935), схемы подписи v1/v2, встроенную телеметрию сбоев, внедрение нативного рантайма Python 3.10 и упаковку под сторы.">
@@ -1290,7 +1290,7 @@
 
           <details class="code-details">
             <summary data-i18n="show_code">Show Code Example</summary>
-            <pre><code>from pureapk import APKBuilder, sign_apk, align_zip_entry
+            <pre><code>from pureapk import APK, pack, zipalign
 from pureapk.frameworks import KivyAppHelper
 
 # 1. Seed complete native Python 3.10 + SDL2 + Kivy runtime
@@ -1308,10 +1308,10 @@ KivyAppHelper.pack_app(
         </div>
 
         <div class="card-footer">
+          <a href="pureapk.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/pyapk" target="_blank" class="link-pill" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/pureapk/" target="_blank" class="link-pill" rel="noopener">PyPI</a>
           <a href="https://eminsk.github.io/ppa/" target="_blank" class="link-pill">Debian PPA</a>
-          <a href="https://github.com/eminsk/pyapk/blob/main/README_RU.md" target="_blank" class="link-pill">Документация 📖</a>
         </div>
       </article>
 
@@ -1323,7 +1323,7 @@ KivyAppHelper.pack_app(
             <span class="card-version">v1.0.0 • Signed Release APK</span>
             <span class="repo-star-badge" data-repo="qrcode">⭐ <span class="star-num">0</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/qrcode" target="_blank" rel="noopener">QR Code Studio</a></h3>
+          <h3 class="card-title"><a href="pureapk.html">QR Code Studio</a></h3>
           <div class="card-subtitle">Mobile AI Camera Scanner, Animated Reticle & Offline Crypto Suite</div>
           <p class="card-desc" data-en="Production-ready mobile application built entirely with pureapk, Python 3.10, and Kivy. Features live AI camera scanning with an animated laser reticle frame, haptic vibration feedback on lock, encrypted QR certificates, Wi-Fi/vCard/Crypto generators, and zero-cloud offline security."
              data-ru="Готовое мобильное приложение на Python 3.10, Kivy и pureapk. Сканирование с камеры в реальном времени с анимированным лазерным прицелом и рамкой захвата, тактильная виброотдача, криптографическая подпись QR-сертификатов, генерация Wi-Fi/vCard/USDT и 100% автономная безопасность.">
@@ -1345,7 +1345,7 @@ KivyAppHelper.pack_app(
           <div class="install-box">
             <div class="install-tabs">
               <button class="install-tab active" onclick="switchInstall(this, 'adb install qrcode_release_full.apk')">adb</button>
-              <button class="install-tab" onclick="switchInstall(this, 'git clone https://github.com/eminsk/qrcode')">git</button>
+              <button class="install-tab" onclick="switchInstall(this, 'pip install pureapk')">pureapk</button>
             </div>
             <div class="install-cmd-wrap">
               <code class="install-cmd">adb install qrcode_release_full.apk</code>
@@ -1370,7 +1370,7 @@ KivyAppHelper.pack_app(
         </div>
 
         <div class="card-footer">
-          <a href="https://github.com/eminsk/qrcode" target="_blank" class="link-pill" rel="noopener">GitHub</a>
+          <a href="pureapk.html" class="link-pill">Docs (pureapk) 📖</a>
           <a href="https://github.com/eminsk/pyapk" target="_blank" class="link-pill" rel="noopener">Built with pureapk ⚡</a>
         </div>
       </article>
@@ -1380,10 +1380,10 @@ KivyAppHelper.pack_app(
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-compiler">Compilers & Systems</span>
-            <span class="card-version">v0.1.24 • PyPI & Conda</span>
+            <span class="card-version">v2.3.7 • PyPI, Conda & APT</span>
             <span class="repo-star-badge" data-repo="pyfasm">⭐ <span class="star-num">1</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/pyfasm" target="_blank" rel="noopener">pyfasm / pyfasm64</a></h3>
+          <h3 class="card-title"><a href="pyfasm64.html">pyfasm / pyfasm64</a></h3>
           <div class="card-subtitle">Universal Python AST to x86_64 FASM AOT Compiler</div>
           <p class="card-desc" data-en="Translates Python AST directly into self-contained standalone PE+ (.exe, .dll), ELF64, and Mach-O binaries (~9KB). Zero virtual machine, zero Python runtime overhead. True multi-threaded concurrency (CreateThread)."
              data-ru="Транслирует AST Python напрямую в чистый ассемблер FASM x86_64 в автономные PE+ (.exe, .dll), ELF64 и Mach-O (~9КБ) без виртуальной машины и оверхеда Python. Настоящие No-GIL потоки ОС.">
@@ -1396,14 +1396,16 @@ KivyAppHelper.pack_app(
                 data-ru="Поддержка Python 3.8–3.16, No-GIL (3.13t-3.16t) и PyPy">Supports Python 3.8–3.16, Free-Threaded No-GIL (3.13t-3.16t) & PyPy</li>
             <li data-en="True hardware multi-core parallelism with lock-free atomic primitives"
                 data-ru="Истинная параллельность на ядрах CPU с атомарными lock-free примитивами">True hardware multi-core parallelism with lock-free atomic primitives</li>
-            <li data-en="SIMD JSON parser and native Win32/GDI assembly GUI engine"
-                data-ru="SIMD парсер JSON и нативный графический Win32 GUI движок">SIMD JSON parser and native Win32/GDI assembly GUI engine</li>
+            <li data-en="Pygame 2D Rect tracking, Tkinter/PyQt/Flet UI, FastAPI &amp; FasmExporter"
+                data-ru="Pygame 2D (Rect), Tkinter/PyQt/Flet UI, FastAPI HTTP и экспорт через FasmExporter">Pygame 2D Rect tracking, Tkinter/PyQt/Flet UI, FastAPI &amp; FasmExporter</li>
           </ul>
 
           <div class="install-box">
             <div class="install-tabs">
               <button class="install-tab active" onclick="switchInstall(this, 'pip install pyfasm64')">pip</button>
+              <button class="install-tab" onclick="switchInstall(this, 'uv add pyfasm64')">uv</button>
               <button class="install-tab" onclick="switchInstall(this, 'conda install -c conda-forge pyfasm64')">conda</button>
+              <button class="install-tab" onclick="switchInstall(this, 'sudo apt install python3-pyfasm64')">apt</button>
             </div>
             <div class="install-cmd-wrap">
               <code class="install-cmd">pip install pyfasm64</code>
@@ -1414,16 +1416,18 @@ KivyAppHelper.pack_app(
           <details class="code-details">
             <summary data-i18n="show_code">Show Code Example</summary>
             <pre><code># CLI Compilation to standalone native binary
-pyfasm compile main.py -o app.exe --opt-level 3 --standalone
+pyfasm64 compile main.py -o app.exe -O --console --run
 
-# Result: 9 KB standalone PE+ binary with 0 dependencies</code></pre>
+# Export standalone FASM assembly project with headers &amp; build scripts
+pyfasm64 compile main.py --export-fasm ./fasm_src</code></pre>
           </details>
         </div>
 
         <div class="card-footer">
+          <a href="pyfasm64.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/pyfasm" target="_blank" class="link-pill" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/pyfasm64/" target="_blank" class="link-pill" rel="noopener">PyPI</a>
-          <a href="https://anaconda.org/conda-forge/pyfasm64" target="_blank" class="link-pill" rel="noopener">Conda-Forge</a>
+          <a href="https://eminsk.github.io/ppa/" target="_blank" class="link-pill">Debian PPA</a>
         </div>
       </article>
 
@@ -1432,10 +1436,10 @@ pyfasm compile main.py -o app.exe --opt-level 3 --standalone
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-ai">AI & LLMs</span>
-            <span class="card-version">PyPI • Conda • APT • MCP</span>
+            <span class="card-version">v0.1.10 • PyPI, Conda, APT &amp; MCP</span>
             <span class="repo-star-badge" data-repo="agentjit">⭐ <span class="star-num">4</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/agentjit" target="_blank" rel="noopener">agentjit</a></h3>
+          <h3 class="card-title"><a href="agentjit.html">agentjit</a></h3>
           <div class="card-subtitle">JIT Compiler for AI Agent Trajectories (0.08ms)</div>
           <p class="card-desc" data-en="Compiles repetitive 30-second multi-step LLM agent trajectories into 0.08ms deterministic Python code with zero token consumption. Speculative guards, automatic bailout runtime, and native MCP server."
              data-ru="Компилирует медленные 30-секундные цепочки LLM-агентов в детерминированный код на Python за 0.08 мс с нулевым расходом токенов. Спекулятивные гарды, моментальный fallback и MCP сервер.">
@@ -1466,19 +1470,24 @@ pyfasm compile main.py -o app.exe --opt-level 3 --standalone
 
           <details class="code-details">
             <summary data-i18n="show_code">Show Code Example</summary>
-            <pre><code>import agentjit
+            <pre><code>from agentjit import jit, trace_tool
 
-@agentjit.compile(guards=["schema_valid"])
-def process_agent_task(prompt: str, context: dict):
-    # Compiles 30s LLM roundtrips into 0.08ms local CPU execution
-    return run_optimized_pipeline(prompt, context)</code></pre>
+@trace_tool()
+def lookup_price(sku: str) -> float:
+    return 49.99
+
+@jit
+def agent_workflow(sku: str, tax: float):
+    # Compiles multi-step trajectories to sub-ms local execution
+    return round(lookup_price(sku=sku) * (1 + tax), 2)</code></pre>
           </details>
         </div>
 
         <div class="card-footer">
+          <a href="agentjit.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/agentjit" target="_blank" class="link-pill" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/agentjit/" target="_blank" class="link-pill" rel="noopener">PyPI</a>
-          <a href="https://anaconda.org/conda-forge/agentjit" target="_blank" class="link-pill" rel="noopener">Conda-Forge</a>
+          <a href="https://eminsk.github.io/ppa/" target="_blank" class="link-pill">Debian PPA</a>
         </div>
       </article>
 
@@ -1487,10 +1496,10 @@ def process_agent_task(prompt: str, context: dict):
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-ai">AI & LLMs</span>
-            <span class="card-version">7.9k+ Conda • MCP</span>
+            <span class="card-version">v0.1.8 • 7.9k+ Conda • MCP</span>
             <span class="repo-star-badge" data-repo="nanovector">⭐ <span class="star-num">8</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/nanovector" target="_blank" rel="noopener">nanovector</a></h3>
+          <h3 class="card-title"><a href="nanovector.html">nanovector</a></h3>
           <div class="card-subtitle">The SQLite of Vector Search & Memory (~120KB)</div>
           <p class="card-desc" data-en="Zero-dependency vector search & episodic memory for AI agents in ~120KB. Instant 0.2ms cold start, pure C99 with AVX2+FMA, ARM NEON, and hand-crafted FASM x64 kernels. Native MCP Server."
              data-ru="Векторный поиск и эпизодическая память для ИИ-агентов размером ~120КБ без внешних зависимостей. Холодный старт 0.2 мс, чистый C99 с AVX2+FMA, ARM NEON и FASM x64 ассемблером. Встроенный MCP.">
@@ -1525,15 +1534,16 @@ def process_agent_task(prompt: str, context: dict):
 
 # Initialize in 0.2ms with cosine metric
 index = nanovector.Index(dim=384, metric="cosine")
-index.add(embeddings, ids=[1, 2, 3])
+index.add_batch(["doc1", "doc2", "doc3"], embeddings)
 top_matches = index.search(query_vector, top_k=5)</code></pre>
           </details>
         </div>
 
         <div class="card-footer">
+          <a href="nanovector.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/nanovector" target="_blank" class="link-pill" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/nanovector/" target="_blank" class="link-pill" rel="noopener">PyPI</a>
-          <a href="https://anaconda.org/conda-forge/nanovector" target="_blank" class="link-pill" rel="noopener">Conda-Forge</a>
+          <a href="https://eminsk.github.io/ppa/" target="_blank" class="link-pill">Debian PPA</a>
         </div>
       </article>
 
@@ -1542,10 +1552,10 @@ top_matches = index.search(query_vector, top_k=5)</code></pre>
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-compiler">Compilers & Systems</span>
-            <span class="card-version">9.8k+ Conda • MCP</span>
+            <span class="card-version">v0.3.13 • 9.8k+ Conda • MCP</span>
             <span class="repo-star-badge" data-repo="nanogemm">⭐ <span class="star-num">3</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/nanogemm" target="_blank" rel="noopener">nanogemm</a></h3>
+          <h3 class="card-title"><a href="nanogemm.html">nanogemm</a></h3>
           <div class="card-subtitle">Bare-Metal SIMD Matrix Multiplication in ~100KB</div>
           <p class="card-desc" data-en="Minimalist, bare-metal AVX2+FMA & ARM NEON GEMM engine in ~100KB for Python. Outperforms NumPy by up to 2.8x on CPU for edge neural network inference. Native MCP Server."
              data-ru="Минималистичный bare-metal GEMM-движок на AVX2+FMA и ARM NEON в ~100КБ для Python. Опережает NumPy до 2.8x на CPU для локального инференса нейросетей. Встроенный MCP.">
@@ -1587,9 +1597,10 @@ C = nanogemm.matmul(A, B)</code></pre>
         </div>
 
         <div class="card-footer">
+          <a href="nanogemm.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/nanogemm" target="_blank" class="link-pill" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/nanogemm/" target="_blank" class="link-pill" rel="noopener">PyPI</a>
-          <a href="https://anaconda.org/conda-forge/nanogemm" target="_blank" class="link-pill" rel="noopener">Conda-Forge</a>
+          <a href="https://eminsk.github.io/ppa/" target="_blank" class="link-pill">Debian PPA</a>
         </div>
       </article>
 
@@ -1598,10 +1609,10 @@ C = nanogemm.matmul(A, B)</code></pre>
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-ai">AI & LLMs</span>
-            <span class="card-version">PyPI • Conda • APT • MCP</span>
+            <span class="card-version">v0.1.7 • PyPI • Conda • APT • MCP</span>
             <span class="repo-star-badge" data-repo="nanorecall">⭐ <span class="star-num">1</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/nanorecall" target="_blank" rel="noopener">nanorecall</a></h3>
+          <h3 class="card-title"><a href="nanorecall.html">nanorecall</a></h3>
           <div class="card-subtitle">100% Private Zero-Cloud Desktop Memory (&lt;200KB)</div>
           <p class="card-desc" data-en="100% private, zero-cloud desktop memory & screen search engine in <200KB. Runs entirely local on CPU with zero telemetry. Automatic privacy shielding for passwords and banking. Native MCP Server."
              data-ru="100% приватная память и локальный поиск по экрану <200КБ без облака. Работает локально на CPU без телеметрии. Автоматическая цензура паролей и банковских вкладок. Встроенный MCP.">
@@ -1632,9 +1643,10 @@ C = nanogemm.matmul(A, B)</code></pre>
         </div>
 
         <div class="card-footer">
+          <a href="nanorecall.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/nanorecall" target="_blank" class="link-pill" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/nanorecall/" target="_blank" class="link-pill" rel="noopener">PyPI</a>
-          <a href="https://anaconda.org/conda-forge/nanorecall" target="_blank" class="link-pill" rel="noopener">Conda-Forge</a>
+          <a href="https://eminsk.github.io/ppa/" target="_blank" class="link-pill">Debian PPA</a>
         </div>
       </article>
 
@@ -1643,10 +1655,10 @@ C = nanogemm.matmul(A, B)</code></pre>
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-finance">Data & Finance</span>
-            <span class="card-version">1.9k+ Conda • MCP</span>
+            <span class="card-version">v0.3.75 • 1.9k+ Conda • MCP</span>
             <span class="repo-star-badge" data-repo="yfinance-ta-patterns">⭐ <span class="star-num">1</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/yfinance-ta-patterns" target="_blank" rel="noopener">yfinance-ta-patterns</a></h3>
+          <h3 class="card-title"><a href="yfinance-ta-patterns.html">yfinance-ta-patterns</a></h3>
           <div class="card-subtitle">Institutional Candlestick Scanner & Backtester</div>
           <p class="card-desc" data-en="Institutional candlestick pattern scanner (all 61 TA-Lib patterns with pure-Python fallback), unbiased next-open backtester, AI Confluence Scorer, and Native MCP Server. Supports No-GIL (3.13t-3.16t) & PyPy."
              data-ru="Институциональный сканер 61 свечного паттерна TA-Lib (со 100% pure-Python фоллбеком), объективный тестер на открытии следующей свечи, ИИ-скоринг конфлюенса и MCP сервер. No-GIL & PyPy.">
@@ -1677,9 +1689,10 @@ C = nanogemm.matmul(A, B)</code></pre>
         </div>
 
         <div class="card-footer">
+          <a href="yfinance-ta-patterns.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/yfinance-ta-patterns" target="_blank" class="link-pill" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/yfinance-ta-patterns/" target="_blank" class="link-pill" rel="noopener">PyPI</a>
-          <a href="https://anaconda.org/conda-forge/yfinance-ta-patterns" target="_blank" class="link-pill" rel="noopener">Conda-Forge</a>
+          <a href="https://eminsk.github.io/ppa/" target="_blank" class="link-pill">Debian PPA</a>
         </div>
       </article>
 
@@ -1688,10 +1701,10 @@ C = nanogemm.matmul(A, B)</code></pre>
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-finance">Data & Finance</span>
-            <span class="card-version">PyPI • Conda • APT • MCP</span>
+            <span class="card-version">v1.1.2 • PyPI • Conda • APT • MCP</span>
             <span class="repo-star-badge" data-repo="xlsx_vievers">⭐ <span class="star-num">2</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/xlsx_vievers" target="_blank" rel="noopener">xlsx-viewer-pro</a></h3>
+          <h3 class="card-title"><a href="xlsx-viewer-pro.html">xlsx-viewer-pro</a></h3>
           <div class="card-subtitle">Headless Excel Formula Engine & SIMD Math</div>
           <p class="card-desc" data-en="High-performance spreadsheet library with a headless 129-function formula calculation engine, hardware-accelerated SIMD SSE2 math, Chart Wizard, AutoFilter, Goal Seek, and Native MCP Server."
              data-ru="Высокопроизводительная табличная библиотека с headless-движком вычисления 129+ формул Excel, аппаратным SIMD SSE2 ускорением, мастером графиков, фильтрами и нативным сервером MCP.">
@@ -1704,8 +1717,8 @@ C = nanogemm.matmul(A, B)</code></pre>
                 data-ru="Аппаратное SSE2 SIMD ускорение для миллионов ячеек данных">Hardware-accelerated SIMD SSE2 math engine for massive datasets</li>
             <li data-en="Goal Seek, AutoFilter, and Chart Wizard subsystems"
                 data-ru="Подбор параметров (Goal Seek), автофильтры и генерация диаграмм">Goal Seek, AutoFilter, and Chart Wizard subsystems</li>
-            <li data-en="Native MCP Server (xlsx-viewer-mcp)"
-                data-ru="Нативный MCP сервер (xlsx-viewer-mcp)">Native MCP Server (xlsx-viewer-mcp)</li>
+            <li data-en="Native MCP Server (xlsx-mcp)"
+                data-ru="Нативный MCP сервер (xlsx-mcp)">Native MCP Server (xlsx-mcp)</li>
           </ul>
 
           <div class="install-box">
@@ -1722,9 +1735,10 @@ C = nanogemm.matmul(A, B)</code></pre>
         </div>
 
         <div class="card-footer">
+          <a href="xlsx-viewer-pro.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/xlsx_vievers" target="_blank" class="link-pill" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/xlsx-viewer-pro/" target="_blank" class="link-pill" rel="noopener">PyPI</a>
-          <a href="https://anaconda.org/conda-forge/xlsx-viewer-pro" target="_blank" class="link-pill" rel="noopener">Conda-Forge</a>
+          <a href="https://eminsk.github.io/ppa/" target="_blank" class="link-pill">Debian PPA</a>
         </div>
       </article>
 
@@ -1917,28 +1931,42 @@ with OzonClient(proxies=pool, cookies="__cf_bm=...") as ozon:
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-system">Systems & Video</span>
-            <span class="card-version">v2.0 • Pure FASM x64</span>
+            <span class="card-version">v2.1.1 • PyPI, Conda &amp; FASM x64</span>
             <span class="repo-star-badge" data-repo="screenvideo">⭐ <span class="star-num">0</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/screenvideo" target="_blank" rel="noopener">screenvideo</a></h3>
+          <h3 class="card-title"><a href="screenvideo.html">screenvideo</a></h3>
           <div class="card-subtitle">WASAPI Audio & FASM Native Screen Recorder</div>
-          <p class="card-desc" data-en="Desktop screen recorder and screenshot suite featuring WASAPI loopback audio capture, real-time H.264 streaming, Native MCP Server, and a standalone pure x64 Flat Assembler native edition."
-             data-ru="Высокопроизводительный экранный рекордер с захватом звука WASAPI loopback, H.264 стримингом, сервером MCP и автономной версией на чистом ассемблере FASM x64.">
-            Desktop screen recorder and screenshot suite featuring WASAPI loopback audio capture, real-time H.264 streaming, Native MCP Server, and a standalone pure x64 Flat Assembler native edition.
+          <p class="card-desc" data-en="Desktop screen recorder and screenshot suite featuring WASAPI loopback audio capture, 2-pass GIF export, Win32 CF_DIB clipboard snipping, Native MCP Server, and a standalone ~37KB pure x64 Flat Assembler native edition."
+             data-ru="Высокопроизводительный экранный рекордер с захватом звука WASAPI loopback, 2-проходным GIF, мгновенным копированием в буфер CF_DIB, сервером MCP и автономной сборкой ~37КБ на чистом FASM x64.">
+            Desktop screen recorder and screenshot suite featuring WASAPI loopback audio capture, 2-pass GIF export, Win32 CF_DIB clipboard snipping, Native MCP Server, and a standalone ~37KB pure x64 Flat Assembler native edition.
           </p>
           <ul class="feature-list">
             <li data-en="Direct WASAPI loopback system audio recording with zero drift"
                 data-ru="Прямой захват системного аудио WASAPI без задержек">Direct WASAPI loopback system audio recording with zero drift</li>
-            <li data-en="Includes pure x64 Flat Assembler (FASM) Native Edition"
-                data-ru="Включает нативную сборку на чистом ассемблере FASM x64">Includes pure x64 Flat Assembler (FASM) Native Edition</li>
+            <li data-en="Includes pure x64 Flat Assembler (~37KB) Native Edition"
+                data-ru="Включает нативную сборку ~37КБ на чистом ассемблере FASM x64">Includes pure x64 Flat Assembler (~37KB) Native Edition</li>
             <li data-en="Native MCP Server (screenvideo-mcp)"
                 data-ru="Встроенный MCP сервер (screenvideo-mcp)">Native MCP Server (screenvideo-mcp)</li>
           </ul>
+
+          <div class="install-box">
+            <div class="install-tabs">
+              <button class="install-tab active" onclick="switchInstall(this, 'pip install screenvideo')">pip</button>
+              <button class="install-tab" onclick="switchInstall(this, 'uv add screenvideo')">uv</button>
+              <button class="install-tab" onclick="switchInstall(this, 'conda install -c conda-forge screenvideo')">conda</button>
+            </div>
+            <div class="install-cmd-wrap">
+              <code class="install-cmd">pip install screenvideo</code>
+              <button class="copy-btn" onclick="copyCmd(this)" title="Copy Command">📋</button>
+            </div>
+          </div>
         </div>
 
         <div class="card-footer">
+          <a href="screenvideo.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/screenvideo" target="_blank" class="link-pill" rel="noopener">GitHub</a>
-          <a href="https://github.com/eminsk/screenvideo/releases/tag/v2.0.0" target="_blank" class="link-pill" rel="noopener">Release v2.0.0</a>
+          <a href="https://pypi.org/project/screenvideo/" target="_blank" class="link-pill" rel="noopener">PyPI</a>
+          <a href="https://github.com/eminsk/screenvideo/releases/latest" target="_blank" class="link-pill" rel="noopener">Release v2.1.1</a>
         </div>
       </article>
 
@@ -1947,25 +1975,27 @@ with OzonClient(proxies=pool, cookies="__cf_bm=...") as ozon:
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-compiler">Compilers & Systems</span>
-            <span class="card-version">SDK • Headers</span>
+            <span class="card-version">v1.73.36 • SDK &amp; fasmg</span>
             <span class="repo-star-badge" data-repo="fasm-modern-sdk">⭐ <span class="star-num">0</span></span>
           </div>
-          <h3 class="card-title"><a href="https://github.com/eminsk/fasm-modern-sdk" target="_blank" rel="noopener">fasm-modern-sdk</a></h3>
-          <div class="card-subtitle">Modern Toolchain & Equates for Flat Assembler</div>
-          <p class="card-desc" data-en="Modernized SDK and header toolchain for Flat Assembler (FASM v1.73 / FASMG) featuring 64-bit Windows equates, official calling conventions, and zero-configuration bindings."
-             data-ru="Современный SDK и набор заголовков для Flat Assembler (FASM v1.73 / FASMG) с 64-битными Windows equates, официальными соглашениями вызовов и чистыми биндингами.">
-            Modernized SDK and header toolchain for Flat Assembler (FASM v1.73 / FASMG) featuring 64-bit Windows equates, official calling conventions, and zero-configuration bindings.
+          <h3 class="card-title"><a href="fasm-modern-sdk.html">fasm-modern-sdk</a></h3>
+          <div class="card-subtitle">Modern Toolchain &amp; Stdlib for Flat Assembler</div>
+          <p class="card-desc" data-en="Modernized SDK and header toolchain for Flat Assembler (FASM v1.73.36 / FASMG) featuring Fluent Dark UI (ui_fluent.inc), HTTPS/TLS client (net_https.inc), zero-alloc JSON (json_fast.inc), and FNV-1a structures."
+             data-ru="Современный SDK и расширенная библиотека для Flat Assembler (FASM v1.73.36 / FASMG): Fluent Dark UI (ui_fluent.inc), клиент HTTPS/TLS (net_https.inc), zero-alloc JSON и хэш-таблицы FNV-1a.">
+            Modernized SDK and header toolchain for Flat Assembler (FASM v1.73.36 / FASMG) featuring Fluent Dark UI (ui_fluent.inc), HTTPS/TLS client (net_https.inc), zero-alloc JSON (json_fast.inc), and FNV-1a structures.
           </p>
           <ul class="feature-list">
-            <li data-en="Standardized Microsoft x64 ABI macros and 16-byte stack alignments"
-                data-ru="Стандартизированные макросы Microsoft x64 ABI с выравниванием стека">Standardized Microsoft x64 ABI macros and 16-byte stack alignments</li>
-            <li data-en="Comprehensive Win32/Win64 API header definitions"
-                data-ru="Полные определения заголовков Win32/Win64 API">Comprehensive Win32/Win64 API header definitions</li>
+            <li data-en="Self-compiling FASM 1.73.36 + FASM 2 (fasmg) engine in 0.1s"
+                data-ru="Самокомпилируемое ядро FASM 1.73.36 + fasmg за 0.1 с">Self-compiling FASM 1.73.36 + FASM 2 (fasmg) engine in 0.1s</li>
+            <li data-en="Fluent Dark UI, WinINet HTTPS/TLS &amp; zero-CRT Win64/POSIX includes"
+                data-ru="Fluent Dark UI, WinINet HTTPS/TLS и чистые Win64/POSIX заголовки">Fluent Dark UI, WinINet HTTPS/TLS &amp; zero-CRT Win64/POSIX includes</li>
           </ul>
         </div>
 
         <div class="card-footer">
+          <a href="fasm-modern-sdk.html" class="link-pill" style="border-color: rgba(0, 240, 255, 0.45); color: #00f0ff;">Docs (EN/RU) 📖</a>
           <a href="https://github.com/eminsk/fasm-modern-sdk" target="_blank" class="link-pill" rel="noopener">GitHub</a>
+          <a href="https://github.com/eminsk/fasm-modern-sdk/releases/latest" target="_blank" class="link-pill" rel="noopener">Release v1.73.36</a>
         </div>
       </article>
 
@@ -2020,7 +2050,7 @@ with OzonClient(proxies=pool, cookies="__cf_bm=...") as ozon:
           <span>61 candlestick patterns & economic calendar</span>
         </div>
         <div class="mcp-card">
-          <strong>xlsx-viewer-mcp</strong>
+          <strong>xlsx-mcp</strong>
           <span>Headless 129 Excel formula evaluation</span>
         </div>
         <div class="mcp-card">
@@ -2030,6 +2060,10 @@ with OzonClient(proxies=pool, cookies="__cf_bm=...") as ozon:
         <div class="mcp-card">
           <strong>wb-mcp</strong>
           <span>9 tools: cards, search, WB Wallet, rank, smart reviews &amp; Free/Paid AI providers</span>
+        </div>
+        <div class="mcp-card">
+          <strong>ozon-mcp</strong>
+          <span>9 tools: Composer API, Seller INN, Ozon Card, rank, smart reviews &amp; AI</span>
         </div>
         <div class="mcp-card">
           <strong>screenvideo-mcp</strong>
@@ -2061,7 +2095,7 @@ with OzonClient(proxies=pool, cookies="__cf_bm=...") as ozon:
           <span class="faq-lang">EN</span>
           <h4 class="faq-q">How do I connect avito-mcp, wb-mcp, ozon-mcp, and other MCP servers to Claude, Cursor, or Antigravity?</h4>
           <p class="faq-a">
-            Install via PyPI or uv (e.g. <code>pip install avito-sdk wb-sdk-pro ozon-sdk-pro nanovector agentjit yfinance-ta-patterns xlsx-viewer-pro</code>) and register the stdio server commands (<code>avito-mcp</code>, <code>wb-mcp</code>, <code>ozon-mcp</code>, <code>nanovector-mcp</code>, <code>agentjit-mcp</code>, <code>yfinance-ta-mcp</code>, <code>xlsx-viewer-mcp</code>) in your AI IDE MCP config.
+            Install via PyPI or uv (e.g. <code>pip install avito-sdk wb-sdk-pro ozon-sdk-pro nanovector agentjit yfinance-ta-patterns xlsx-viewer-pro</code>) and register the stdio server commands (<code>avito-mcp</code>, <code>wb-mcp</code>, <code>ozon-mcp</code>, <code>nanovector-mcp</code>, <code>agentjit-mcp</code>, <code>yfinance-ta-mcp</code>, <code>xlsx-mcp</code>) in your AI IDE MCP config.
           </p>
         </article>
 

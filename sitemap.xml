@@ -41,6 +41,96 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/wb-sdk-pro.html?lang=ru" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/wb-sdk-pro.html" />
   </url>
+  <url>
+    <loc>https://eminsk.github.io/pureapk.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/pureapk.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/pureapk.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/pureapk.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/pyfasm64.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/pyfasm64.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/pyfasm64.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/pyfasm64.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/agentjit.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/agentjit.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/agentjit.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/agentjit.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/nanovector.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/nanovector.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/nanovector.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/nanovector.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/nanogemm.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/nanogemm.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/nanogemm.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/nanogemm.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/nanorecall.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/nanorecall.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/nanorecall.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/nanorecall.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/yfinance-ta-patterns.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/yfinance-ta-patterns.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/yfinance-ta-patterns.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/yfinance-ta-patterns.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/xlsx-viewer-pro.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/xlsx-viewer-pro.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/xlsx-viewer-pro.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/xlsx-viewer-pro.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/screenvideo.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/screenvideo.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/screenvideo.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/screenvideo.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/fasm-modern-sdk.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/fasm-modern-sdk.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/fasm-modern-sdk.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/fasm-modern-sdk.html" />
+  </url>
 
   <!-- AI & LLM Machine Index Files -->
   <url>

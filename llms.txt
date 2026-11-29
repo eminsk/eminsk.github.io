@@ -14,43 +14,38 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## Quick Navigation
-- [pureapk](#pureapk): Pure Python Zero-Dependency Android APK Builder & Signer (Android 15 16KB Page Alignment, Multi-Store Packager)
-- [pyfasm / pyfasm64](#pyfasm--pyfasm64): Universal Native No-GIL & PyPy to pure x86_64 FASM AOT Compiler
-- [agentjit](#agentjit): Just-In-Time Compiler for AI Agent Trajectories (compiles multi-step LLM workflows into 0.08ms Python code)
-- [nanovector](#nanovector): Embedded Vector Search & Episodic Memory for AI Agents in ~120KB (AVX2+FMA, ARM NEON, C99/FASM)
-- [nanogemm](#nanogemm): Minimalist, bare-metal SIMD & Assembly GEMM engine for Python (up to 2.8x faster than NumPy on CPU)
-- [nanorecall](#nanorecall): 100% Private, Zero-Cloud Desktop Memory & Screen Search Engine in <200KB
-- [yfinance-ta-patterns](#yfinance-ta-patterns): Institutional-grade Candlestick & Chart Pattern Scanner with AI Confluence Scoring & Backtesting
-- [xlsx-viewer-pro](#xlsx-viewer-pro): High-performance spreadsheet library with headless 129-function formula engine & SIMD math
+- [pureapk (EN/RU Docs)](https://eminsk.github.io/pureapk.html): Pure Python Zero-Dependency Android APK Builder & Signer (Android 15 16KB Page Alignment, Multi-Store Packager)
+- [pyfasm / pyfasm64 (EN/RU Docs)](https://eminsk.github.io/pyfasm64.html): Universal Native No-GIL & PyPy to pure x86_64 FASM AOT Compiler (v2.3.7)
+- [agentjit (EN/RU Docs)](https://eminsk.github.io/agentjit.html): Just-In-Time Compiler for AI Agent Trajectories (v0.1.10, `@jit`, Native MCP Server)
+- [nanovector (EN/RU Docs)](https://eminsk.github.io/nanovector.html): Embedded Vector Search & Episodic Memory for AI Agents in ~120KB (v0.1.8, AVX2+FMA, ARM NEON, C99/FASM)
+- [nanogemm (EN/RU Docs)](https://eminsk.github.io/nanogemm.html): Minimalist, bare-metal SIMD & Assembly GEMM engine for Python (v0.3.13, up to 2.8x faster than NumPy on CPU)
+- [nanorecall (EN/RU Docs)](https://eminsk.github.io/nanorecall.html): 100% Private, Zero-Cloud Desktop Memory & Screen Search Engine in <200KB (v0.1.7)
+- [yfinance-ta-patterns (EN/RU Docs)](https://eminsk.github.io/yfinance-ta-patterns.html): Institutional-grade Candlestick & Chart Pattern Scanner with AI Confluence Scoring & Backtesting (v0.3.75)
+- [xlsx-viewer-pro (EN/RU Docs)](https://eminsk.github.io/xlsx-viewer-pro.html): High-performance spreadsheet library with headless 129-function formula engine, SIMD math & `xlsx-mcp` (v1.1.2)
 - [avito-sdk (Avito SDK Pro)](https://eminsk.github.io/avito-sdk.html): Standalone Windows Desktop GUI (~29.8MB .exe), Priority Safari iOS / Chrome TLS (`curl_cffi`) Avito Scraping SDK, Direct-IP 439 Shield, `ProxyPool`, Interactive Telegram Bot & MCP Server (v0.4.10)
 - [parser_avito (Avito Parser Community Edition)](https://github.com/eminsk/parser_avito): Flet Desktop GUI Avito Parser with Playwright Chromium Login & Anti-Bot Fallback (v3.2.29)
 - [wb-sdk-pro (WB SDK Pro)](https://eminsk.github.io/wb-sdk-pro.html): All-in-One Wildberries Sync/Async SDK + ProxyPool (6 formats) + x-wbaas-token Alignment + Preset Redirects + WBTelegramBot (`/proxies`, `/tg_proxy`) + Windows `.exe` GUI + WB Wallet + Rank Tracker + Smart Reviews + Free (`g4f>=9.0.3` live scanner, Ollama) & Official AI (OpenAI, Claude, Gemini, DeepSeek, Mistral, xAI, Groq) + 13 CLI + 9 MCP Tools (v2.6.2, Python 3.8–3.16 / PyPy / No-GIL)
 - [ozon-sdk-pro (Ozon SDK Pro)](https://eminsk.github.io/ozon-sdk-pro.html): All-in-One Ozon Sync/Async SDK + ProxyPool (6 formats) + Full Async Parity + OzonTelegramBot (`/proxies`, `/tg_proxy`) + Windows `.exe` GUI + Composer API + Seller INN + Ozon Card + Rank Tracker + Smart Reviews + Free (`g4f>=9.0.3` live scanner, Ollama) & Official AI (OpenAI, Claude, Gemini, DeepSeek, Mistral, xAI, Groq) + 14 CLI + 9 MCP Tools (v1.3.2, Python 3.8–3.16 / PyPy / No-GIL)
-- [screenvideo](#screenvideo): High-performance screen recorder & screenshot suite with WASAPI audio & FASM native engine
-- [fasm-modern-sdk](#fasm-modern-sdk): Modernized SDK and header toolchain for Flat Assembler (FASM v1.73 / FASMG)
+- [screenvideo (EN/RU Docs)](https://eminsk.github.io/screenvideo.html): High-performance screen recorder & screenshot suite with WASAPI audio, `screenvideo-mcp` & ~37KB FASM native edition (v2.1.1)
+- [fasm-modern-sdk (EN/RU Docs)](https://eminsk.github.io/fasm-modern-sdk.html): Modernized SDK, Fluent UI, TLS & JSON stdlib for Flat Assembler (v1.73.36 / FASMG)
 - [ppa](#ppa-apt-repository): Official APT Repository for Debian/Ubuntu Linux
 
 ---
 
 ## 1. pureapk
 - **Description**: Zero-dependency pure Python engine for building, packaging, modifying, and signing Android APKs without Java, Android Studio, or the Android SDK/NDK. Features native Android 15 16KB ELF page alignment (`align_zip_entry` with tag `0xd935`), APK v1/v2/v3 signatures, built-in crash telemetry & diagnostics (`pureapk.telemetry`), native Python 3.10 runtime seeding (`prepare-runtime`), in-place APK modification, multi-store packaging (APK, Google Play AAB, iOS IPA stub, Windows 11 MSIX), and Android wheel extraction.
-- **PyPI**: `pip install pureapk` (v1.14.0)
+- **Documentation (EN / RU)**: https://eminsk.github.io/pureapk.html
+- **PyPI**: `pip install pureapk` (v1.13.0)
 - **Debian/Ubuntu**: `sudo apt install python3-pureapk`
-- **Documentation**: https://github.com/eminsk/pyapk#readme
 - **GitHub**: https://github.com/eminsk/pyapk
 - **Usage**:
   ```python
-  from pureapk import APKBuilder, sign_apk, align_zip_entry
+  from pureapk import APK, pack, zipalign
   from pureapk.frameworks import KivyAppHelper
   from pureapk.telemetry import setup_crash_reporter
 
-  # 1. Initialize crash reporter
   reporter = setup_crash_reporter(app_name="MyApp")
-
-  # 2. Seed full native Python 3.10 runtime into project
   KivyAppHelper.prepare_runtime("base_runtime.apk", "./my_app")
-
-  # 3. Build production Android 15 ready APK with crash diagnostics
   KivyAppHelper.pack_app(
       source_dir="./my_app",
       output_apk="dist/my_app.apk",
@@ -63,47 +58,50 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## 1b. QR Code Studio (qrcode)
-- **Description**: Production-ready mobile application built entirely with pureapk, Python 3.10, and Kivy. Features live AI camera scanning with an animated laser reticle frame, emerald lock fixation, haptic vibration feedback, encrypted RSA-2048 QR certificates, Wi-Fi/vCard/USDT generators, and zero-cloud offline security.
-- **Package**: `org.eminsk.qrcode`
-- **GitHub**: https://github.com/eminsk/qrcode
-- **Target**: Android 8.0+ (API 26–35, Android 15 16KB page aligned)
-
+- **Description**: Mobile application built entirely with pureapk, Python 3.10, and Kivy (private repository). Features live camera scanning with an animated laser reticle frame, haptic feedback, encrypted RSA-2048 QR certificates, and offline generators.
+- **Documentation (pureapk Toolchain)**: https://eminsk.github.io/pureapk.html
 
 ---
 
 ## 2. pyfasm / pyfasm64
 - **Description**: Universal Native No-GIL (Python 3.13t–3.16t) & PyPy to pure x86_64 Flat Assembler (FASM) Native Compiler. Translates Python AST directly into self-contained standalone PE+ (`.exe`, `.dll`), ELF64, and Mach-O binaries (~9 KB) with zero virtual machine and zero runtime overhead.
-- **PyPI**: `pip install pyfasm64`
-- **Conda-Forge**: `conda install -c conda-forge pyfasm64`
+- **Documentation (EN / RU)**: https://eminsk.github.io/pyfasm64.html
+- **Version**: v2.3.7 (PyPI, Debian PPA `python3-pyfasm64`, Conda-Forge `pyfasm64`)
 - **GitHub**: https://github.com/eminsk/pyfasm
 - **Usage**:
   ```bash
-  pyfasm compile main.py -o app.exe --opt-level 3 --standalone
+  pyfasm64 compile main.py -o app.exe -O --console --run
   ```
 
 ---
 
 ## 3. agentjit
-- **Description**: Just-In-Time Compiler for AI Agent Trajectories. Compiles slow, costly 30-second multi-step LLM workflows into deterministic 0.08ms Python code with zero token consumption. Includes speculative guards, automatic bailout runtime, No-GIL PEP 703 support, and a Native Model Context Protocol (MCP) server.
-- **PyPI**: `pip install agentjit`
+- **Description**: Just-In-Time Compiler for AI Agent Trajectories. Compiles slow, costly multi-step LLM workflows into deterministic sub-millisecond Python code with zero token consumption. Includes speculative guards, automatic bailout runtime, No-GIL PEP 703 support, FASM AVX2 hashing, and Native MCP Server.
+- **Documentation (EN / RU)**: https://eminsk.github.io/agentjit.html
+- **PyPI**: `pip install agentjit` (v0.1.10)
 - **Conda-Forge**: `conda install -c conda-forge agentjit`
 - **Debian/Ubuntu**: `sudo apt install python3-agentjit`
 - **GitHub**: https://github.com/eminsk/agentjit
 - **MCP Server**: `agentjit-mcp`
 - **Usage**:
   ```python
-  import agentjit
+  from agentjit import jit, trace_tool
 
-  @agentjit.compile(guards=["schema_valid", "range_check"])
-  def agent_workflow(query: str, context: dict) -> dict:
-      return {"status": "ok", "result": process(query, context)}
+  @trace_tool()
+  def lookup_price(sku: str) -> float:
+      return 49.99
+
+  @jit
+  def agent_workflow(sku: str, tax: float):
+      return round(lookup_price(sku=sku) * (1 + tax), 2)
   ```
 
 ---
 
 ## 4. nanovector
-- **Description**: The SQLite of Vector Search & Episodic Memory for AI Agents in ~120KB. Zero external dependencies, instant 0.2ms cold start, pure C99 with AVX2+FMA, ARM NEON, and hand-crafted FASM x64 assembly kernels. Includes Native MCP Server (`nanovector-mcp`). Over 7,900+ downloads on Conda.
-- **PyPI**: `pip install nanovector`
+- **Description**: The SQLite of Vector Search & Episodic Memory for AI Agents in ~120KB. Zero external dependencies, instant 0.2ms cold start, pure C99 with AVX2+FMA, ARM NEON, and hand-crafted FASM x64 assembly kernels. Includes Native MCP Server (`nanovector-mcp`).
+- **Documentation (EN / RU)**: https://eminsk.github.io/nanovector.html
+- **PyPI**: `pip install nanovector` (v0.1.8)
 - **Conda-Forge**: `conda install -c conda-forge nanovector`
 - **Debian/Ubuntu**: `sudo apt install python3-nanovector`
 - **GitHub**: https://github.com/eminsk/nanovector
@@ -113,14 +111,15 @@ Email: M_N_Nik@yahoo.com
   import nanovector
 
   db = nanovector.Index(dim=384, metric="cosine")
-  db.add(vector_embeddings, ids=[1, 2, 3])
+  db.add_batch(["doc1", "doc2", "doc3"], vector_embeddings)
   matches = db.search(query_vec, top_k=5)
   ```
 
 ---
 
 ## 5. nanogemm
-- **Description**: Minimalist, bare-metal AVX2+FMA & ARM NEON matrix multiplication engine in ~100KB for Python. Outperforms NumPy by up to 2.8x on CPU for edge neural network inference. Includes Native MCP Server (`nanogemm-mcp`). Over 9,800+ downloads on Conda.
+- **Documentation (EN / RU)**: https://eminsk.github.io/nanogemm.html
+- **Description**: Minimalist, bare-metal AVX2+FMA & ARM NEON matrix multiplication engine in ~100KB for Python (v0.3.13). Outperforms NumPy on small tensors (`matmul`, `sgemm`, `bmm`, `matmul_int8`). Includes Native MCP Server (`nanogemm-mcp`).
 - **PyPI**: `pip install nanogemm`
 - **Conda-Forge**: `conda install -c conda-forge nanogemm`
 - **Debian/Ubuntu**: `sudo apt install python3-nanogemm`
@@ -139,7 +138,8 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## 6. nanorecall
-- **Description**: 100% Private, Zero-Cloud, Bare-Metal Desktop Memory & Screen Search Engine in <200KB. Runs on standard CPUs with zero telemetry, automatic privacy shielding for password managers, and sub-millisecond semantic search via NanoVector. Includes Native MCP Server (`nanorecall-mcp`).
+- **Documentation (EN / RU)**: https://eminsk.github.io/nanorecall.html
+- **Description**: 100% Private, Zero-Cloud, Bare-Metal Desktop Memory & Screen Search Engine in <200KB (v0.1.7). Runs on standard CPUs with zero telemetry, automatic privacy shielding for password managers, and sub-millisecond semantic search via NanoVector. Includes Native MCP Server (`nanorecall-mcp`).
 - **PyPI**: `pip install nanorecall`
 - **Conda-Forge**: `conda install -c conda-forge nanorecall`
 - **Debian/Ubuntu**: `sudo apt install python3-nanorecall`
@@ -149,7 +149,8 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## 7. yfinance-ta-patterns
-- **Description**: Institutional-grade candlestick pattern scanner (all 61 TA-Lib patterns with pure-Python fallback), unbiased next-open backtester, AI Confluence Scorer, Asset Economic Calendar, and Native MCP Server (`yfinance-ta-mcp`). Supports CPython 3.8–3.16 (No-GIL 3.13t–3.16t) & PyPy 3.8–3.12.
+- **Documentation (EN / RU)**: https://eminsk.github.io/yfinance-ta-patterns.html
+- **Description**: Institutional-grade candlestick pattern scanner (v0.3.75, all 61 TA-Lib patterns with pure-Python fallback), unbiased next-open backtester, AI Confluence Scorer, Asset Economic Calendar, and Native MCP Server (`yfinance-ta-mcp`). Supports CPython 3.8–3.16 (No-GIL 3.14t) & PyPy 3.8–3.12.
 - **PyPI**: `pip install yfinance-ta-patterns`
 - **Conda-Forge**: `conda install -c conda-forge yfinance-ta-patterns`
 - **Debian/Ubuntu**: `sudo apt install python3-yfinance-ta-patterns`
@@ -159,12 +160,13 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## 8. xlsx-viewer-pro (xlsx_vievers)
-- **Description**: High-performance headless spreadsheet library and desktop processor with a 129-function formula engine, hardware-accelerated SIMD SSE2 math, Chart Wizard, AutoFilter, Goal Seek, and Native MCP Server (`xlsx-viewer-mcp`).
+- **Documentation (EN / RU)**: https://eminsk.github.io/xlsx-viewer-pro.html
+- **Description**: High-performance headless spreadsheet library and desktop processor (v1.1.2) with a 129-function formula engine, hardware-accelerated SIMD SSE2 math, Chart Wizard, AutoFilter, Goal Seek, and Native MCP Server (`xlsx-mcp`).
 - **PyPI**: `pip install xlsx-viewer-pro`
 - **Conda-Forge**: `conda install -c conda-forge xlsx-viewer-pro`
 - **Debian/Ubuntu**: `sudo apt install python3-xlsx-viewer-pro`
 - **GitHub**: https://github.com/eminsk/xlsx_vievers
-- **MCP Server**: `xlsx-viewer-mcp`
+- **MCP Server**: `xlsx-mcp`
 
 ---
 
@@ -214,14 +216,18 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## 10. screenvideo
-- **Description**: High-performance desktop screen recorder and screenshot suite featuring WASAPI loopback audio, real-time H.264 streaming, Native MCP Server (`screenvideo-mcp`), and a standalone pure x64 Flat Assembler (FASM) native edition.
+- **Documentation (EN / RU)**: https://eminsk.github.io/screenvideo.html
+- **Description**: High-performance desktop screen recorder and screenshot suite (v2.1.1) featuring WASAPI loopback audio, 2-pass GIF export, Win32 CF_DIB clipboard snipping, Native MCP Server (`screenvideo-mcp`), and a standalone ~37KB pure x64 Flat Assembler (FASM) native edition.
+- **PyPI**: `pip install screenvideo`
+- **Conda-Forge**: `conda install -c conda-forge screenvideo`
 - **GitHub**: https://github.com/eminsk/screenvideo
 - **MCP Server**: `screenvideo-mcp`
 
 ---
 
 ## 11. fasm-modern-sdk
-- **Description**: Modernized SDK and header toolchain for Flat Assembler (FASM v1.73 / FASMG) featuring 64-bit Windows equates, official calling conventions, and zero-configuration bindings.
+- **Documentation (EN / RU)**: https://eminsk.github.io/fasm-modern-sdk.html
+- **Description**: Modernized SDK and header toolchain for Flat Assembler (FASM v1.73.36 / FASMG) featuring Fluent Dark UI (`ui_fluent.inc`), HTTPS/TLS client (`net_https.inc`), zero-alloc JSON (`json_fast.inc`), and FNV-1a structures.
 - **GitHub**: https://github.com/eminsk/fasm-modern-sdk
 
 ---
