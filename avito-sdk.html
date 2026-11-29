@@ -501,6 +501,16 @@
       .docs-layout { grid-template-columns: 1fr; }
       aside.toc { position: static; }
     }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 14px; }
+      .docs-layout { gap: 18px; padding: 18px 0 44px; }
+      .doc-hero, section.doc-section { padding: 18px 16px; }
+      .shot-grid, .mini-grid { grid-template-columns: 1fr; }
+      .header-actions { gap: 6px; }
+      .nav-link { font-size: 12px; padding: 5px 8px; }
+      th { white-space: normal; }
+    }
   </style>
 
   <!-- Yandex.Metrika counter -->
