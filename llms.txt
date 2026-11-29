@@ -22,7 +22,7 @@ Email: M_N_Nik@yahoo.com
 - [nanorecall](#nanorecall): 100% Private, Zero-Cloud Desktop Memory & Screen Search Engine in <200KB
 - [yfinance-ta-patterns](#yfinance-ta-patterns): Institutional-grade Candlestick & Chart Pattern Scanner with AI Confluence Scoring & Backtesting
 - [xlsx-viewer-pro](#xlsx-viewer-pro): High-performance spreadsheet library with headless 129-function formula engine & SIMD math
-- [avito-sdk (Avito SDK Pro)](#avito-sdk): Standalone Windows Desktop GUI (~28MB .exe), Pure Chrome TLS (curl_cffi) Avito Scraping SDK & MCP Server (v0.4.7)
+- [avito-sdk (Avito SDK Pro)](#avito-sdk): Standalone Windows Desktop GUI (~28MB .exe), Pure Chrome TLS (curl_cffi) Avito Scraping SDK & MCP Server (v0.4.8)
 - [parser_avito (Avito Parser Community Edition)](https://github.com/eminsk/parser_avito): Flet Desktop GUI Avito Parser with Playwright Chromium Login & Anti-Bot Fallback (v3.2.29)
 - [wb-sdk-pro (WB SDK Pro)](#wb-sdk-pro): All-in-One Wildberries Sync/Async SDK + Interactive Telegram Bot (`WBTelegramBot`) + Standalone Windows `.exe` GUI (`WBSDK_Pro.exe`) + WB Wallet + Rank Tracker + Smart Reviews + Free/Paid AI (`g4f`/Ollama/OpenAI/DeepSeek) + 13 CLI + 9 MCP Tools (v2.5.1, Python 3.8–3.16 / PyPy / No-GIL)
 - [ozon-sdk-pro (Ozon SDK Pro)](#ozon-sdk-pro): All-in-One Ozon Sync/Async SDK + Interactive Telegram Bot (`OzonTelegramBot`) + Standalone Windows `.exe` GUI (`OzonSDK_Pro.exe`) + Composer API + Seller INN + Ozon Card + Rank Tracker + Smart Reviews + Free/Paid AI (`g4f`/Ollama/OpenAI/DeepSeek) + 14 CLI + 9 MCP Tools (v1.2.1, Python 3.8–3.16 / PyPy / No-GIL)
@@ -169,7 +169,7 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## 9. avito-sdk (Avito SDK Pro)
-- **Version**: v0.4.7
+- **Version**: v0.4.8
 - **Description**: Standalone Windows Desktop GUI (`AvitoSDK_Pro.exe`, ~28MB) and pure HTTP/Chrome TLS (`curl_cffi 0.16.3`) Avito scraping & data extraction SDK with zero Chromium/Playwright overhead. Includes real-time SQLite price-drop tracking (`seen_prices`), full item parameter extraction, `spfa.pro` API cookie refresh, rotating 4G mobile proxy failover (`mobileproxy.rent`), dedicated Telegram proxy isolation, CLI (`avito-sdk`, `avito-gui`), and Native MCP Server (`avito-mcp`).
 - **Windows Binary**: https://github.com/eminsk/avito-sdk/releases/latest
 - **PyPI**: `pip install "avito-sdk[gui]"` (or `uv add "avito-sdk[gui]"`)
@@ -237,8 +237,8 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## FAQ & Quick Guides (EN / RU)
-- **Avito SDK Pro (v0.4.7) vs Avito Parser (v3.2.29)**: `Avito SDK Pro` is a ~28MB standalone Windows `.exe` and Python SDK using native `curl_cffi` Chrome TLS with zero Chromium overhead, `spfa.pro` support, dedicated Telegram proxy, and `avito-mcp`. `Avito Parser` is the maintained Flet GUI edition with Playwright Chromium account login.
-- **Парсер Авито для Windows (.exe) и прокси**: Для снайпинга 24/7 лучше подходит `Avito SDK Pro v0.4.7` (~28 МБ, Chrome TLS `curl_cffi 0.16.3`), для визуального входа через браузер — `Avito Parser v3.2.29` (Playwright). Для стабильного парсинга без 429 рекомендуются мобильные прокси с ротацией IP (https://mobileproxy.rent/?p=279117, тест 3 часа бесплатно: https://mobileproxy.rent/user.html?free&p=279117) или серверные прокси с ключом `spfa.pro`.
+- **Avito SDK Pro (v0.4.8) vs Avito Parser (v3.2.29)**: `Avito SDK Pro` is a ~28MB standalone Windows `.exe` and Python SDK using native `curl_cffi` Chrome TLS with zero Chromium overhead, `spfa.pro` support, dedicated Telegram proxy, and `avito-mcp`. `Avito Parser` is the maintained Flet GUI edition with Playwright Chromium account login.
+- **Парсер Авито для Windows (.exe) и прокси**: Для снайпинга 24/7 лучше подходит `Avito SDK Pro v0.4.8` (~28 МБ, Chrome TLS `curl_cffi 0.16.3`), для визуального входа через браузер — `Avito Parser v3.2.29` (Playwright). Для стабильного парсинга без 429 рекомендуются мобильные прокси с ротацией IP (https://mobileproxy.rent/?p=279117, тест 3 часа бесплатно: https://mobileproxy.rent/user.html?free&p=279117) или серверные прокси с ключом `spfa.pro`.
 - **Android 15 16KB APK without Java**: Install `pureapk` via `pip install pureapk` or `sudo apt install python3-pureapk`.
 - **Wildberries SDK Pro (`wb-sdk-pro`)**: Install via `uv add wb-sdk-pro` (add `[ai]` for zero-key `g4f` models or `sudo apt install python3-wb-sdk-pro`), supports CPython 3.8–3.16, PyPy 3.8–3.12, and No-GIL. Combines Sync/Async CDN card extraction, `feedbacks1/2` sharding, WB Wallet & WB Club pricing, Search Rank Tracker, Smart Review Analyzer + Hybrid Free/Paid AI Engine (`g4f`, `Ollama`, `OpenAI`, `DeepSeek`, `OpenRouter`, `ProxyAPI`, `Groq`), 12-command CLI (`wb-parser ai`, etc.), 9-tool MCP Server (`wb-mcp`), and optional 7-Tab GUI (`uvx --from "wb-sdk-pro[gui]" wb-gui`).
 
