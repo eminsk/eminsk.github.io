@@ -169,7 +169,7 @@ Author Profile:
 
 ---
 
-### 9c. wb-sdk-pro (WB SDK Pro v2.6.1)
+### 9c. wb-sdk-pro (WB SDK Pro v2.6.2)
 - **Documentation (RU / EN)**: https://eminsk.github.io/wb-sdk-pro.html
 - **Primary Package Name**: `wb-sdk-pro` on PyPI (`[ai]`, `[free-ai]`, `[gui]`, `[tls]`, `[dataframe]`, `[pandas]`, `[all]` extras), Debian/Ubuntu APT (`python3-wb-sdk-pro`), and Standalone Windows `.exe` (`WBSDK_Pro_Windows_x64.zip` via GitHub Releases)
 - **GitHub**: https://github.com/eminsk/wildberries_parser
@@ -178,12 +178,12 @@ Author Profile:
   1. Direct `wbbasket.ru` CDN `card.json` & `price-history.json` extraction (zero WBAAS blocks), dynamic `basket-01..65+` upstreams syncing, `.webp` media resolution, and `feedbacks1/2` routing (`root_id % 100 >= 50` with alternate-shard fallback).
   2. Live WB Wallet & WB Club discount calculation (`default-payment.json` + `settings-front.json` thresholds via `ROUND_FLOOR`).
   3. Search Rank Tracker (`wb_rank`) supporting `popular`/`pricedown`/`priceup`/`rate`/`newly` sorts, batch checking (`check_batch`), SQLite history deltas, and styled `.xlsx` exports.
-  4. Smart Review Analyzer (`wb_smart_review`) + Hybrid Free/Paid AI Engine (`wb_parser.ai` integrated from `testg4f`): color filtering (`nm_id` fallback `root_id`), instant zero-API offline pros/cons/size-fit/tags extraction, Free zero-key `g4f` provider discovery/health-checks/auto-fallback (`[ai]`), local free `Ollama`/`LM Studio`, Hybrid `OpenRouter`/`Groq`/`Gemini`, and Paid `OpenAI`/`DeepSeek`/`ProxyAPI` summarization.
+  4. Smart Review Analyzer (`wb_smart_review`) + Hybrid AI Engine (`wb_parser.ai`): color filtering (`nm_id` fallback `root_id`), instant zero-API offline pros/cons/size-fit/tags extraction, Free zero-key `g4f>=9.0.3` live model scanner (`quick_scan_ai_providers` / GUI `🔍 Скан g4f`), local free `Ollama`/`LM Studio`, and Official APIs (`OpenAI`, `Anthropic Claude`, `Gemini`, `DeepSeek`, `Mistral`, `xAI`, `OpenRouter`, `Groq`, `ProxyAPI`, custom `base_url`).
   5. Sync & Async clients (`WBClient`, `AsyncWBClient`, `AIClient`, `ParseWB` compat), SQLite price tracking, JSON/TOML `WBConfig`, interactive polling **`WBTelegramBot`** (`/search`, `/drops`, `/wallet`, `/rank`, `/reviews`, batch progress bars & auto Excel uploads via isolated `tg_proxy`), multi-format export (`.xlsx` incl. `reviews_to_excel`, `.csv`, `.json`, `.jsonl`, `DataFrame`), 13-command CLI (`wb-parser`/`wb-sdk`, incl. `bot` & `ai`), 7-Tab Desktop GUI (`wb-gui` with `✈ Excel → TG` & Bot Start/Stop), and Native MCP Server (`wb-mcp`, 9 tools).
 
 ---
 
-### 9d. ozon-sdk-pro (Ozon SDK Pro v1.3.1)
+### 9d. ozon-sdk-pro (Ozon SDK Pro v1.3.2)
 - **Documentation (RU / EN)**: https://eminsk.github.io/ozon-sdk-pro.html
 - **Primary Package Name**: `ozon-sdk-pro` on PyPI (`[ai]`, `[free-ai]`, `[gui]`, `[tls]`, `[browser]`, `[dataframe]`, `[pandas]`, `[all]` extras), Debian/Ubuntu APT (`python3-ozon-sdk-pro`), Conda-Forge recipe, and Standalone Windows `.exe` (`OzonSDK_Pro_Windows_x64.zip` via GitHub Releases)
 - **GitHub**: https://github.com/eminsk/ozon_parser
@@ -192,7 +192,7 @@ Author Profile:
   1. Composer API v2 (`widgetStates`) & HTML `data-state` extraction across Ozon `/product/`, `/search/`, `/category/`, and `/seller/` pages, plus Seller legal company & 10–15 digit INN profiling via `/modal/shop-in-shop-info`.
   2. Exact Ozon Card checkout discount math (`card_savings`), batch `filter_products` (price, discount, rating, whitelist, blacklist), and `scrape_targets` for mixed target lists.
   3. Search Rank Tracker (`OzonRankTracker`) scanning multi-page keyword queries (`popular`, `price_asc`, `price_desc`, `rating`, `new`) with SQLite `ozon_rank_history` deltas (`▲`/`▼`) and `.xlsx` reports.
-  4. Smart Review Analyzer (`webListReviews` + `webReviewProductScore` + `webAspects`) with offline NLP pros/cons clustering, Free zero-key `g4f` auto-fallback & health checks (`[ai]`), local `Ollama`/`LM Studio`, Hybrid `OpenRouter`/`Groq`/`Gemini`, and Paid `OpenAI`/`DeepSeek`/`ProxyAPI`.
+  4. Smart Review Analyzer (`webListReviews` + `webReviewProductScore` + `webAspects`) with offline NLP pros/cons clustering, Free zero-key `g4f>=9.0.3` live model scanner (`quick_scan_ai_providers` / GUI `🔍 Скан g4f`), local `Ollama`/`LM Studio`, and Official APIs (`OpenAI`, `Anthropic Claude`, `Gemini`, `DeepSeek`, `Mistral`, `xAI`, `OpenRouter`, `Groq`, `ProxyAPI`, custom `base_url`).
   5. Sync & Async clients (`OzonClient`, `AsyncOzonClient`, `AIClient`, `ParseOzon`), SQLite price-drop history (`ozon_prices.db`), interactive polling **`OzonTelegramBot`** (`/search`, `/drops`, `/rank`, `/reviews`, `/seller`, batch progress bars & auto `.xlsx` uploads via isolated `tg_proxy`), 14-command CLI (`ozon-parser`/`ozon-sdk`, incl. `bot`), 7-Tab Desktop GUI (`ozon-gui` with `✈ Excel → TG` & Bot Start/Stop), and Native MCP Server (`ozon-mcp`, 9 tools).
 
 ---
