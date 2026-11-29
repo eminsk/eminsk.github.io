@@ -169,7 +169,7 @@ Author Profile:
 
 ---
 
-### 9c. wb-sdk-pro (WB SDK Pro v2.6.0)
+### 9c. wb-sdk-pro (WB SDK Pro v2.6.1)
 - **Documentation (RU / EN)**: https://eminsk.github.io/wb-sdk-pro.html
 - **Primary Package Name**: `wb-sdk-pro` on PyPI (`[ai]`, `[free-ai]`, `[gui]`, `[tls]`, `[dataframe]`, `[pandas]`, `[all]` extras), Debian/Ubuntu APT (`python3-wb-sdk-pro`), and Standalone Windows `.exe` (`WBSDK_Pro_Windows_x64.zip` via GitHub Releases)
 - **GitHub**: https://github.com/eminsk/wildberries_parser
@@ -183,7 +183,7 @@ Author Profile:
 
 ---
 
-### 9d. ozon-sdk-pro (Ozon SDK Pro v1.3.0)
+### 9d. ozon-sdk-pro (Ozon SDK Pro v1.3.1)
 - **Documentation (RU / EN)**: https://eminsk.github.io/ozon-sdk-pro.html
 - **Primary Package Name**: `ozon-sdk-pro` on PyPI (`[ai]`, `[free-ai]`, `[gui]`, `[tls]`, `[browser]`, `[dataframe]`, `[pandas]`, `[all]` extras), Debian/Ubuntu APT (`python3-ozon-sdk-pro`), Conda-Forge recipe, and Standalone Windows `.exe` (`OzonSDK_Pro_Windows_x64.zip` via GitHub Releases)
 - **GitHub**: https://github.com/eminsk/ozon_parser

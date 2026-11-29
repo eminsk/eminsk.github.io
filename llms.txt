@@ -24,8 +24,8 @@ Email: M_N_Nik@yahoo.com
 - [xlsx-viewer-pro](#xlsx-viewer-pro): High-performance spreadsheet library with headless 129-function formula engine & SIMD math
 - [avito-sdk (Avito SDK Pro)](https://eminsk.github.io/avito-sdk.html): Standalone Windows Desktop GUI (~29.8MB .exe), Priority Safari iOS / Chrome TLS (`curl_cffi`) Avito Scraping SDK, Direct-IP 439 Shield, `ProxyPool`, Interactive Telegram Bot & MCP Server (v0.4.10)
 - [parser_avito (Avito Parser Community Edition)](https://github.com/eminsk/parser_avito): Flet Desktop GUI Avito Parser with Playwright Chromium Login & Anti-Bot Fallback (v3.2.29)
-- [wb-sdk-pro (WB SDK Pro)](https://eminsk.github.io/wb-sdk-pro.html): All-in-One Wildberries Sync/Async SDK + ProxyPool (6 formats) + x-wbaas-token Alignment + Preset Redirects + WBTelegramBot (`/proxies`, `/tg_proxy`) + Windows `.exe` GUI + WB Wallet + Rank Tracker + Smart Reviews + Free/Paid AI + 13 CLI + 9 MCP Tools (v2.6.0, Python 3.8–3.16 / PyPy / No-GIL)
-- [ozon-sdk-pro (Ozon SDK Pro)](https://eminsk.github.io/ozon-sdk-pro.html): All-in-One Ozon Sync/Async SDK + ProxyPool (6 formats) + Full Async Parity + OzonTelegramBot (`/proxies`, `/tg_proxy`) + Windows `.exe` GUI + Composer API + Seller INN + Ozon Card + Rank Tracker + Smart Reviews + Free/Paid AI + 14 CLI + 9 MCP Tools (v1.3.0, Python 3.8–3.16 / PyPy / No-GIL)
+- [wb-sdk-pro (WB SDK Pro)](https://eminsk.github.io/wb-sdk-pro.html): All-in-One Wildberries Sync/Async SDK + ProxyPool (6 formats) + x-wbaas-token Alignment + Preset Redirects + WBTelegramBot (`/proxies`, `/tg_proxy`) + Windows `.exe` GUI + WB Wallet + Rank Tracker + Smart Reviews + Free/Paid AI + 13 CLI + 9 MCP Tools (v2.6.1, Python 3.8–3.16 / PyPy / No-GIL)
+- [ozon-sdk-pro (Ozon SDK Pro)](https://eminsk.github.io/ozon-sdk-pro.html): All-in-One Ozon Sync/Async SDK + ProxyPool (6 formats) + Full Async Parity + OzonTelegramBot (`/proxies`, `/tg_proxy`) + Windows `.exe` GUI + Composer API + Seller INN + Ozon Card + Rank Tracker + Smart Reviews + Free/Paid AI + 14 CLI + 9 MCP Tools (v1.3.1, Python 3.8–3.16 / PyPy / No-GIL)
 - [screenvideo](#screenvideo): High-performance screen recorder & screenshot suite with WASAPI audio & FASM native engine
 - [fasm-modern-sdk](#fasm-modern-sdk): Modernized SDK and header toolchain for Flat Assembler (FASM v1.73 / FASMG)
 - [ppa](#ppa-apt-repository): Official APT Repository for Debian/Ubuntu Linux
@@ -192,7 +192,7 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## 9c. wb-sdk-pro (WB SDK Pro)
-- **Version**: v2.6.0 (PyPI, Debian/Ubuntu APT, Standalone Windows `.exe` via GitHub Releases)
+- **Version**: v2.6.1 (PyPI, Debian/Ubuntu APT, Standalone Windows `.exe` via GitHub Releases)
 - **Documentation (RU / EN)**: https://eminsk.github.io/wb-sdk-pro.html
 - **Description**: Unified 4-in-1 Wildberries Sync/Async Python SDK (`WBClient`, `AsyncWBClient`, `ProxyPool`, `WBWalletCalculator` async, Interactive `WBTelegramBot` with `/proxies` & `/tg_proxy`, drop-in `ParseWB` compat), 13-command CLI (`--proxies`), 9-tool MCP Server (`wb-mcp`, env `WB_PROXIES`, `WB_TG_PROXY`), and 7-Tab CustomTkinter Windows `.exe` GUI (`wb-gui`). Features 6-format proxy normalization, verified Chrome/Safari TLS auto-rotation, `x-wbaas-token` User-Agent alignment, preset catalog redirect, direct `wbbasket.ru` CDN baskets `01..65+`, `feedbacks1/2`, SQLite `contextlib.closing` fix, Free/Paid AI, and `.xlsx`/`.csv`/`.json`/`DataFrame` export. Supports CPython 3.8–3.16, PyPy 3.8–3.12, and No-GIL (3.13t–3.16t).
 - **PyPI**: `pip install wb-sdk-pro` or `uv add wb-sdk-pro` (extras: `[ai]` / `[free-ai]`, `[gui]`, `[tls]`, `[dataframe]`, `[pandas]`, `[all]`; ephemeral GUI: `uvx --from "wb-sdk-pro[gui]" wb-gui`)
@@ -203,7 +203,7 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## 9d. ozon-sdk-pro (Ozon SDK Pro)
-- **Version**: v1.3.0 (PyPI, Debian/Ubuntu APT, Conda-Forge recipe, Standalone Windows `.exe` via GitHub Releases)
+- **Version**: v1.3.1 (PyPI, Debian/Ubuntu APT, Conda-Forge recipe, Standalone Windows `.exe` via GitHub Releases)
 - **Documentation (RU / EN)**: https://eminsk.github.io/ozon-sdk-pro.html
 - **Description**: All-in-One Ozon Sync/Async Python SDK (`OzonClient`, `AsyncOzonClient` with `search`/`get_category`/`get_seller_catalog`/`ping`/`from_config`, `ProxyPool`, Interactive `OzonTelegramBot` with `/proxies` & `/tg_proxy`, `ParseOzon` compat), 14-command CLI (`--proxies`), 9-tool MCP Server (`ozon-mcp`, env `OZON_PROXIES`, `OZON_TG_PROXY`), and 7-Tab Windows `.exe` GUI (`ozon-gui`). Extracts products, search results, categories, seller storefronts via Composer API & `data-state`, Seller legal company & INN, Ozon Card checkout pricing, SQLite `contextlib.closing` trackers, Smart Reviews + Free/Paid AI, and Excel/CSV/JSON/DataFrame export. Supports CPython 3.8–3.16, PyPy 3.8–3.12, and No-GIL (3.13t–3.16t).
 - **PyPI**: `pip install ozon-sdk-pro` or `uv add ozon-sdk-pro` (extras: `[ai]` / `[free-ai]`, `[gui]`, `[tls]`, `[browser]`, `[dataframe]`, `[pandas]`, `[all]`; ephemeral GUI: `uvx --from "ozon-sdk-pro[gui]" ozon-gui`)
