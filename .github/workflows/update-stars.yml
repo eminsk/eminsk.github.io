@@ -34,9 +34,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add index.html stats.json
-            git commit -m "chore: auto-sync GitHub repository stars [skip ci]"
+            git commit -m "chore: auto-sync GitHub repository stars"
             git push origin main
-            gh workflow run deploy.yml --ref main
           else
             echo "Stars unchanged; skipping commit and deploy."
           fi
