@@ -144,17 +144,18 @@ Author Profile:
 
 ---
 
-### 9. avito-sdk (Avito SDK Pro v0.4.8)
-- **Primary Package Name**: `avito-sdk` on PyPI, Conda-Forge, Debian/Ubuntu PPA; standalone Windows `.exe` via GitHub Releases
+### 9. avito-sdk (Avito SDK Pro v0.4.9)
+- **Primary Package Name**: `avito-sdk` on PyPI, Conda-Forge, Debian/Ubuntu PPA (`python3-avito-sdk`); standalone Windows `.exe` (`AvitoSDK_Pro.exe`, ~29.8MB) via GitHub Releases
+- **Documentation (RU / EN)**: https://eminsk.github.io/avito-sdk.html
 - **GitHub**: https://github.com/eminsk/avito-sdk
 - **Windows Release**: https://github.com/eminsk/avito-sdk/releases/latest
 - **Telegram Channel**: https://t.me/avito_sdk_pro
-- **Architecture**: Pure native HTTP + Chrome TLS (`curl_cffi 0.16.3`) Avito monitoring SDK and CustomTkinter Desktop GUI (`AvitoSDK_Pro.exe`, ~28MB) with zero Chromium/Playwright overhead.
+- **Architecture**: Pure native HTTP + rotating iOS Safari / Chrome TLS (`curl_cffi`) Avito monitoring SDK and CustomTkinter Desktop GUI with zero Chromium/Playwright overhead.
 - **Key Technical Capabilities**:
-  1. Standalone Windows `.exe` sniping GUI with live listing feed, labeled filters, and Excel export.
-  2. Real-time SQLite price-drop detection (`seen_prices` / `price_drop`) and deep item parameter extraction.
-  3. Built-in `curl_cffi` Chrome TLS impersonation, optional `spfa.pro` API cookie refresh, and rotating 4G mobile proxy support (`mobileproxy.rent`).
-  4. Dedicated Telegram proxy isolation, VK notifications, CLI (`avito-sdk`, `avito-gui`), and Native MCP Server (`avito-mcp`).
+  1. Standalone Windows `.exe` sniping GUI with live listing feed, labeled price/keyword filters, smart catalog proxy diagnostics (`407`, `403/429 WAF`, timeouts), and Excel export.
+  2. Rotating Safari iOS TLS (`safari172_ios`..`safari270_ios`) without overriding native headers, gentle direct-IP pacing, and Beduin `screenFeed` / HTML `serpGridFeed` extraction alongside `allItems`.
+  3. Thread/async `ProxyPool` (LRU balancing, `>=4.0s` per-IP pacing, exponential WAF cooldown & instant failover), `spfa.pro` async `202` cookie queue + 12h TTL, and 4G mobile proxy rotation (`mobileproxy.rent`).
+  4. Real-time SQLite `PriceTracker` (`seen_prices` / `price_drop`), deep item parameter extraction, interactive `AvitoTelegramBot` (`/search`, `/proxy`, `/proxies`, `/tg_proxy`, `/status`, live progress bars), end-to-end `tg_proxy` isolation, VK notifications, 6-command CLI (`avito-sdk`, `avito-gui`), and Native MCP Server (`avito-mcp`).
 
 ---
 

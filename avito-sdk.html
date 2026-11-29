@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avito SDK Pro (avito-sdk v0.4.9) — Documentation (EN / RU)</title>
+
+  <meta name="description" content="Complete technical documentation for Avito SDK Pro (avito-sdk v0.4.9): Windows Desktop GUI (.exe), rotating Safari iOS / Chrome TLS (curl_cffi), ProxyPool (LRU, WAF cooldown, failover), MobileProxy 4G, spfa.pro, AsyncAvitoClient, AvitoTelegramBot, CLI, and avito-mcp MCP Server.">
+  <meta name="keywords" content="avito-sdk, avito sdk pro, avito parser python, curl_cffi safari ios avito, proxypool avito, mobileproxy avito, spfa.pro avito, avito-mcp, avito telegram bot, tg_proxy">
+  <meta name="author" content="M_N_Nik (@eminsk)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://eminsk.github.io/avito-sdk.html">
+  <link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/avito-sdk.html">
+  <link rel="alternate" hreflang="en" href="https://eminsk.github.io/avito-sdk.html">
+  <link rel="alternate" hreflang="ru" href="https://eminsk.github.io/avito-sdk.html?lang=ru">
+  <meta name="theme-color" content="#070a12">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eminsk.github.io/avito-sdk.html">
+  <meta property="og:site_name" content="M_N_Nik (@eminsk) Developer Portal">
+  <meta property="og:title" content="Avito SDK Pro (avito-sdk v0.4.9) — Technical Documentation (EN / RU)">
+  <meta property="og:description" content="Complete reference for Avito SDK Pro v0.4.9: Desktop GUI (.exe), Safari iOS TLS, ProxyPool, Python Sync/Async SDK, Telegram Bot (/proxies, /tg_proxy), CLI, config.toml, and MCP Server.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/eminsk/avito-sdk/main/docs/images/gui_monitor.png">
+
+  <link rel="help" href="https://eminsk.github.io/llms.txt" type="text/plain" title="LLMs.txt for AI crawlers">
+  <link rel="help" href="https://eminsk.github.io/llms-full.txt" type="text/plain" title="Full LLM Documentation Index">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Avito SDK Pro (avito-sdk v0.4.9) Documentation",
+    "description": "Technical guide and API reference for avito-sdk v0.4.9 covering Desktop GUI (.exe), Safari iOS TLS, ProxyPool, MobileProxy, spfa.pro, Sync/Async Python SDK, AvitoTelegramBot, CLI, and avito-mcp.",
+    "url": "https://eminsk.github.io/avito-sdk.html",
+    "inLanguage": ["en", "ru"],
+    "dateModified": "2026-11-29",
+    "author": {
+      "@type": "Person",
+      "name": "M_N_Nik",
+      "alternateName": "eminsk",
+      "url": "https://eminsk.github.io/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "Avito SDK Pro (avito-sdk)",
+      "softwareVersion": "0.4.9",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, Linux, macOS",
+      "codeRepository": "https://github.com/eminsk/avito-sdk",
+      "downloadUrl": "https://github.com/eminsk/avito-sdk/releases/tag/v0.4.9"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg-card: rgba(14, 20, 34, 0.78);
+      --bg-card-hover: rgba(22, 32, 54, 0.88);
+      --bg-subtle: #0f1629;
+      --bg-code: #05080f;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(0, 240, 255, 0.35);
+      --text: #f0f4fc;
+      --text-muted: #93a3bc;
+      --accent-cyan: #00f0ff;
+      --accent-green: #00ffa3;
+      --accent-purple: #b070ff;
+      --accent-amber: #fbb034;
+      --accent-rose: #ff4d6d;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Consolas, Menlo, monospace;
+      --radius: 12px;
+      --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(176, 112, 255, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(0, 255, 163, 0.04) 0%, transparent 50%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    a { color: var(--accent-cyan); text-decoration: none; transition: var(--transition); }
+    a:hover { color: #fff; text-shadow: 0 0 10px rgba(0, 240, 255, 0.55); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--accent-green);
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: #dbe4f3;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+    /* Header */
+    header.site-header {
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      background: rgba(7, 10, 18, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #000;
+      font-size: 15px;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-text h1 { font-size: 16px; font-weight: 700; color: #fff; }
+    .brand-text p { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .lang-btn {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lang-btn:hover { background: rgba(0, 240, 255, 0.2); border-color: var(--accent-cyan); }
+
+    /* Docs Layout */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      padding: 32px 0 64px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    aside.toc {
+      position: sticky;
+      top: 88px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .toc-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .toc-list a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 7px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      border-left: 2px solid transparent;
+    }
+    .toc-list a:hover, .toc-list a.active {
+      color: #fff;
+      background: rgba(0, 240, 255, 0.08);
+      border-left-color: var(--accent-cyan);
+      text-shadow: none;
+    }
+    .toc-meta {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    /* Main Article */
+    article.doc-main { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+
+    .doc-hero {
+      background: linear-gradient(145deg, rgba(14, 22, 38, 0.92), rgba(18, 16, 36, 0.88));
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+    .pill.cyan { background: rgba(0, 240, 255, 0.12); border-color: rgba(0, 240, 255, 0.35); color: var(--accent-cyan); }
+    .pill.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.35); color: var(--accent-green); }
+    .pill.purple { background: rgba(176, 112, 255, 0.14); border-color: rgba(176, 112, 255, 0.35); color: var(--accent-purple); }
+    .pill.amber { background: rgba(251, 176, 52, 0.12); border-color: rgba(251, 176, 52, 0.35); color: var(--accent-amber); }
+
+    .doc-hero h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 860px; margin-bottom: 20px; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+    .btn-link:hover { border-color: var(--accent-cyan); background: rgba(0, 240, 255, 0.12); color: var(--accent-cyan); }
+    .btn-link.primary { background: rgba(0, 240, 255, 0.14); border-color: rgba(0, 240, 255, 0.45); color: var(--accent-cyan); }
+    .btn-link.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.4); color: var(--accent-green); }
+
+    /* Sections */
+    section.doc-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      scroll-margin-top: 86px;
+    }
+    section.doc-section h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    section.doc-section h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin: 22px 0 10px;
+    }
+    section.doc-section p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 14px; }
+    section.doc-section ul, section.doc-section ol {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+    section.doc-section li { margin-bottom: 7px; }
+    section.doc-section li strong { color: #e2e8f0; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 13.5px;
+      border-left: 3px solid var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.06);
+      color: #d6e2f5;
+    }
+    .callout.warn { border-left-color: var(--accent-amber); background: rgba(251, 176, 52, 0.08); }
+    .callout.tip { border-left-color: var(--accent-green); background: rgba(0, 255, 163, 0.07); }
+    .callout strong { color: #fff; display: block; margin-bottom: 4px; }
+
+    /* Code Blocks */
+    .code-wrap {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0 18px;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: var(--font-sans);
+      transition: var(--transition);
+    }
+    .copy-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .code-wrap pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+    }
+
+    /* Install Tabs */
+    .install-box {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0 18px;
+      overflow: hidden;
+    }
+    .install-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .install-tab {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+    }
+    .install-tab.active { color: #fff; border-bottom-color: var(--accent-cyan); background: rgba(0, 240, 255, 0.06); }
+    .install-cmd-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+    }
+    .install-cmd {
+      background: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-green);
+      overflow-x: auto;
+      white-space: nowrap;
+      user-select: all;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: #e6eefb; }
+
+    /* Screenshots Gallery */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .shot-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .shot-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .shot-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+    .shot-caption { padding: 10px 12px; font-size: 12.5px; color: var(--text-muted); }
+
+    /* Feature mini grid */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .mini-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .mini-card h5 { font-size: 14px; color: #fff; margin-bottom: 6px; font-weight: 700; }
+    .mini-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 0; }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(5, 8, 15, 0.95);
+      padding: 32px 0;
+      margin-top: auto;
+      text-align: center;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+    .footer-links a { color: var(--text-muted); font-size: 13.5px; }
+    .footer-copy { color: #586882; font-size: 12.5px; font-family: var(--font-mono); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent-green);
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      box-shadow: 0 4px 20px rgba(0, 255, 163, 0.4);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      aside.toc { position: static; }
+    }
+  </style>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114660351', 'ym');
+    ym(114660351, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+</head>
+<body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114660351" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="avatar" title="Back to eminsk.github.io">MN</a>
+        <div class="brand-text">
+          <h1>Avito SDK Pro <span style="color: var(--accent-cyan);">v0.4.9</span></h1>
+          <p data-en="Technical Documentation & API Reference" data-ru="Техническая документация и справочник API">Technical Documentation &amp; API Reference</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="nav-link" data-en="← All Projects" data-ru="← Все проекты">← All Projects</a>
+        <a href="#install" class="nav-link" data-en="Install" data-ru="Установка">Install</a>
+        <a href="#proxies" class="nav-link" data-en="Proxies & TLS" data-ru="Прокси и TLS">Proxies &amp; TLS</a>
+        <a href="#python-sdk" class="nav-link">Python API</a>
+        <a href="#telegram" class="nav-link">Telegram Bot</a>
+        <a href="#cli" class="nav-link">CLI</a>
+        <a href="#mcp" class="nav-link">MCP</a>
+        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener" class="nav-link">@avito_sdk_pro ↗</a>
+        <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">
+          <span id="langFlag">🇷🇺</span> <span id="langText">RU</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container docs-layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="toc">
+      <div class="toc-title" data-en="On This Page" data-ru="Содержание">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#overview" data-en="1. Overview & Architecture" data-ru="1. Обзор и архитектура">1. Overview &amp; Architecture</a></li>
+        <li><a href="#install" data-en="2. Installation & Extras" data-ru="2. Установка и модули">2. Installation &amp; Extras</a></li>
+        <li><a href="#gui" data-en="3. Desktop GUI (.exe)" data-ru="3. Настольный GUI (.exe)">3. Desktop GUI (.exe)</a></li>
+        <li><a href="#proxies" data-en="4. Safari TLS, ProxyPool & SPFA" data-ru="4. Safari TLS, ProxyPool и SPFA">4. Safari TLS, ProxyPool &amp; SPFA</a></li>
+        <li><a href="#python-sdk" data-en="5. Python SDK (Sync & Async)" data-ru="5. Python SDK (Sync и Async)">5. Python SDK (Sync &amp; Async)</a></li>
+        <li><a href="#telegram" data-en="6. Telegram Bot & tg_proxy" data-ru="6. Telegram-бот и tg_proxy">6. Telegram Bot &amp; tg_proxy</a></li>
+        <li><a href="#cli" data-en="7. CLI & config.toml" data-ru="7. CLI и config.toml">7. CLI &amp; config.toml</a></li>
+        <li><a href="#mcp" data-en="8. MCP Server (avito-mcp)" data-ru="8. MCP-сервер (avito-mcp)">8. MCP Server (avito-mcp)</a></li>
+        <li><a href="#troubleshooting" data-en="9. Troubleshooting (407/403/429)" data-ru="9. Решение ошибок (407/403/429)">9. Troubleshooting (407/403/429)</a></li>
+      </ul>
+      <div class="toc-meta">
+        <a href="https://github.com/eminsk/avito-sdk/releases/tag/v0.4.9" target="_blank" rel="noopener">📦 Release v0.4.9 (.exe / .deb) ↗</a>
+        <a href="https://pypi.org/project/avito-sdk/" target="_blank" rel="noopener">🐍 PyPI: avito-sdk ↗</a>
+        <a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">🐧 Debian/Ubuntu PPA ↗</a>
+        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">📢 Telegram @avito_sdk_pro ↗</a>
+        <a href="https://github.com/eminsk/avito-sdk/issues" target="_blank" rel="noopener">🐛 GitHub Issues ↗</a>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <!-- Hero -->
+      <section class="doc-hero">
+        <div class="badge-row">
+          <span class="pill cyan">v0.4.9 • 2026-11-29</span>
+          <span class="pill green">Safari iOS / Chrome TLS (curl_cffi)</span>
+          <span class="pill purple">ProxyPool • tg_proxy • MCP</span>
+          <span class="pill amber">CPython 3.8–3.16 • No-GIL • PyPy</span>
+        </div>
+        <h2 data-en="Avito SDK Pro (avito-sdk) — Complete Documentation" data-ru="Avito SDK Pro (avito-sdk) — Полная документация">Avito SDK Pro (avito-sdk) — Complete Documentation</h2>
+        <p data-en="Lightweight pure-HTTP Avito parser, sniper Desktop GUI (Windows .exe, ~29.8 MB), Sync/Async Python SDK, SQLite price-drop tracker, interactive Telegram bot with isolated tg_proxy, 6-command CLI, and JSON-RPC 2.0 MCP Server — with zero Chromium memory bloat."
+           data-ru="Лёгкий чистый HTTP-парсер Авито без браузера Chromium: автономный Windows GUI (.exe, ~29.8 МБ), Sync/Async Python SDK, SQLite-трекер снижения цен, интерактивный Telegram-бот с изолированным tg_proxy, CLI и нативный MCP-сервер (JSON-RPC 2.0).">
+          Lightweight pure-HTTP Avito parser, sniper Desktop GUI (Windows .exe, ~29.8 MB), Sync/Async Python SDK, SQLite price-drop tracker, interactive Telegram bot with isolated tg_proxy, 6-command CLI, and JSON-RPC 2.0 MCP Server — with zero Chromium memory bloat.
+        </p>
+        <div class="cta-row">
+          <a href="https://github.com/eminsk/avito-sdk/releases/download/v0.4.9/AvitoSDK_Pro_Windows_x64.zip" class="btn-link primary">⬇ Windows .exe (29.8 MB)</a>
+          <a href="https://github.com/eminsk/avito-sdk" target="_blank" rel="noopener" class="btn-link">⭐ GitHub Repo ↗</a>
+          <a href="https://pypi.org/project/avito-sdk/" target="_blank" rel="noopener" class="btn-link">🐍 PyPI 0.4.9 ↗</a>
+          <a href="https://mobileproxy.rent/user.html?free&p=279117" target="_blank" rel="noopener" class="btn-link green" data-en="🌐 Free 3h 4G Proxy Test ↗" data-ru="🌐 Тест 4G-прокси 3 часа бесплатно ↗">🌐 Free 3h 4G Proxy Test ↗</a>
+        </div>
+      </section>
+
+      <!-- 1. Overview -->
+      <section class="doc-section" id="overview">
+        <h3><span>🧭</span> <span data-en="1. Overview & Architecture" data-ru="1. Обзор и архитектура">1. Overview &amp; Architecture</span></h3>
+        <p data-en="avito-sdk communicates over native HTTP/2 and TLS impersonation (curl_cffi) without spawning headless Chromium. Memory usage stays around ~30–40 MB RAM instead of 300–600 MB per browser instance, making 24/7 sniping possible even on a 1 GB RAM VPS."
+           data-ru="avito-sdk работает напрямую по HTTP/2 с нативными TLS-отпечатками (curl_cffi) без запуска тяжёлого браузера Chromium. Потребление памяти держится в пределах ~30–40 МБ RAM вместо 300–600 МБ на вкладку браузера — мониторинг 24/7 работает даже на бюджетном VPS с 1 ГБ RAM.">
+          avito-sdk communicates over native HTTP/2 and TLS impersonation (curl_cffi) without spawning headless Chromium. Memory usage stays around ~30–40 MB RAM instead of 300–600 MB per browser instance, making 24/7 sniping possible even on a 1 GB RAM VPS.
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini-card">
+            <h5 data-en="3 Extraction Pipelines" data-ru="3 конвейера парсинга">3 Extraction Pipelines</h5>
+            <p data-en="Extracts classic allItems JSON, newer Beduin SSR screenFeed.items (itemSnippet), and HTML [data-marker=&quot;item&quot;] / serpGridFeed cards automatically."
+               data-ru="Автоматически извлекает классический JSON (allItems), новый SSR-формат Beduin screenFeed.items (itemSnippet) и HTML-разметку [data-marker=&quot;item&quot;] / serpGridFeed.">Extracts classic <code>allItems</code> JSON, newer Beduin SSR <code>screenFeed.items</code> (<code>itemSnippet</code>), and HTML <code>[data-marker="item"]</code> / <code>serpGridFeed</code> cards automatically.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="Safari iOS TLS Default" data-ru="Safari iOS TLS по умолчанию">Safari iOS TLS Default</h5>
+            <p data-en="Rotates safari172_ios through safari270_ios without overwriting curl_cffi's native User-Agent or Accept-Language."
+               data-ru="Ротирует профили от safari172_ios до safari270_ios без перезаписи нативных заголовков User-Agent и Accept-Language.">Rotates <code>safari172_ios</code> through <code>safari270_ios</code> without overwriting <code>curl_cffi</code>'s native <code>User-Agent</code> or <code>Accept-Language</code>.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="ProxyPool Failover" data-ru="Отказоустойчивый ProxyPool">ProxyPool Failover</h5>
+            <p data-en="Thread-safe and asyncio-safe LRU pool: >=4s per-IP interval, exponential cooldown on 403/429/439, instant failover to healthy IPs."
+               data-ru="Потоко- и asyncio-безопасный пул (LRU): интервал >= 4с на IP, экспоненциальный cooldown при 403/429/439 и мгновенный failover.">Thread-safe and asyncio-safe LRU pool: &gt;=4s per-IP interval, exponential cooldown on 403/429/439, instant failover to healthy IPs.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="SQLite Price Tracker & Export" data-ru="SQLite PriceTracker и экспорт">SQLite Price Tracker &amp; Export</h5>
+            <p data-en="Detects new listings and price drops in avito_prices.db, triggers Telegram/VK alerts, and exports formatted .xlsx, .csv, .json, .jsonl, DataFrame."
+               data-ru="Фиксирует новые объявления и скидки в avito_prices.db, шлёт алерты в Telegram/VK и экспортирует .xlsx, .csv, .json, .jsonl, DataFrame.">Detects new listings and price drops in <code>avito_prices.db</code>, triggers Telegram/VK alerts, and exports formatted <code>.xlsx</code>, <code>.csv</code>, <code>.json</code>, <code>.jsonl</code>, DataFrame.</p>
+          </div>
+        </div>
+
+        <h4 data-en="Avito SDK Pro vs Avito Parser (Playwright Edition)" data-ru="Что выбрать: Avito SDK Pro или Avito Parser">Avito SDK Pro vs Avito Parser (Playwright Edition)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Criteria" data-ru="Параметр">Criteria</th>
+                <th>Avito SDK Pro (<code>avito-sdk</code> v0.4.9)</th>
+                <th>Avito Parser (<code>parser_avito</code> v3.2.29)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-en="Engine" data-ru="Движок">Engine</td>
+                <td data-en="Native HTTP + Safari iOS / Chrome TLS (curl_cffi), no Chromium" data-ru="Чистый HTTP + Safari iOS / Chrome TLS (curl_cffi), без Chromium">Native HTTP + Safari iOS / Chrome TLS (<code>curl_cffi</code>), no Chromium</td>
+                <td data-en="Flet UI + Playwright Chromium browser automation" data-ru="Flet GUI + браузер Playwright Chromium">Flet UI + Playwright Chromium browser automation</td>
+              </tr>
+              <tr>
+                <td data-en="RAM & Distribution" data-ru="Память и сборка">RAM &amp; Distribution</td>
+                <td data-en="~30–40 MB RAM, ~29.8 MB Windows .zip (.exe), PyPI, APT PPA, Conda" data-ru="~30–40 МБ RAM, ~29.8 МБ архив Windows (.exe), PyPI, APT PPA, Conda">~30–40 MB RAM, ~29.8 MB Windows <code>.zip</code> (<code>.exe</code>), PyPI, APT PPA, Conda</td>
+                <td data-en="Higher RAM (Chromium), standalone .exe" data-ru="Выше потребление RAM (Chromium), автономный .exe">Higher RAM (Chromium), standalone <code>.exe</code></td>
+              </tr>
+              <tr>
+                <td data-en="Best For" data-ru="Сценарий">Best For</td>
+                <td data-en="24/7 sniping, VPS, server ProxyPool, Python SDK, TG bot, CLI & avito-mcp" data-ru="Мониторинг 24/7, VPS, пулы серверных прокси, Python SDK, TG-бот, CLI и avito-mcp">24/7 sniping, VPS, server ProxyPool, Python SDK, TG bot, CLI &amp; <code>avito-mcp</code></td>
+                <td data-en="Manual interactive Avito account login inside a browser window" data-ru="Визуальный вход в свой аккаунт Авито внутри окна браузера">Manual interactive Avito account login inside a browser window</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Install -->
+      <section class="doc-section" id="install">
+        <h3><span>📦</span> <span data-en="2. Installation & Extras" data-ru="2. Установка и дополнительные модули">2. Installation &amp; Extras</span></h3>
+        <p data-en="Requires Python >= 3.8 (verified on CPython 3.8–3.16, Free-Threaded No-GIL, and PyPy 3.8–3.12). Windows desktop users can download the standalone .exe archive with Python 3.12 and curl_cffi bundled."
+           data-ru="Требуется Python >= 3.8 (проверено на CPython 3.8–3.16, Free-Threaded No-GIL и PyPy 3.8–3.12). Пользователи Windows могут скачать готовый автономный .exe со встроенным Python и curl_cffi.">
+          Requires Python &gt;= 3.8 (verified on CPython 3.8–3.16, Free-Threaded No-GIL, and PyPy 3.8–3.12). Windows desktop users can download the standalone <code>.exe</code> archive with Python 3.12 and <code>curl_cffi</code> bundled.
+        </p>
+
+        <div class="install-box">
+          <div class="install-tabs">
+            <button class="install-tab active" onclick="switchTab(this, 'uv add &quot;avito-sdk[all]&quot;')">uv</button>
+            <button class="install-tab" onclick="switchTab(this, 'pip install -U &quot;avito-sdk[all]&quot;')">pip [all]</button>
+            <button class="install-tab" onclick="switchTab(this, 'uvx --from &quot;avito-sdk[gui]&quot; avito-gui')">uvx GUI</button>
+            <button class="install-tab" onclick="switchTab(this, 'uvx --from &quot;avito-sdk[tls,excel]&quot; avito-mcp')">uvx MCP</button>
+            <button class="install-tab" onclick="switchTab(this, 'curl -sS https://eminsk.github.io/ppa/setup.sh | sudo bash && sudo apt install python3-avito-sdk')">Debian/Ubuntu APT</button>
+            <button class="install-tab" onclick="switchTab(this, 'conda install -c conda-forge avito-sdk')">Conda</button>
+          </div>
+          <div class="install-cmd-wrap">
+            <code class="install-cmd">uv add "avito-sdk[all]"</code>
+            <button class="copy-btn" onclick="copyInstall(this)">📋</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Extra</th>
+                <th data-en="Dependencies Installed" data-ru="Устанавливаемые зависимости">Dependencies Installed</th>
+                <th data-en="Purpose" data-ru="Назначение">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>avito-sdk</code> (core)</td>
+                <td><code>beautifulsoup4</code>, <code>openpyxl</code>, <code>requests</code>, <code>tomli</code> (py&lt;3.11)</td>
+                <td data-en="Base client, HTML/JSON extractors, SQLite tracker, CLI, Telegram bot & MCP" data-ru="Базовый клиент, парсер, трекер цен SQLite, CLI, Telegram-бот и MCP">Base client, HTML/JSON extractors, SQLite tracker, CLI, Telegram bot &amp; MCP</td>
+              </tr>
+              <tr>
+                <td><code>[tls]</code></td>
+                <td><code>curl-cffi&gt;=0.7.0</code></td>
+                <td data-en="Recommended: native Safari iOS & Chrome TLS/HTTP2 impersonation" data-ru="Рекомендуется: нативные TLS/HTTP2 отпечатки Safari iOS и Chrome">Recommended: native Safari iOS &amp; Chrome TLS/HTTP2 impersonation</td>
+              </tr>
+              <tr>
+                <td><code>[async]</code></td>
+                <td><code>httpx&gt;=0.24.0</code></td>
+                <td data-en="Async fallback when curl_cffi async session is unavailable" data-ru="Асинхронный фолбэк для AsyncAvitoClient">Async fallback when <code>curl_cffi</code> async session is unavailable</td>
+              </tr>
+              <tr>
+                <td><code>[gui]</code></td>
+                <td><code>customtkinter&gt;=6.0.0</code></td>
+                <td data-en="Dark Desktop GUI application (avito-gui)" data-ru="Настольное приложение CustomTkinter (avito-gui)">Dark Desktop GUI application (<code>avito-gui</code>)</td>
+              </tr>
+              <tr>
+                <td><code>[dataframe]</code></td>
+                <td><code>pandas&gt;=1.5.0</code></td>
+                <td data-en="to_dataframe() export to Pandas" data-ru="Экспорт в Pandas через to_dataframe()"><code>to_dataframe()</code> export to Pandas</td>
+              </tr>
+              <tr>
+                <td><code>[all]</code></td>
+                <td><code>curl-cffi</code>, <code>openpyxl</code>, <code>httpx</code>, <code>pandas</code>, <code>customtkinter</code></td>
+                <td data-en="Full installation with every feature enabled" data-ru="Полная установка всех компонентов">Full installation with every feature enabled</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. GUI -->
+      <section class="doc-section" id="gui">
+        <h3><span>🖥️</span> <span data-en="3. Desktop GUI (AvitoSDK_Pro.exe / avito-gui)" data-ru="3. Настольный интерфейс (AvitoSDK_Pro.exe / avito-gui)">3. Desktop GUI (AvitoSDK_Pro.exe / avito-gui)</span></h3>
+        <p data-en="Run AvitoSDK_Pro.exe on Windows or launch avito-gui from Python. Settings are persisted automatically in storage/gui_config.json."
+           data-ru="Запустите AvitoSDK_Pro.exe в Windows или команду avito-gui из Python. Все настройки автоматически сохраняются в файл storage/gui_config.json.">
+          Run <code>AvitoSDK_Pro.exe</code> on Windows or launch <code>avito-gui</code> from Python. Settings are persisted automatically in <code>storage/gui_config.json</code>.
+        </p>
+
+        <ul>
+          <li><strong data-en="Monitoring tab: " data-ru="Вкладка «Мониторинг»: ">Monitoring tab: </strong><span data-en="multi-URL queue (one search/category URL per line), min/max RUB price bounds, whitelist/blacklist keywords, Seller Blacklist, Enrich Details toggle, Workers slider, check interval + jitter, and Excel export." data-ru="очередь ссылок Авито (по одной на строку), мин/макс цена, белый и чёрный списки слов, чёрный список продавцов, глубокий сбор характеристик, потоки, интервал + рандомизация и выгрузка в Excel.">multi-URL queue (one search/category URL per line), min/max RUB price bounds, whitelist/blacklist keywords, Seller Blacklist, Enrich Details toggle, Workers slider, check interval + jitter, and Excel export.</span></li>
+          <li><strong data-en="Live Feed tab: " data-ru="Вкладка «Живая лента»: ">Live Feed tab: </strong><span data-en="displays newly discovered cards with price, location/address fallback (item.location), price drop badge (📉 -... ₽), and direct Avito links." data-ru="поток найденных объявлений в реальном времени с ценой, адресом/локацией (item.location), бейджем снижения цены (📉 -... ₽) и кнопкой «Открыть на Avito ↗».">displays newly discovered cards with price, location/address fallback (item.location), price drop badge (📉 -... ₽), and direct Avito links.</span></li>
+          <li><strong data-en="Proxies tab: " data-ru="Вкладка «Прокси»: ">Proxies tab: </strong><span data-en="single proxy field + multiline ProxyPool box, MobileProxy.space rotation URL or key, optional spfa.pro API key, and the Check Proxy button." data-ru="поле одиночного прокси + многострочный список ProxyPool, URL ротации или ключ MobileProxy.space, опциональный ключ spfa.pro и кнопка «🔍 Проверить прокси».">single proxy field + multiline ProxyPool box, MobileProxy.space rotation URL or key, optional spfa.pro API key, and the Check Proxy button.</span></li>
+          <li><strong data-en="Telegram tab: " data-ru="Вкладка «Telegram»: ">Telegram tab: </strong><span data-en="Bot Token (@BotFather), Chat/Channel ID, isolated tg_proxy field, Only Text toggle, Include Params toggle, and Test Send button." data-ru="токен бота (@BotFather), ID чата/канала, отдельный прокси только для Telegram (tg_proxy), флаги текста/характеристик и тестовая отправка.">Bot Token (@BotFather), Chat/Channel ID, isolated tg_proxy field, Only Text toggle, Include Params toggle, and Test Send button.</span></li>
+          <li><strong data-en="Event Log & Donate tabs: " data-ru="Вкладки «Журнал событий» и «Донат»: ">Event Log &amp; Donate tabs: </strong><span data-en="live request/failover/SPFA diagnostics and quick support links." data-ru="подробный лог проверок, ротаций IP, ответов WAF и быстрые ссылки поддержки проекта.">live request/failover/SPFA diagnostics and quick support links.</span></li>
+        </ul>
+
+        <div class="callout tip">
+          <strong data-en="Smart Proxy Check in v0.4.9" data-ru="Умная проверка прокси в v0.4.9">Smart Proxy Check in v0.4.9</strong>
+          <span data-en="Tests a real catalog search URL instead of the /rossiya homepage rubricator (which returns 0 listings on 200 OK), measures latency (ms), inspects ProxyPool size, and classifies 407 Proxy Auth, 403/429 Avito WAF blocks (proxy connects, IP blocked), timeouts, and spfa.pro errors."
+                data-ru="Кнопка «Проверить прокси» проверяет реальную страницу поиска/каталога вместо корня /rossiya (который даёт 200 OK с 0 карточек), замеряет пинг (мс), показывает размер пула ProxyPool и чётко разделяет 407 (логин/пароль), 403/429 WAF Авито (сам прокси доступен, но IP ограничен), таймаут и ошибки spfa.pro.">Tests a real catalog search URL instead of the <code>/rossiya</code> homepage rubricator, measures latency (ms), and clearly separates <code>407</code>, <code>403/429 WAF</code>, timeouts, and <code>spfa.pro</code> errors.</span>
+        </div>
+
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <img src="https://raw.githubusercontent.com/eminsk/avito-sdk/main/docs/images/gui_monitor.png" alt="Avito SDK Pro Monitoring tab" loading="lazy">
+            <figcaption class="shot-caption" data-en="Monitoring & Filters tab (v0.4.9 Safari iOS / Chrome TLS)" data-ru="Вкладка «Мониторинг и фильтры» (v0.4.9 Safari iOS / Chrome TLS)">Monitoring &amp; Filters tab</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="https://raw.githubusercontent.com/eminsk/avito-sdk/main/docs/images/gui_feed.png" alt="Avito SDK Pro Live Feed tab" loading="lazy">
+            <figcaption class="shot-caption" data-en="Live Feed tab with location and 📉 price drop alerts" data-ru="Вкладка «Живая лента» со скидками 📉 и локацией">Live Feed tab with 📉 price drops</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="https://raw.githubusercontent.com/eminsk/avito-sdk/main/docs/images/gui_proxy.png" alt="Avito SDK Pro Proxies tab" loading="lazy">
+            <figcaption class="shot-caption" data-en="Proxies tab: multiline ProxyPool, latency check & spfa.pro" data-ru="Вкладка «Прокси»: пул ProxyPool, статус пула и spfa.pro">Proxies tab with multiline ProxyPool</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="https://raw.githubusercontent.com/eminsk/avito-sdk/main/docs/images/gui_tg.png" alt="Avito SDK Pro Telegram tab" loading="lazy">
+            <figcaption class="shot-caption" data-en="Telegram tab with dedicated tg_proxy isolation" data-ru="Вкладка «Telegram» с отдельным прокси (tg_proxy)">Telegram tab with isolated tg_proxy</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 4. Proxies & TLS -->
+      <section class="doc-section" id="proxies">
+        <h3><span>🛡️</span> <span data-en="4. Safari iOS TLS, ProxyPool, MobileProxy & spfa.pro" data-ru="4. Safari iOS TLS, ProxyPool, MobileProxy и spfa.pro">4. Safari iOS TLS, ProxyPool, MobileProxy &amp; spfa.pro</span></h3>
+
+        <h4 data-en="Native Safari iOS TLS Impersonation" data-ru="Нативный TLS-отпечаток Safari iOS">Native Safari iOS TLS Impersonation</h4>
+        <p data-en="With impersonate=&quot;auto&quot; (default), SyncHttpTransport and AsyncHttpTransport discover and rotate native iOS Safari profiles supported by your installed curl_cffi (safari172_ios, safari180_ios, safari184_ios, safari260_ios, safari270_ios, with fallbacks). User-Agent, sec-ch-ua*, and Accept-Language are never overwritten on top of curl_cffi's fingerprint — only contextual Referer and Accept (for JSON item cards) are sent."
+           data-ru="При impersonate=&quot;auto&quot; (по умолчанию) клиенты автоматически выбирают и ротируют нативные профили iOS Safari из установленного curl_cffi (safari172_ios, safari180_ios, safari184_ios, safari260_ios, safari270_ios и фолбэки). Заголовки User-Agent, sec-ch-ua* и Accept-Language не перетираются поверх отпечатка curl_cffi — добавляются только Referer и Accept (для карточек). Повторные запросы с прямого IP применяют мягкий межинтервальный pacing (без задержки первого запроса).">
+          With <code>impersonate="auto"</code> (default), transports rotate native iOS Safari profiles from installed <code>curl_cffi</code> (<code>safari172_ios</code>, <code>safari180_ios</code>, <code>safari184_ios</code>, <code>safari260_ios</code>, <code>safari270_ios</code>). Native <code>User-Agent</code> and <code>Accept-Language</code> stay intact.
+        </p>
+
+        <h4 data-en="4 Supported Proxy Modes" data-ru="4 сценария работы с сетью и прокси">4 Supported Proxy Modes</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Mode" data-ru="Режим">Mode</th>
+                <th data-en="Recommended Load" data-ru="Нагрузка">Recommended Load</th>
+                <th data-en="How It Works" data-ru="Как работает">How It Works</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-en="Direct IP (No Proxy)" data-ru="Прямой IP (без прокси)">Direct IP (No Proxy)</strong></td>
+                <td data-en="Single ad-hoc tests, 1 query" data-ru="Редкие/единичные проверки">Single ad-hoc tests</td>
+                <td data-en="Safari iOS TLS + adaptive inter-request pacing. Frequent bursts from 1 IP will eventually hit IP-level 429." data-ru="Safari iOS TLS + мягкий интервал на повторы. При частом сборе один IP упрётся в лимит 429.">Safari iOS TLS + gentle direct-IP pacing. Frequent bursts trigger IP <code>429</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>ProxyPool</strong> (IPv4 / SOCKS5)</td>
+                <td data-en="10–100+ links 24/7, cheap server IPs" data-ru="Круглосуточный мониторинг через серверные IP">Server pools 24/7</td>
+                <td data-en="Accepts list, multiline text, or proxies.txt in 6 formats. Enforces LRU scheduling, >= 4.0s cooldown per IP, exponential WAF backoff (60s -> 900s), and instant healthy-slot failover." data-ru="Принимает список, текст или proxies.txt в 6 форматах. LRU-распределение, пауза >= 4.0с на каждый IP, экспоненциальный cooldown (60с -> 900с) и мгновенный failover на другой живой IP.">Accepts list, multiline string, or <code>proxies.txt</code> (6 formats). LRU balancing, <code>&gt;= 4.0s</code>/IP spacing, exponential cooldown, instant failover.</td>
+              </tr>
+              <tr>
+                <td><strong>MobileProxy 4G/LTE</strong></td>
+                <td data-en="Heavy enrichment & high concurrency" data-ru="Многопоточный сбор карточек (enrich_details=True)">High load &amp; enrichment</td>
+                <td data-en="Real carrier CGNAT IPs + proxy_change_url / mobileproxy_key rotation on 403/429. Workers auto-capped at 2 * modems_count." data-ru="Мобильные подсети операторов + ротация IP по proxy_change_url или mobileproxy_key. Потоки автоматически ограничиваются до 2 * modems_count.">Carrier NAT IPs + automatic IP rotation via <code>mobileproxy_key</code> / <code>proxy_change_url</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>spfa.pro</strong> Cookies API</td>
+                <td data-en="Datacenter IPs needing browser cookies / phone numbers" data-ru="Серверные прокси + авто-cookies / телефоны ParsePhone">Bypass cookies &amp; phones</td>
+                <td data-en="Supports /api/cookies/ (no proxy string), /api/cookies/mobile/ (with proxy), async 202 /api/unblock/ polling (auto re-purchase after 2 failures), 12h TTL cache, and ParsePhone (/api/phone/)." data-ru="Поддерживает /api/cookies/ (без прокси), /api/cookies/mobile/ (с прокси), очередь 202 в /api/unblock/ (автоперепокупка после 2 сбоев), кэш 12 ч и ParsePhone (/api/phone/).">Supports <code>/api/cookies/</code>, <code>/api/cookies/mobile/</code>, async <code>202</code> <code>/api/unblock/</code> queue, 12h TTL cache, and <code>ParsePhone</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p data-en="Supported proxy string formats in proxy / proxies / tg_proxy:"
+           data-ru="6 поддерживаемых форматов строк прокси (для proxy, proxies и tg_proxy):">Supported proxy string formats:</p>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>proxies.txt</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>http://user:pass@185.123.45.67:8000
+https://user:pass@185.123.45.68:8443
+socks5://user:pass@185.123.45.69:1080
+socks5h://user:pass@185.123.45.70:1080
+user:pass@185.123.45.71:8000
+185.123.45.72:8000:user:pass</code></pre>
+        </div>
+      </section>
+
+      <!-- 5. Python SDK -->
+      <section class="doc-section" id="python-sdk">
+        <h3><span>🐍</span> <span data-en="5. Python SDK Reference (Sync & Async)" data-ru="5. Справочник Python SDK (Sync и Async)">5. Python SDK Reference (Sync &amp; Async)</span></h3>
+
+        <h4 data-en="Quick Start: Search, ProxyPool, PriceTracker & Export" data-ru="Быстрый старт: поиск, ProxyPool, PriceTracker и экспорт">Quick Start: Search, ProxyPool, PriceTracker &amp; Export</h4>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>sync_search_and_export.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>from avito_sdk import AvitoClient, to_excel, to_json, to_dataframe
+
+with AvitoClient(
+    proxies="proxies.txt",      # list, multiline string, or file path -> ProxyPool
+    proxy_min_interval=4.0,     # >= 4.0s per IP automatically for multi-proxy pools
+    proxy_cooldown=60.0,        # exponential cooldown base on 403/429/439
+    tracker_db="avito_prices.db",
+    tg_token="123456:BOT_TOKEN",
+    tg_chat_id="-1001234567890",
+    tg_proxy="socks5://tg_user:tg_pass@host:1080",
+) as client:
+    items = list(
+        client.search(
+            query="MacBook M2",
+            region="moskva",
+            min_price=40000,
+            max_price=110000,
+            sort="date",
+            enrich_details=True,
+            max_workers=4,
+            limit=30,
+            notify_telegram=True,
+            telegram_progress=True,
+            excel_path="macbooks.xlsx",
+        )
+    )
+
+    # Query detected price drops from SQLite tracker
+    for drop in client.tracker.get_price_drops():
+        print(drop["title"], drop["initial_price"], "->", drop["current_price"])
+
+    to_json(items, "macbooks.json")
+    df = to_dataframe(items)</code></pre>
+        </div>
+
+        <h4 data-en="Asynchronous Client (AsyncAvitoClient)" data-ru="Асинхронный клиент (AsyncAvitoClient)">Asynchronous Client (AsyncAvitoClient)</h4>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>async_stream.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>import asyncio
+from avito_sdk import AsyncAvitoClient
+
+async def main():
+    async with AsyncAvitoClient(
+        proxies=["u1:p1@ip1:8000", "u2:p2@ip2:8000"],
+        impersonate="auto",  # rotating native Safari iOS TLS
+        proxy_min_interval=4.0,
+    ) as client:
+        async for item in client.search(
+            query="RTX 4070",
+            region="sankt-peterburg",
+            enrich_details=True,
+            concurrency=2,
+            limit=20,
+        ):
+            print(item.id, item.title, item.price, item.location, item.url)
+
+asyncio.run(main())</code></pre>
+        </div>
+
+        <h4 data-en="Single Item & Catalog URL Scraping" data-ru="Разбор конкретной карточки и готовой ссылки каталога">Single Item &amp; Catalog URL Scraping</h4>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>item_and_scrape_url.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>from avito_sdk import AvitoClient, MobileProxySpace
+
+client = AvitoClient(
+    proxy="http://login:password@proxy-domain.space:port",
+    mobileproxy_key="YOUR_ROTATION_KEY",  # auto-builds changeip.mobileproxy.space URL
+)
+
+# 1. Scrape exact filtered Avito URL from your browser
+items = client.scrape_url(
+    url="https://www.avito.ru/moskva/noutbuki?cd=1&amp;s=104",
+    max_pages=2,
+    enrich_details=True,
+    excel_path="laptops.xlsx",
+)
+
+# 2. Fetch full item specs, seller & views
+item = client.get_item(1234567890)
+print(item.title, item.price, item.location, item.seller_name, item.seller_id)
+print(item.total_views, item.today_views, item.params, item.description)
+
+# 3. Optional manual mobile IP rotation
+mps = MobileProxySpace.from_key("YOUR_ROTATION_KEY")
+res = mps.rotate_ip(wait_reconnect=True)</code></pre>
+        </div>
+
+        <h4 data-en="Core AvitoClient Parameters & Item Fields" data-ru="Основные параметры AvitoClient и поля Item">Core <code>AvitoClient</code> Parameters &amp; <code>Item</code> Fields</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Symbol / Parameter" data-ru="Класс / Параметр">Symbol / Parameter</th>
+                <th data-en="Default / Type" data-ru="Тип / Значение">Default / Type</th>
+                <th data-en="Description" data-ru="Описание">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AvitoClient(proxy, proxies, ...)</code></td>
+                <td><code>Optional[str]</code> / <code>Sequence</code> / <code>Path</code></td>
+                <td data-en="Supports single proxy, multiline/list/file ProxyPool, proxy_change_url, mobileproxy_key, modems_count=1, proxy_min_interval, proxy_cooldown=60.0, tg_proxy, spfa cookies/fingerprint."
+                    data-ru="Одиночный proxy или пул proxies, proxy_change_url, mobileproxy_key, modems_count=1, proxy_min_interval, proxy_cooldown=60.0, отдельный tg_proxy, cookies/user_agent/fingerprint.">Single <code>proxy</code> or <code>proxies</code> pool, <code>proxy_change_url</code>, <code>mobileproxy_key</code>, <code>tg_proxy</code>, <code>user_agent</code>, <code>fingerprint</code>.</td>
+              </tr>
+              <tr>
+                <td><code>AvitoClient.from_config(...)</code></td>
+                <td><code>path="config.toml"</code></td>
+                <td data-en="Initializes AvitoClient, ProxyPool, MobileProxy URL, and TelegramNotifier (with proxy_notifier/tg_proxy) directly from TOML."
+                    data-ru="Создаёт AvitoClient, ProxyPool и TelegramNotifier (включая proxy_notifier/tg_proxy) напрямую из config.toml.">Initializes client, <code>ProxyPool</code>, and <code>TelegramNotifier</code> (with <code>proxy_notifier</code>/<code>tg_proxy</code>) from TOML.</td>
+              </tr>
+              <tr>
+                <td><code>Item</code> fields</td>
+                <td>dataclass</td>
+                <td data-en="id, title, price, old_price, price_drop (property), url, location (property: location_name/address fallback), seller_name, seller_id, category_name, total_views, today_views, is_promotion, published_at, params (dict), description."
+                    data-ru="id, title, price, old_price, price_drop (свойство), url, location (location_name/address), seller_name, seller_id, category_name, total_views, today_views, is_promotion, published_at, params (dict), description."><code>id</code>, <code>title</code>, <code>price</code>, <code>old_price</code>, <code>price_drop</code>, <code>url</code>, <code>location</code>, <code>seller_name</code>, <code>seller_id</code>, <code>total_views</code>, <code>today_views</code>, <code>params</code>, <code>description</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Telegram Bot -->
+      <section class="doc-section" id="telegram">
+        <h3><span>🤖</span> <span data-en="6. Interactive Telegram Bot & tg_proxy Isolation" data-ru="6. Интерактивный Telegram-бот и изоляция tg_proxy">6. Interactive Telegram Bot &amp; <code>tg_proxy</code> Isolation</span></h3>
+        <p data-en="AvitoTelegramBot provides an interactive controller inside Telegram with live green/white progress bars, automatic Excel (.xlsx) report delivery, and dedicated tg_proxy routing so blocked networks never interfere with Avito proxies."
+           data-ru="AvitoTelegramBot позволяет запускать сбор и настраивать прокси прямо в чате Telegram: с живым прогресс-баром, автовыгрузкой готовых .xlsx отчётов и раздельным tg_proxy (API Telegram не конфликтует с прокси для Авито).">
+          <code>AvitoTelegramBot</code> lets you manage scraping right inside Telegram chat with live progress bars, automatic <code>.xlsx</code> upload, and dedicated <code>tg_proxy</code> routing.
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>run_telegram_bot.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>from avito_sdk import AvitoTelegramBot
+
+bot = AvitoTelegramBot(
+    bot_token="123456:ABC-DEF_BOT_TOKEN",
+    proxies=["user1:pass1@ip1:8000", "user2:pass2@ip2:8000"],
+    tg_proxy="socks5://tg_user:tg_pass@host:1080",  # used for Bot API &amp; getUpdates
+    workers=4,
+    limit=30,
+)
+bot.run_polling()</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Command" data-ru="Команда">Command</th>
+                <th data-en="Description (v0.4.9)" data-ru="Назначение (v0.4.9)">Description (v0.4.9)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/start</code></td><td data-en="Main welcome menu and active status summary" data-ru="Главное меню и текущее состояние бота">Main menu &amp; active status</td></tr>
+              <tr><td><code>/search &lt;query&gt;</code></td><td data-en="Scrape listings by keyword with live progress bar and Excel .xlsx export" data-ru="Запуск поиска с живым прогресс-баром и отправкой файла .xlsx">Scrape listings + live progress + <code>.xlsx</code></td></tr>
+              <tr><td><code>/proxy &lt;url|off&gt;</code></td><td data-en="Set one/multi-line proxies or disable with /proxy off (optional rotation URL as 2nd line)" data-ru="Установить одиночный прокси, несколько строк сразу или отключить командой /proxy off">Set proxy / multi-line pool or <code>/proxy off</code></td></tr>
+              <tr><td><code>/proxies &lt;list|off&gt;</code></td><td data-en="Configure or clear ProxyPool on the fly right in chat" data-ru="Настроить или очистить пул серверных прокси (ProxyPool) на лету">Configure/clear <code>ProxyPool</code></td></tr>
+              <tr><td><code>/tg_proxy &lt;url|off&gt;</code></td><td data-en="Set or disable dedicated proxy for Telegram Bot API (secrets masked in status)" data-ru="Задать или выключить отдельный прокси только для Telegram API (пароль маскируется)">Set/clear isolated Telegram API proxy</td></tr>
+              <tr><td><code>/workers &lt;1..16&gt;</code></td><td data-en="Configure enrichment worker threads (capped safely for single modems, scaled for pools)" data-ru="Настроить потоки парсинга (1–2 для 1 модема, масштабируются для ProxyPool)">Set enrichment worker threads</td></tr>
+              <tr><td><code>/limit &lt;10..5000&gt;</code></td><td data-en="Default item limit per search command" data-ru="Лимит объявлений на один запрос поиска">Default items limit per search</td></tr>
+              <tr><td><code>/status</code></td><td data-en="Shows masked mode (ProxyPool / Mobile 4G / Direct Safari iOS TLS), pool size, and tg_proxy status" data-ru="Статус режима (ProxyPool / Мобильный прокси / Прямой IP Safari TLS), размер пула и tg_proxy">Show active proxy mode, pool size &amp; <code>tg_proxy</code></td></tr>
+              <tr><td><code>/code</code></td><td data-en="Prints minimal up-to-date v0.4.9 Python quick-start snippet" data-ru="Показывает минимальный рабочий пример кода под v0.4.9">Minimal v0.4.9 Python snippet</td></tr>
+              <tr><td><code>/help</code></td><td data-en="Command manual and usage examples" data-ru="Справка по всем командам и примеры запуска">Full command guide</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. CLI & config.toml -->
+      <section class="doc-section" id="cli">
+        <h3><span>💻</span> <span data-en="7. CLI (avito-sdk / avito-parser) & config.toml" data-ru="7. Консольная утилита CLI и config.toml">7. CLI &amp; <code>config.toml</code></span></h3>
+        <p data-en="Entry points avito, avito-sdk, and avito-parser expose 6 subcommands (plus standalone avito-gui and avito-mcp):"
+           data-ru="После установки доступны команды avito, avito-sdk и avito-parser с 6 подкомандами (а также отдельные avito-gui и avito-mcp):">
+          Entry points <code>avito</code>, <code>avito-sdk</code>, and <code>avito-parser</code> expose 6 subcommands:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>cli_examples.sh</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># 1. Search with ProxyPool + isolated Telegram proxy + Excel export
+avito-sdk search "видеокарта" --region moskva --min-price 20000 --max-price 80000 \
+  --proxies proxies.txt --workers 4 --enrich \
+  --tg-token "123456:BOT_TOKEN" --tg-chat-id "-1001234567890" \
+  --tg-proxy "socks5://user:pass@host:1080" \
+  --output gpu.xlsx
+
+# 2. Launch interactive Telegram controller
+avito-sdk bot --tg-token "123456:BOT_TOKEN" \
+  --proxies proxies.txt --tg-proxy "socks5://user:pass@host:1080" --workers 4 -n 30
+
+# 3. Fetch single item specs / inspect local SQLite price drops / run TOML workflow
+avito-sdk item 3854129841 -o item.json
+avito-sdk drops --db avito_prices.db
+avito-sdk config config.toml</code></pre>
+        </div>
+
+        <h4 data-en="Sample config.toml (Compatible with AvitoClient.from_config)" data-ru="Пример config.toml (совместим с AvitoClient.from_config)">Sample <code>config.toml</code></h4>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>config.toml</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>[avito]
+urls = ["https://www.avito.ru/moskva/noutbuki?cd=1&amp;s=104"]
+proxies = [
+  "http://user1:pass1@185.123.45.67:8000",
+  "socks5://user2:pass2@185.123.45.68:1080",
+]
+proxy_min_interval = 4.0
+proxy_cooldown = 60.0
+impersonate = "auto"
+
+# Optional mobile rotation or spfa.pro cookie bypass:
+# proxy_change_url = "https://changeip.mobileproxy.space/?proxy_key=..."
+# use_bypass_api = true
+# cookies_api_key = "YOUR_SPFA_KEY"
+
+tg_token = "123456:BOT_TOKEN"
+tg_chat_id = ["-1001234567890"]
+proxy_notifier = "socks5://tg_user:tg_pass@host:1080"  # alias: tg_proxy
+
+min_price = 30000
+max_price = 120000
+ignore_reserv = true
+parse_params = true
+parse_description = true
+save_xlsx = true
+max_workers = 2</code></pre>
+        </div>
+      </section>
+
+      <!-- 8. MCP Server -->
+      <section class="doc-section" id="mcp">
+        <h3><span>🔌</span> <span data-en="8. Native MCP Server (avito-mcp)" data-ru="8. Нативный MCP-сервер (avito-mcp) для ИИ-агентов">8. Native MCP Server (<code>avito-mcp</code>)</span></h3>
+        <p data-en="avito-mcp implements JSON-RPC 2.0 over stdio for Claude Desktop, Claude Code, Google Antigravity, Cursor, Codex, and Windsurf (also container-ready via the repository Dockerfile)."
+           data-ru="Сервер avito-mcp работает по стандарту JSON-RPC 2.0 (stdio) и подключается к Claude Desktop, Claude Code, Google Antigravity, Cursor, Codex и Windsurf (также поддерживается запуск в Docker).">
+          <code>avito-mcp</code> implements JSON-RPC 2.0 over <code>stdio</code> for Claude Desktop, Claude Code, Google Antigravity, Cursor, Codex, and Windsurf.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Tool" data-ru="Инструмент">Tool</th>
+                <th data-en="Description" data-ru="Описание">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>avito_search</code></td><td data-en="Search Avito with price bounds, white/black keywords, reserve filtering, detail enrichment, and Excel export (excel_path)" data-ru="Поиск по Авито с фильтрами цен, белыми/чёрными словами, сбором характеристик и выгрузкой в Excel (excel_path)">Search with filters, detail enrichment, and Excel export</td></tr>
+              <tr><td><code>avito_get_item</code></td><td data-en="Fetch full item parameters, seller info, description, and view counts by item_id" data-ru="Получение всех характеристик карточки, описания, продавца и просмотров по item_id">Full card details, seller &amp; view counts by <code>item_id</code></td></tr>
+              <tr><td><code>avito_price_drops</code></td><td data-en="Query SQLite database (avito_prices.db) for detected price drops" data-ru="Просмотр снижений цен и истории из локальной SQLite-базы avito_prices.db">Query SQLite price-drop history</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>mcp_config.json &amp; CLI Setup</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># Quick registration:
+agy mcp add avito -- avito-mcp --workers 2
+# or Claude Code:
+claude mcp add avito avito-mcp -- --workers 2
+
+# Or in mcp_config.json / .cursor/mcp.json:
+{
+  "mcpServers": {
+    "avito": {
+      "command": "uvx",
+      "args": ["--from", "avito-sdk[tls,excel]", "avito-mcp", "--workers", "2"],
+      "env": {
+        "AVITO_PROXY": "http://user:pass@ip:port",
+        "AVITO_PROXIES": "proxies.txt",
+        "AVITO_PROXY_CHANGE_URL": "https://changeip.mobileproxy.space/?proxy_key=KEY",
+        "AVITO_TRACKER_DB": "avito_prices.db",
+        "AVITO_TG_TOKEN": "123456:BOT_TOKEN",
+        "AVITO_TG_CHAT_ID": "-1001234567890",
+        "AVITO_TG_PROXY": "socks5://tguser:tgpass@host:1080"
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- 9. Troubleshooting -->
+      <section class="doc-section" id="troubleshooting">
+        <h3><span>🔧</span> <span data-en="9. Troubleshooting HTTP Statuses & Edge Cases" data-ru="9. Разбор частых ошибок (407 / 403 / 429)">9. Troubleshooting HTTP Statuses &amp; Edge Cases</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Symptom / Code" data-ru="Ошибка / Симптом">Symptom / Code</th>
+                <th data-en="Root Cause" data-ru="Причина">Root Cause</th>
+                <th data-en="How to Fix" data-ru="Как исправить">How to Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HTTP 407 Proxy Auth Required</strong></td>
+                <td data-en="Wrong proxy username/password, unwhitelisted client IP, or invalid proxy format." data-ru="Неверный логин/пароль прокси, IP ПК не добавлен в whitelist кабинета или ошибка в строке прокси.">Wrong credentials or client IP not whitelisted</td>
+                <td data-en="Re-copy exact credentials from your provider dashboard and verify via the GUI Check Proxy button." data-ru="Скопируйте точные логин и пароль из личного кабинета прокси-провайдера и нажмите «Проверить прокси».">Check credentials in provider dashboard and test again.</td>
+              </tr>
+              <tr>
+                <td><strong>HTTP 403 / 429 / 439 WAF</strong></td>
+                <td data-en="Proxy works, but Avito rate-limited the exit IP (common on frequent direct/datacenter bursts)." data-ru="Сам прокси работает, но Авито ограничил частоту запросов с этого IP (типично при частых запросах с 1 IP).">Exit IP rate-limited by Avito</td>
+                <td data-en="Increase check interval (>= 20–30s on static IP), use a multi-IP ProxyPool (>= 4s/IP), attach spfa.pro API key, or switch to rotating 4G mobile proxies." data-ru="Увеличьте интервал (20–30с на 1 IP), используйте пул ProxyPool, подключите spfa.pro или мобильный 4G-прокси с ротацией IP.">Increase interval, add multiple IPs to <code>ProxyPool</code>, or use 4G rotating proxy / <code>spfa.pro</code>.</td>
+              </tr>
+              <tr>
+                <td><strong data-en="0 items returned on homepage" data-ru="0 карточек на стартовой ссылке">0 items returned</strong></td>
+                <td data-en="Monitoring the root /rossiya homepage rubricator instead of an actual search/category URL." data-ru="В качестве ссылки указана главная страница /rossiya вместо каталога или поиска с фильтрами.">Root <code>/rossiya</code> URL used instead of search URL</td>
+                <td data-en="Copy a real search or category URL (e.g. https://www.avito.ru/moskva/noutbuki?q=macbook&amp;s=104)." data-ru="Откройте нужный поиск/категорию на Авито с фильтрами и скопируйте полный URL из адресной строки.">Use a full search/category URL from Avito.</td>
+              </tr>
+              <tr>
+                <td data-en="Telegram bot timeout in restricted networks" data-ru="Таймаут Telegram-бота при блокировке РКН">Telegram timeout</td>
+                <td data-en="ISP blocks api.telegram.org." data-ru="Провайдер ограничивает доступ к api.telegram.org.">ISP throttles Telegram API</td>
+                <td data-en="Set tg_proxy / proxy_notifier (SOCKS5 or HTTP proxy outside restricted network) without affecting Avito scraping proxies." data-ru="Укажите отдельный tg_proxy (или команду /tg_proxy в боте) — парсинг Авито останется на своих прокси.">Set dedicated <code>tg_proxy</code> / <code>/tg_proxy</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html" data-en="Home Portal" data-ru="Главная страница">Home Portal</a>
+        <a href="https://github.com/eminsk/avito-sdk" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://pypi.org/project/avito-sdk/" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://eminsk.github.io/ppa/">Debian PPA</a>
+        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">@avito_sdk_pro</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • Avito SDK Pro v0.4.9 Documentation</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    let currentLang = 'en';
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'ru' ? 'ru' : 'en';
+      document.getElementById('langFlag').textContent = currentLang === 'en' ? '🇷🇺' : '🇬🇧';
+      document.getElementById('langText').textContent = currentLang === 'en' ? 'RU' : 'EN';
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem('eminsk_lang', currentLang); } catch (e) {}
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.getAttribute('data-en');
+      });
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'en' ? 'ru' : 'en');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function switchTab(btn, cmd) {
+      const box = btn.closest('.install-box');
+      box.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      box.querySelector('.install-cmd').textContent = cmd;
+    }
+
+    function copyInstall(btn) {
+      const cmd = btn.closest('.install-box').querySelector('.install-cmd').textContent.trim();
+      navigator.clipboard.writeText(cmd).then(() => {
+        showToast(currentLang === 'ru' ? 'Скопировано!' : 'Copied!');
+        btn.textContent = '✓';
+        setTimeout(() => { btn.textContent = '📋'; }, 1800);
+      });
+    }
+
+    function copyCode(btn) {
+      const code = btn.closest('.code-wrap').querySelector('pre code').textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(currentLang === 'ru' ? 'Код скопирован!' : 'Code copied!');
+        const prev = btn.textContent;
+        btn.textContent = '✓';
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      });
+    }
+
+    // Highlight active section in TOC + apply initial language
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = localStorage.getItem('eminsk_lang');
+      if (urlLang === 'ru' || (!urlLang && savedLang === 'ru')) {
+        applyLanguage('ru');
+      } else if (urlLang === 'en') {
+        applyLanguage('en');
+      }
+    } catch (e) {}
+
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const sections = document.querySelectorAll('section.doc-section');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(a => a.classList.remove('active'));
+          const hit = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+          if (hit) hit.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
