@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WB SDK Pro (wb-sdk-pro v2.6.0) — CDN Router, WB Wallet, ProxyPool, WBAAS, AI &amp; MCP Docs</title>
+
+  <meta name="description" content="Complete bilingual (EN/RU) documentation for WB SDK Pro (wb-sdk-pro v2.6.0): Sync &amp; Async Wildberries SDK, wbbasket.ru CDN basket-01..65+ router, feedbacks1/2 sharding, live WB Wallet &amp; Club calculator, preset catalog redirect, x-wbaas-token UA alignment, ProxyPool (6 formats), Free/Paid AI (g4f/Ollama/OpenAI/DeepSeek), WBTelegramBot, 13 CLI commands, 9 MCP tools (wb-mcp), Windows .exe GUI, and APT PPA.">
+  <meta name="keywords" content="wb-sdk-pro, wildberries_parser, wb parser python, wb wallet calculator, wb rank tracker, wb smart review, wbbasket cdn, feedbacks1 feedbacks2, x-wbaas-token, wb-mcp, wb-gui, wb-telegram-bot, proxypool wildberries, парсер вайлдберриз python, вб кошелек api">
+  <meta name="author" content="M_N_Nik (@eminsk)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://eminsk.github.io/wb-sdk-pro.html">
+  <link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/wb-sdk-pro.html">
+  <link rel="alternate" hreflang="en" href="https://eminsk.github.io/wb-sdk-pro.html">
+  <link rel="alternate" hreflang="ru" href="https://eminsk.github.io/wb-sdk-pro.html?lang=ru">
+  <meta name="theme-color" content="#080c14">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eminsk.github.io/wb-sdk-pro.html">
+  <meta property="og:site_name" content="M_N_Nik (@eminsk) Developer Portal">
+  <meta property="og:title" content="WB SDK Pro (wb-sdk-pro v2.6.0) — Complete Documentation (EN / RU)">
+  <meta property="og:description" content="Wildberries Sync/Async SDK, wbbasket CDN, WB Wallet, Search Rank &amp; Preset Redirect, x-wbaas-token Alignment, ProxyPool, WBTelegramBot, 13 CLI, 9 MCP Tools &amp; Windows .exe.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/eminsk/wildberries_parser/master/docs/images/gui_parser.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WB SDK Pro v2.6.0 — Wildberries SDK, Windows GUI, Telegram Bot &amp; MCP Docs">
+  <meta name="twitter:description" content="CDN basket-01..65+ router, WB Wallet async math, x-wbaas-token alignment, ProxyPool, Free AI (g4f/Ollama) &amp; 9 MCP Tools.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/eminsk/wildberries_parser/master/docs/images/gui_parser.png">
+
+  <link rel="help" href="https://eminsk.github.io/llms.txt" type="text/plain" title="LLMs.txt">
+  <link rel="help" href="https://eminsk.github.io/llms-full.txt" type="text/plain" title="Full LLM Index">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://eminsk.github.io/wb-sdk-pro.html#article",
+        "headline": "WB SDK Pro (wb-sdk-pro v2.6.0) — Technical Documentation & Reference",
+        "description": "Developer guide covering installation, ProxyPool (6 formats + LRU + failover), Chrome/Safari TLS rotation, x-wbaas-token User-Agent alignment, preset catalog redirects, Sync & Async WBWalletCalculator/AsyncWBClient, WBTelegramBot, 13 CLI commands, and 9-tool MCP Server (wb-mcp).",
+        "url": "https://eminsk.github.io/wb-sdk-pro.html",
+        "inLanguage": ["en", "ru"],
+        "dateModified": "2026-11-29",
+        "author": {
+          "@type": "Person",
+          "name": "M_N_Nik",
+          "alternateName": "eminsk",
+          "url": "https://github.com/eminsk"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "WB SDK Pro (wb-sdk-pro)",
+          "softwareVersion": "2.6.0",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Windows, Linux, macOS",
+          "programmingLanguage": "Python",
+          "codeRepository": "https://github.com/eminsk/wildberries_parser",
+          "downloadUrl": "https://github.com/eminsk/wildberries_parser/releases/download/v2.6.0/WBSDK_Pro_Windows_x64.zip",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #060911;
+      --bg-card: rgba(15, 20, 36, 0.9);
+      --bg-subtle: rgba(24, 29, 52, 0.72);
+      --bg-code: #0a0d1a;
+      --text: #e6eefb;
+      --text-muted: #93a4be;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #c084fc;
+      --accent-green: #00ffa3;
+      --accent-amber: #fbb034;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(192, 132, 252, 0.45);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
+      --radius: 12px;
+      --transition: all 0.22s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(0, 255, 163, 0.04) 0%, transparent 50%);
+      color: var(--text); font-family: var(--font-sans); line-height: 1.68;
+      min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    }
+
+    a { color: var(--accent-purple); text-decoration: none; transition: var(--transition); }
+    a:hover { color: #fff; text-shadow: 0 0 10px rgba(192, 132, 252, 0.45); }
+    code { font-family: var(--font-mono); font-size: 0.88em; background: rgba(255, 255, 255, 0.06); padding: 2px 6px; border-radius: 5px; color: #e9d5ff; }
+    pre code { background: none; padding: 0; color: #ede9fe; font-size: 13px; line-height: 1.55; }
+
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    header.site-header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(18px); background: rgba(6, 9, 17, 0.85); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #c084fc);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff;
+      font-family: var(--font-mono); box-shadow: 0 0 18px rgba(124, 58, 237, 0.45);
+    }
+    .brand-text h1 { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+    .brand-text p { font-size: 12px; color: var(--text-muted); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-link { font-size: 13px; font-weight: 500; color: var(--text-muted); padding: 6px 10px; border-radius: 7px; border: 1px solid transparent; }
+    .nav-link:hover { color: #fff; border-color: var(--border); background: rgba(255, 255, 255, 0.04); text-shadow: none; }
+    .lang-btn {
+      background: rgba(192, 132, 252, 0.14); border: 1px solid rgba(192, 132, 252, 0.35);
+      color: #fff; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600;
+      transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .lang-btn:hover { background: rgba(192, 132, 252, 0.25); border-color: var(--accent-purple); }
+
+    .docs-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; padding: 32px 0 64px; align-items: start; }
+    aside.toc { position: sticky; top: 88px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .toc-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 12px; font-weight: 700; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .toc-list a { display: block; padding: 7px 10px; border-radius: 7px; color: var(--text-muted); font-size: 13px; font-weight: 500; border-left: 2px solid transparent; }
+    .toc-list a:hover, .toc-list a.active { color: #fff; background: rgba(192, 132, 252, 0.1); border-left-color: var(--accent-purple); text-shadow: none; }
+    .toc-meta { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+
+    article.doc-main { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .doc-hero {
+      background: linear-gradient(145deg, rgba(22, 16, 44, 0.94), rgba(14, 21, 38, 0.9));
+      border: 1px solid rgba(192, 132, 252, 0.28); border-radius: 16px; padding: 32px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 20px;
+      font-size: 12px; font-family: var(--font-mono); font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: var(--text);
+    }
+    .pill.purple { background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.4); color: var(--accent-purple); }
+    .pill.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.35); color: var(--accent-green); }
+    .pill.cyan { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35); color: var(--accent-cyan); }
+    .pill.amber { background: rgba(251, 176, 52, 0.12); border-color: rgba(251, 176, 52, 0.35); color: var(--accent-amber); }
+
+    .doc-hero h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; color: #fff; }
+    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 860px; margin-bottom: 20px; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: #fff;
+    }
+    .btn-link:hover { border-color: var(--accent-purple); background: rgba(192, 132, 252, 0.14); color: #fff; }
+    .btn-link.primary { background: rgba(124, 58, 237, 0.3); border-color: rgba(192, 132, 252, 0.5); color: #fff; }
+    .btn-link.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.4); color: var(--accent-green); }
+
+    section.doc-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; scroll-margin-top: 86px; }
+    section.doc-section h3 {
+      font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    section.doc-section h4 { font-size: 16px; font-weight: 700; color: #fff; margin: 22px 0 10px; }
+    section.doc-section p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 14px; }
+    section.doc-section ul, section.doc-section ol { color: var(--text-muted); font-size: 14.5px; padding-left: 20px; margin-bottom: 14px; }
+    section.doc-section li { margin-bottom: 7px; }
+    section.doc-section li strong { color: #e2e8f0; }
+
+    .callout {
+      border-radius: 10px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px;
+      border-left: 3px solid var(--accent-purple); background: rgba(192, 132, 252, 0.07); color: #e4daf8;
+    }
+    .callout.warn { border-left-color: var(--accent-amber); background: rgba(251, 176, 52, 0.08); color: #f6e7c8; }
+    .callout.tip { border-left-color: var(--accent-green); background: rgba(0, 255, 163, 0.07); color: #d6f5ea; }
+    .callout strong { color: #fff; display: block; margin-bottom: 4px; }
+
+    .code-wrap { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between; padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
+      padding: 3px 9px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: var(--transition);
+    }
+    .copy-btn:hover { border-color: var(--accent-purple); color: var(--accent-purple); }
+    .code-wrap pre { padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); }
+
+    .install-box { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
+    .install-tabs { display: flex; flex-wrap: wrap; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border); }
+    .install-tab {
+      background: none; border: none; color: var(--text-muted); padding: 9px 14px;
+      font-size: 12.5px; font-family: var(--font-mono); font-weight: 600; cursor: pointer;
+      border-bottom: 2px solid transparent; transition: var(--transition);
+    }
+    .install-tab.active { color: #fff; border-bottom-color: var(--accent-purple); background: rgba(192, 132, 252, 0.09); }
+    .install-cmd-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+    .install-cmd { background: none; padding: 0; font-family: var(--font-mono); font-size: 13px; color: var(--accent-green); overflow-x: auto; white-space: nowrap; user-select: all; }
+
+    .table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th { background: rgba(255, 255, 255, 0.04); color: #fff; font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-muted); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: #e6eefb; }
+
+    .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 14px 0; }
+    .shot-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: var(--transition); }
+    .shot-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .shot-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+    .shot-caption { padding: 10px 12px; font-size: 12.5px; color: var(--text-muted); }
+
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0; }
+    .mini-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+    .mini-card h5 { font-size: 14px; color: #fff; margin-bottom: 6px; font-weight: 700; }
+    .mini-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 0; }
+
+    footer.site-footer { border-top: 1px solid var(--border); background: rgba(5, 8, 15, 0.95); padding: 32px 0; margin-top: auto; text-align: center; }
+    .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+    .footer-links a { color: var(--text-muted); font-size: 13.5px; }
+    .footer-copy { color: #586882; font-size: 12.5px; font-family: var(--font-mono); }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--accent-green); color: #000;
+      padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; font-family: var(--font-mono);
+      box-shadow: 0 4px 20px rgba(0, 255, 163, 0.4); opacity: 0; transform: translateY(16px);
+      transition: all 0.25s ease; pointer-events: none; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      aside.toc { position: static; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 14px; }
+      .docs-layout { gap: 18px; padding: 18px 0 44px; }
+      .doc-hero, section.doc-section { padding: 18px 16px; }
+      .shot-grid, .mini-grid { grid-template-columns: 1fr; }
+      .header-actions { gap: 6px; }
+      .nav-link { font-size: 12px; padding: 5px 8px; }
+      th { white-space: normal; }
+    }
+  </style>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114660351', 'ym');
+    ym(114660351, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+</head>
+<body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114660351" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="avatar" title="Back to eminsk.github.io">WB</a>
+        <div class="brand-text">
+          <h1>WB SDK Pro <span style="color: var(--accent-purple);">v2.6.0</span></h1>
+          <p data-en="Technical Documentation & API Reference" data-ru="Техническая документация и справочник API">Technical Documentation &amp; API Reference</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="nav-link" data-en="← All Projects" data-ru="← Все проекты">← All Projects</a>
+        <a href="avito-sdk.html" class="nav-link">Avito SDK</a>
+        <a href="ozon-sdk-pro.html" class="nav-link">Ozon SDK</a>
+        <a href="#proxies" class="nav-link" data-en="ProxyPool & WBAAS" data-ru="ProxyPool и WBAAS">ProxyPool &amp; WBAAS</a>
+        <a href="#python-sdk" class="nav-link">Python SDK</a>
+        <a href="#telegram" class="nav-link">Telegram Bot</a>
+        <a href="#mcp" class="nav-link">MCP</a>
+        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener" class="nav-link">@avito_sdk_pro ↗</a>
+        <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">
+          <span id="langFlag">🇷🇺</span> <span id="langText">RU</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container docs-layout">
+    <aside class="toc">
+      <div class="toc-title" data-en="On This Page" data-ru="Содержание">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#overview" data-en="1. Overview &amp; CDN Sharding" data-ru="1. Обзор и CDN-роутер">1. Overview &amp; CDN Sharding</a></li>
+        <li><a href="#install" data-en="2. Installation &amp; Extras" data-ru="2. Установка и модули">2. Installation &amp; Extras</a></li>
+        <li><a href="#gui" data-en="3. 7-Tab Desktop GUI (.exe)" data-ru="3. 7-вкладочный GUI (.exe)">3. 7-Tab Desktop GUI (.exe)</a></li>
+        <li><a href="#proxies" data-en="4. ProxyPool, TLS &amp; WBAAS" data-ru="4. ProxyPool, TLS и WBAAS">4. ProxyPool, TLS &amp; WBAAS</a></li>
+        <li><a href="#python-sdk" data-en="5. Sync/Async SDK &amp; Wallet" data-ru="5. Sync/Async SDK и Кошелёк">5. Sync/Async SDK &amp; Wallet</a></li>
+        <li><a href="#reviews-ai" data-en="6. Smart Reviews &amp; AI" data-ru="6. Умные отзывы и AI">6. Smart Reviews &amp; AI</a></li>
+        <li><a href="#telegram" data-en="7. WBTelegramBot &amp; /proxies" data-ru="7. WBTelegramBot и /proxies">7. WBTelegramBot &amp; /proxies</a></li>
+        <li><a href="#cli" data-en="8. CLI (13 Commands)" data-ru="8. CLI (13 команд)">8. CLI (13 Commands)</a></li>
+        <li><a href="#mcp" data-en="9. MCP Server (wb-mcp)" data-ru="9. MCP-сервер (wb-mcp)">9. MCP Server (wb-mcp)</a></li>
+      </ul>
+      <div class="toc-meta">
+        <a href="https://github.com/eminsk/wildberries_parser/releases/tag/v2.6.0" target="_blank" rel="noopener">📦 Release v2.6.0 (.exe / .deb) ↗</a>
+        <a href="https://pypi.org/project/wb-sdk-pro/" target="_blank" rel="noopener">🐍 PyPI: wb-sdk-pro ↗</a>
+        <a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">🐧 Debian/Ubuntu PPA ↗</a>
+        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">📢 Telegram @avito_sdk_pro ↗</a>
+        <a href="https://github.com/eminsk/wildberries_parser/issues" target="_blank" rel="noopener">🐛 GitHub Issues ↗</a>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <section class="doc-hero">
+        <div class="badge-row">
+          <span class="pill purple">v2.6.0 • 2026-11-29</span>
+          <span class="pill green">wbbasket CDN + ProxyPool + WBAAS Alignment</span>
+          <span class="pill cyan">Async WBWalletCalculator + Search Parity</span>
+          <span class="pill amber">CPython 3.8–3.16 • No-GIL • PyPy</span>
+        </div>
+        <h2 data-en="WB SDK Pro (wb-sdk-pro) — Complete Documentation" data-ru="WB SDK Pro (wb-sdk-pro) — Полная документация">WB SDK Pro (wb-sdk-pro) — Complete Documentation</h2>
+        <p data-en="4-in-1 Wildberries ecosystem merging Sync/Async Python SDK (with ParseWB compatibility), dynamic basket-01..65+ CDN router, feedbacks1/2 sharding, live WB Wallet &amp; Club async calculator, Preset catalog redirects, x-wbaas-token User-Agent alignment, 6-format LRU ProxyPool, Smart Review Analyzer + Free/Paid AI, WBTelegramBot, 13 CLI commands, 9 MCP tools, and 7-tab Windows .exe GUI."
+           data-ru="Универсальный 4-в-1 комплекс для Wildberries: Sync/Async Python SDK (с совместимостью ParseWB), динамический роутер корзин basket-01..65+, шардированные отзывы feedbacks1/2, асинхронный калькулятор WB Кошелька/Клуба, редирект preset-каталогов, автовыравнивание x-wbaas-token + User-Agent, LRU ProxyPool (6 форматов), Smart Review Analyzer + Free/Paid AI, WBTelegramBot, 13 CLI, 9 MCP и Windows .exe GUI.">
+          4-in-1 Wildberries ecosystem with direct <code>wbbasket.ru</code> CDN, <code>feedbacks1/2</code> sharding, async WB Wallet math, preset catalog redirect, <code>x-wbaas-token</code> alignment, 6-format LRU <code>ProxyPool</code>, Smart Reviews AI, Telegram Bot, 13 CLI, 9 MCP tools, and 7-tab Windows GUI.
+        </p>
+        <div class="cta-row">
+          <a href="https://github.com/eminsk/wildberries_parser/releases/download/v2.6.0/WBSDK_Pro_Windows_x64.zip" class="btn-link primary">⬇ Windows .exe v2.6.0</a>
+          <a href="https://github.com/eminsk/wildberries_parser" target="_blank" rel="noopener" class="btn-link">⭐ GitHub Repo ↗</a>
+          <a href="https://pypi.org/project/wb-sdk-pro/" target="_blank" rel="noopener" class="btn-link">🐍 PyPI 2.6.0 ↗</a>
+          <a href="https://mobileproxy.rent/user.html?free&p=279117" target="_blank" rel="noopener" class="btn-link green" data-en="🌐 Free 3h 4G Proxy Test ↗" data-ru="🌐 Тест 4G-прокси 3 часа бесплатно ↗">🌐 Free 3h 4G Proxy Test ↗</a>
+        </div>
+      </section>
+
+      <!-- 1. Overview -->
+      <section class="doc-section" id="overview">
+        <h3><span>🧭</span> <span data-en="1. Overview &amp; CDN Sharding Architecture" data-ru="1. Обзор и CDN-роутинг Wildberries">1. Overview &amp; CDN Sharding Architecture</span></h3>
+        <div class="callout tip">
+          <strong data-en="CDN Endpoints Work Direct — Gateway Search Uses ProxyPool / WBAAS" data-ru="CDN работает напрямую без прокси — поиск использует ProxyPool / WBAAS">CDN vs WBAAS Gateway</strong>
+          <span data-en="Direct wbbasket.ru (card.json, upstreams, .webp images, price-history.json), feedbacks1/2.wb.ru, and WB Wallet config JSON load directly with 200 OK without proxies. Catalog search (__internal/u-search) and checkout details (__internal/u-card) automatically use ProxyPool / MobileProxy rotation / x-wbaas-token."
+                data-ru="Карточки card.json на wbbasket.ru, фото .webp, история цен, отзывы feedbacks1/2 и ставки WB Кошелька работают напрямую с HTTP 200 без прокси. Поиск (__internal/u-search) и живые остатки (__internal/u-card) используют ProxyPool, мобильные 4G прокси или x-wbaas-token.">
+            Direct CDN endpoints (<code>wbbasket.ru</code>, <code>feedbacks1/2</code>, WB Wallet) bypass WBAAS cleanly, while gateway search automatically leverages <code>ProxyPool</code> and <code>x-wbaas-token</code> alignment.
+          </span>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-card">
+            <h5 data-en="Basket-01..65+ &amp; Feedback Shards" data-ru="Корзины 01..65+ и шарды отзывов">Basket-01..65+ &amp; Feedback Shards</h5>
+            <p data-en="Live cdn.wbbasket.ru/api/v3/upstreams sync plus exact root_id % 100 >= 50 -> feedbacks2 routing with alternate shard fallback."
+               data-ru="Живая синхронизация маршрутов с cdn.wbbasket.ru и точная формула root_id % 100 >= 50 для feedbacks1/2.">Live upstreams routing and exact <code>root_id % 100 >= 50</code> feedback shard selection.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="Async Wallet &amp; Search Parity" data-ru="Async WB Кошелёк и поиск">Async Wallet &amp; Search Parity</h5>
+            <p data-en="WBWalletCalculator now implements fetch_settings_async() &amp; calculate_async(). AsyncWBClient supports search, get_seller_catalog, wallet_price &amp; from_config."
+               data-ru="WBWalletCalculator получил fetch_settings_async() и calculate_async(), а AsyncWBClient — поиск, витрины продавцов, Кошелёк и from_config.">Async <code>WBWalletCalculator</code> + full <code>AsyncWBClient</code> search &amp; seller parity.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="Preset Redirects &amp; WBAAS Alignment" data-ru="Preset-редиректы и x-wbaas-token">Preset Redirects &amp; WBAAS Alignment</h5>
+            <p data-en="Automatically follows {shardKey, query: 'preset=...'} -> catalog.wb.ru/catalog/{shardKey}/v2/catalog and extracts matching User-Agent + sec-ch-ua* from x_wbaas_token."
+               data-ru="Поддержка редиректов {shardKey, query: 'preset=...'} и авто-выравнивание User-Agent + sec-ch-ua* из токена x_wbaas_token.">Automatic preset catalog redirect &amp; <code>x_wbaas_token</code> header alignment.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="Windows SQLite WinError 32 Fix" data-ru="Закрытие SQLite на Windows">Windows SQLite WinError 32 Fix</h5>
+            <p data-en="WBPriceTracker and WBRankTracker wrap connections in contextlib.closing so database files never remain locked after use."
+               data-ru="WBPriceTracker и WBRankTracker используют contextlib.closing — файлы БД не блокируются на Windows после выхода.">Both SQLite trackers close file handles immediately on exit.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Install -->
+      <section class="doc-section" id="install">
+        <h3><span>📦</span> <span data-en="2. Installation &amp; Optional Extras" data-ru="2. Установка и опциональные модули">2. Installation &amp; Optional Extras</span></h3>
+        <div class="install-box">
+          <div class="install-tabs">
+            <button class="install-tab active" onclick="switchTab(this, 'uv add &quot;wb-sdk-pro[tls,ai]&quot;')">uv (Recommended)</button>
+            <button class="install-tab" onclick="switchTab(this, 'pip install &quot;wb-sdk-pro[all]&quot;')">pip install [all]</button>
+            <button class="install-tab" onclick="switchTab(this, 'uvx --from &quot;wb-sdk-pro[gui]&quot; wb-gui')">Desktop GUI (uvx)</button>
+            <button class="install-tab" onclick="switchTab(this, 'curl -sS https://eminsk.github.io/ppa/setup.sh | sudo bash && sudo apt install -y python3-wb-sdk-pro')">Debian / Ubuntu APT</button>
+          </div>
+          <div class="install-cmd-wrap">
+            <code class="install-cmd">uv add "wb-sdk-pro[tls,ai]"</code>
+            <button class="copy-btn" onclick="copyInstall(this)">📋</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GUI -->
+      <section class="doc-section" id="gui">
+        <h3><span>🖥️</span> <span data-en="3. 7-Tab Desktop GUI &amp; Standalone Windows .exe" data-ru="3. 7-вкладочный Desktop GUI и Windows .exe">3. 7-Tab Desktop GUI &amp; Standalone Windows .exe</span></h3>
+        <div class="shot-grid">
+          <div class="shot-card">
+            <img src="https://raw.githubusercontent.com/eminsk/wildberries_parser/master/docs/images/gui_parser.png" alt="WB SDK Pro v2.6.0 Parser Tab" loading="lazy">
+            <div class="shot-caption" data-en="1. Parser &amp; Filters: URLs, nm_id articles, sellers, price/discount filters &amp; 24/7 loop." data-ru="1. Парсер и фильтры: ссылки, артикулы, продавцы, фильтры и мониторинг 24/7.">1. Parser &amp; Filters</div>
+          </div>
+          <div class="shot-card">
+            <img src="https://raw.githubusercontent.com/eminsk/wildberries_parser/master/docs/images/gui_catalog.png" alt="WB SDK Pro v2.6.0 Catalog &amp; Wallet Tab" loading="lazy">
+            <div class="shot-caption" data-en="2. Catalog Feed: Live WB Wallet pricing, drops &amp; Excel/TG/CSV/JSON exports." data-ru="2. Каталог товаров: цена с WB Кошельком, падения цен и экспорт Excel/TG.">2. Catalog &amp; WB Wallet</div>
+          </div>
+          <div class="shot-card">
+            <img src="https://raw.githubusercontent.com/eminsk/wildberries_parser/master/docs/images/gui_reviews_ai.png" alt="WB SDK Pro v2.6.0 Smart Reviews AI Tab" loading="lazy">
+            <div class="shot-caption" data-en="4. Smart Reviews + AI: Size fit %, color vs root reviews, Free g4f / Ollama / DeepSeek." data-ru="4. Умные отзывы + AI: размерность, фильтр цвета, Free g4f / Ollama / DeepSeek + .xlsx.">4. Smart Reviews &amp; AI</div>
+          </div>
+          <div class="shot-card">
+            <img src="https://raw.githubusercontent.com/eminsk/wildberries_parser/master/docs/images/gui_proxy.png" alt="WB SDK Pro v2.6.0 ProxyPool Tab" loading="lazy">
+            <div class="shot-caption" data-en="5. ProxyPool, dest &amp; WBAAS: 6-format ProxyPool box, MobileProxy key, cookies, x-wbaas-token &amp; Ping." data-ru="5. ProxyPool и Сессия: регион dest, пул до 6 форматов, MobileProxy, x-wbaas-token и пинг Кошелька.">5. ProxyPool, dest &amp; Ping</div>
+          </div>
+          <div class="shot-card">
+            <img src="https://raw.githubusercontent.com/eminsk/wildberries_parser/master/docs/images/gui_telegram.png" alt="WB SDK Pro v2.6.0 Telegram Bot Tab" loading="lazy">
+            <div class="shot-caption" data-en="6. Telegram Tab: Isolated tg_proxy, non-blocking connection check &amp; WBTelegramBot launcher." data-ru="6. Telegram: изолированный tg_proxy, асинхронный тест и запуск бота WBTelegramBot.">6. Telegram Bot Control</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Proxies & WBAAS -->
+      <section class="doc-section" id="proxies">
+        <h3><span>🛡️</span> <span data-en="4. ProxyPool, Verified TLS Rotation &amp; x-wbaas-token Alignment" data-ru="4. ProxyPool, ротация TLS и выравнивание x-wbaas-token">4. ProxyPool, Verified TLS Rotation &amp; <code>x-wbaas-token</code> Alignment</span></h3>
+        <ul>
+          <li data-en="Verified TLS Auto-Rotation:Cycles across chrome136, chrome131, chrome124, safari184_ios (deliberately excludes safari180_ios which causes TLS unrecognized_name alerts on WB)." data-ru="Проверенная авторотация TLS: циклически меняет chrome136, chrome131, chrome124, safari184_ios (исключая проблемный для WB профиль safari180_ios)."><strong>Verified TLS Auto-Rotation:</strong> Cycles <code>chrome136</code>, <code>chrome131</code>, <code>chrome124</code>, <code>safari184_ios</code> (avoiding <code>safari180_ios</code>).</li>
+          <li data-en="x-wbaas-token Header Alignment: Automatically decodes the embedded User-Agent from x_wbaas_token tokens and generates matching sec-ch-ua, sec-ch-ua-mobile &amp; sec-ch-ua-platform headers." data-ru="Автовыравнивание x-wbaas-token: декодирует User-Agent прямо из токена и автоматически подставляет согласованные заголовки sec-ch-ua*."><strong>Token Alignment:</strong> <code>extract_wbaas_user_agent()</code> automatically aligns <code>User-Agent</code> and <code>sec-ch-ua*</code> headers.</li>
+          <li data-en="6 Proxy Formats + Session Discard: Accepts ip:port, u:p@ip:port, ip:port@u:p, ip:port:u:p, u:p:ip:port, and .txt files; discards pinned keepalive sockets/cookies on every rotation." data-ru="6 форматов прокси и сброс сессий: поддерживает любые записи прокси и .txt-файлы; закрывает сокеты и cookies при каждой ротации IP."><strong>6 Formats + Session Reset:</strong> Supports all common formats and drops stale keepalive connections on IP change.</li>
+        </ul>
+      </section>
+
+      <!-- 5. Python SDK -->
+      <section class="doc-section" id="python-sdk">
+        <h3><span>🐍</span> <span data-en="5. Sync/Async Python SDK &amp; WB Wallet" data-ru="5. Sync/Async Python SDK и калькулятор WB Кошелька">5. Sync/Async Python SDK &amp; WB Wallet</span></h3>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>sync_and_async_wb.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>import asyncio
+from wb_parser import AsyncWBClient, DEST_CODES, ProxyPool, WBClient, WBConfig, to_excel
+
+# 1. Sync CDN + Search + WB Wallet + Rank
+pool = ProxyPool(["203.0.113.10:8001:user1:pass1", "user2:pass2@203.0.113.11:8002"], min_interval=4.0)
+with WBClient(dest=DEST_CODES["Москва"], proxies=pool, wbaas_token="...", tracker_db="wb_prices.db") as wb:
+    item = wb.get_product(141217830, with_price_history=True)
+    wallet = wb.wallet_price(4990, use_club=True)
+    print(item.name, f"Отзывы: {item.feedback_count}", f"WB Клуб: {wallet.wallet_price}₽")
+    to_excel([item], "result/wb_items.xlsx")
+
+# 2. Full Async Client + Async Wallet Math
+async def main():
+    cfg = WBConfig.from_file("wb.toml")
+    async with AsyncWBClient.from_config(cfg) as awb:
+        w = await awb.wallet_price(4990)
+        found = await awb.search("кроссовки", max_pages=2, limit=40)
+        return w, found
+
+asyncio.run(main())</code></pre>
+        </div>
+      </section>
+
+      <!-- 6. Reviews & AI -->
+      <section class="doc-section" id="reviews-ai">
+        <h3><span>🤖</span> <span data-en="6. Smart Reviews &amp; Free/Paid AI" data-ru="6. Умные отзывы и движок Free/Paid AI">6. Smart Reviews &amp; Free/Paid AI</span></h3>
+        <p data-en="Filters feedbacks1/2 reviews by exact color SKU (only_this_color=True) or full parent card (root_id), extracts size fit feedback (matchingSize), and runs Offline NLP, Free zero-key g4f, Ollama, OpenRouter, Groq, Gemini, OpenAI, DeepSeek, or ProxyAPI."
+           data-ru="Фильтрует отзывы с feedbacks1/2 по конкретному цвету (only_this_color=True) или по всей склейке root_id, анализирует размерность и поддерживает Оффлайн NLP, бесплатный g4f, Ollama, OpenRouter, Groq, Gemini, OpenAI, DeepSeek и ProxyAPI.">
+          Exact color or parent card feedback filtering + size fit analytics + Offline / Free <code>g4f</code> / Paid AI summarization.
+        </p>
+      </section>
+
+      <!-- 7. Telegram Bot -->
+      <section class="doc-section" id="telegram">
+        <h3><span>✈️</span> <span data-en="7. WBTelegramBot (/proxies, /tg_proxy, /wallet)" data-ru="7. Telegram-бот WBTelegramBot (/proxies, /tg_proxy, /wallet)">7. WBTelegramBot (<code>/proxies</code>, <code>/tg_proxy</code>, <code>/wallet</code>)</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-en="Command" data-ru="Команда">Command</th><th data-en="Description" data-ru="Описание">Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/start</code>, <code>/status</code>, <code>/search</code>, <code>/drops</code>, <code>/wallet</code>, <code>/rank</code>, <code>/reviews</code></td><td data-en="Full interactive parsing, WB Wallet calculation, rank &amp; AI review analytics with .xlsx upload" data-ru="Интерактивный поиск, расчёт WB Кошелька, трекинг позиций, AI-отзывы и загрузка Excel в чат">Interactive parsing, wallet, rank &amp; AI reviews</td></tr>
+              <tr><td><code>/proxies &lt;list|off&gt;</code></td><td data-en="Set or clear ProxyPool (6 formats, password masked in responses)" data-ru="Задать или очистить пул прокси (6 форматов, пароли скрываются)">Set or clear live ProxyPool</td></tr>
+              <tr><td><code>/proxy &lt;url|off&gt; [key]</code></td><td data-en="Update single proxy + MobileProxy key or `/proxy off` to reset" data-ru="Обновить прокси + ключ ротации или отключить (`/proxy off`)">Update or disable single proxy</td></tr>
+              <tr><td><code>/tg_proxy &lt;socks5://...|off&gt;</code></td><td data-en="Set or disable isolated proxy for Telegram Bot API" data-ru="Задать или отключить изолированный прокси для Telegram API">Isolated Telegram API proxy</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. CLI -->
+      <section class="doc-section" id="cli">
+        <h3><span>⌨️</span> <span data-en="8. CLI (13 Commands) &amp; wb.toml" data-ru="8. Командная строка CLI (13 команд)">8. CLI (13 Commands) &amp; <code>wb.toml</code></span></h3>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>wb-parser CLI</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>wb-parser upstreams --proxies proxies.txt
+wb-parser card 141217830 --history -o item.xlsx
+wb-parser search "кроссовки" --pages 2 --proxies proxies.txt --wbaas-token "..." -o search.xlsx
+wb-parser wallet 4990 --club
+wb-parser reviews 141217830 --mode free -o reviews.json
+wb-parser bot --tg-token "123:AAF..." --proxies proxies.txt --tg-proxy "socks5://127.0.0.1:1080"</code></pre>
+        </div>
+      </section>
+
+      <!-- 9. MCP -->
+      <section class="doc-section" id="mcp">
+        <h3><span>🔌</span> <span data-en="9. Native MCP Server (wb-mcp)" data-ru="9. Нативный MCP-сервер (wb-mcp)">9. Native MCP Server (<code>wb-mcp</code>)</span></h3>
+        <p data-en="Exposes 9 JSON-RPC 2.0 stdio tools (wb_get_card, wb_get_feedbacks, wb_search, wb_get_seller_catalog, wb_price_drops, wb_wallet_price, wb_check_rank, wb_smart_reviews, wb_ai_providers) with WB_PROXIES, WB_WBAAS_TOKEN, and WB_TG_PROXY env support."
+           data-ru="Предоставляет 9 JSON-RPC 2.0 инструментов (wb_get_card, wb_get_feedbacks, wb_search, wb_get_seller_catalog, wb_price_drops, wb_wallet_price, wb_check_rank, wb_smart_reviews, wb_ai_providers) с поддержкой WB_PROXIES, WB_WBAAS_TOKEN и WB_TG_PROXY.">
+          9 JSON-RPC 2.0 stdio tools ready for Antigravity, Claude, Cursor, and Windsurf.
+        </p>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>mcp_config.json</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>{
+  "mcpServers": {
+    "wildberries": {
+      "command": "uvx",
+      "args": ["--from", "wb-sdk-pro[tls,ai]", "wb-mcp"],
+      "env": {
+        "WB_PROXIES": "proxies.txt",
+        "WB_MOBILEPROXY_KEY": "YOUR_KEY",
+        "WB_TG_PROXY": "socks5://127.0.0.1:1080",
+        "WB_TRACKER_DB": "wb_prices.db",
+        "WB_AI_MODE": "auto"
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html" data-en="Home Portal" data-ru="Главная страница">Home Portal</a>
+        <a href="avito-sdk.html">Avito SDK Pro</a>
+        <a href="ozon-sdk-pro.html">Ozon SDK Pro</a>
+        <a href="https://github.com/eminsk/wildberries_parser" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://pypi.org/project/wb-sdk-pro/" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://eminsk.github.io/ppa/">Debian PPA</a>
+        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">@avito_sdk_pro</a>
+      </div>
+      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • WB SDK Pro v2.6.0 Documentation</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    let currentLang = 'en';
+    function applyLanguage(lang) {
+      currentLang = lang === 'ru' ? 'ru' : 'en';
+      document.getElementById('langFlag').textContent = currentLang === 'en' ? '🇷🇺' : '🇬🇧';
+      document.getElementById('langText').textContent = currentLang === 'en' ? 'RU' : 'EN';
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem('eminsk_lang', currentLang); } catch (e) {}
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.getAttribute('data-en');
+      });
+    }
+    function toggleLanguage() { applyLanguage(currentLang === 'en' ? 'ru' : 'en'); }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function switchTab(btn, cmd) {
+      const box = btn.closest('.install-box');
+      box.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      box.querySelector('.install-cmd').textContent = cmd;
+    }
+    function copyInstall(btn) {
+      const cmd = btn.closest('.install-box').querySelector('.install-cmd').textContent.trim();
+      navigator.clipboard.writeText(cmd).then(() => {
+        showToast(currentLang === 'ru' ? 'Скопировано!' : 'Copied!');
+        btn.textContent = '✓'; setTimeout(() => { btn.textContent = '📋'; }, 1800);
+      });
+    }
+    function copyCode(btn) {
+      const code = btn.closest('.code-wrap').querySelector('pre code').textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(currentLang === 'ru' ? 'Код скопирован!' : 'Code copied!');
+        const prev = btn.textContent; btn.textContent = '✓';
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      });
+    }
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = localStorage.getItem('eminsk_lang');
+      if (urlLang === 'ru' || (!urlLang && savedLang === 'ru')) applyLanguage('ru');
+      else if (urlLang === 'en') applyLanguage('en');
+    } catch (e) {}
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const sections = document.querySelectorAll('section.doc-section');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(a => a.classList.remove('active'));
+          const hit = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+          if (hit) hit.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

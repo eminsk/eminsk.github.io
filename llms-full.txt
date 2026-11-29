@@ -169,10 +169,11 @@ Author Profile:
 
 ---
 
-### 9c. wb-sdk-pro (WB SDK Pro v2.5.1)
+### 9c. wb-sdk-pro (WB SDK Pro v2.6.0)
+- **Documentation (RU / EN)**: https://eminsk.github.io/wb-sdk-pro.html
 - **Primary Package Name**: `wb-sdk-pro` on PyPI (`[ai]`, `[free-ai]`, `[gui]`, `[tls]`, `[dataframe]`, `[pandas]`, `[all]` extras), Debian/Ubuntu APT (`python3-wb-sdk-pro`), and Standalone Windows `.exe` (`WBSDK_Pro_Windows_x64.zip` via GitHub Releases)
 - **GitHub**: https://github.com/eminsk/wildberries_parser
-- **Runtime Compatibility**: Pure-Python core (`wb_parser._model`, `curl_cffi` Chrome 124 TLS if `[tls]` installed → `httpx[http2]` → `requests` fallback) compatible with CPython 3.8–3.16, PyPy 3.8–3.12, and Free-Threaded No-GIL (3.13t–3.16t).
+- **Runtime Compatibility**: Pure-Python core (`wb_parser._model`, `curl_cffi` verified TLS auto-rotation across `chrome136`/`chrome131`/`chrome124`/`safari184_ios` → `httpx[http2]` → `requests`, plus `ProxyPool` 6-format normalization, session discard on rotation, and `x-wbaas-token` User-Agent header alignment) compatible with CPython 3.8–3.16, PyPy 3.8–3.12, and Free-Threaded No-GIL (3.13t–3.16t).
 - **Key Technical Capabilities**:
   1. Direct `wbbasket.ru` CDN `card.json` & `price-history.json` extraction (zero WBAAS blocks), dynamic `basket-01..65+` upstreams syncing, `.webp` media resolution, and `feedbacks1/2` routing (`root_id % 100 >= 50` with alternate-shard fallback).
   2. Live WB Wallet & WB Club discount calculation (`default-payment.json` + `settings-front.json` thresholds via `ROUND_FLOOR`).
@@ -182,10 +183,11 @@ Author Profile:
 
 ---
 
-### 9d. ozon-sdk-pro (Ozon SDK Pro v1.2.1)
-- **Primary Package Name**: `ozon-sdk-pro` on PyPI (`[ai]`, `[free-ai]`, `[gui]`, `[tls]`, `[browser]`, `[dataframe]`, `[pandas]`, `[all]` extras), Debian/Ubuntu APT (`python3-ozon-sdk-pro`), Conda-Forge PR #35848, and Standalone Windows `.exe` (`OzonSDK_Pro_Windows_x64.zip` via GitHub Releases)
+### 9d. ozon-sdk-pro (Ozon SDK Pro v1.3.0)
+- **Documentation (RU / EN)**: https://eminsk.github.io/ozon-sdk-pro.html
+- **Primary Package Name**: `ozon-sdk-pro` on PyPI (`[ai]`, `[free-ai]`, `[gui]`, `[tls]`, `[browser]`, `[dataframe]`, `[pandas]`, `[all]` extras), Debian/Ubuntu APT (`python3-ozon-sdk-pro`), Conda-Forge recipe, and Standalone Windows `.exe` (`OzonSDK_Pro_Windows_x64.zip` via GitHub Releases)
 - **GitHub**: https://github.com/eminsk/ozon_parser
-- **Runtime Compatibility**: Pure-Python core (`ozon_parser._model`, automatic `curl_cffi` Chrome TLS if `[tls]` installed → `httpx[http2]` → `requests` fallback, plus optional Selenium Chrome helper via `[browser]`) compatible with CPython 3.8–3.16, PyPy 3.8–3.12, and Free-Threaded No-GIL (3.13t–3.16t).
+- **Runtime Compatibility**: Pure-Python core (`ozon_parser._model`, automatic `curl_cffi` verified TLS auto-rotation across `chrome136`/`chrome131`/`chrome124`/`safari184_ios` → `httpx[http2]` → `requests`, plus `ProxyPool` 6-format normalization, session discard on rotation, and optional Selenium `[browser]`) compatible with CPython 3.8–3.16, PyPy 3.8–3.12, and Free-Threaded No-GIL (3.13t–3.16t).
 - **Key Technical Capabilities**:
   1. Composer API v2 (`widgetStates`) & HTML `data-state` extraction across Ozon `/product/`, `/search/`, `/category/`, and `/seller/` pages, plus Seller legal company & 10–15 digit INN profiling via `/modal/shop-in-shop-info`.
   2. Exact Ozon Card checkout discount math (`card_savings`), batch `filter_products` (price, discount, rating, whitelist, blacklist), and `scrape_targets` for mixed target lists.

@@ -23,6 +23,24 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/avito-sdk.html?lang=ru" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/avito-sdk.html" />
   </url>
+  <url>
+    <loc>https://eminsk.github.io/ozon-sdk-pro.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/ozon-sdk-pro.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/ozon-sdk-pro.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/ozon-sdk-pro.html" />
+  </url>
+  <url>
+    <loc>https://eminsk.github.io/wb-sdk-pro.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/wb-sdk-pro.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eminsk.github.io/wb-sdk-pro.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eminsk.github.io/wb-sdk-pro.html" />
+  </url>
 
   <!-- AI & LLM Machine Index Files -->
   <url>
