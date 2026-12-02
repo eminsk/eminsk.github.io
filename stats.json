@@ -7,7 +7,7 @@
     "Spoon-Knife": 0,
     "StackOverflowAPI": 0,
     "agentjit": 4,
-    "avito-sdk": 12,
+    "avito-sdk": 13,
     "awesome-agents": 0,
     "awesome-ai-sdks": 1,
     "awesome-baremetal-ai": 6,
@@ -26,7 +26,7 @@
     "nanogemm": 3,
     "nanorecall": 1,
     "nanovector": 8,
-    "ozon_parser": 0,
+    "ozon_parser": 1,
     "parser_avito": 0,
     "ppa": 0,
     "pyapk": 0,
@@ -42,5 +42,5 @@
     "yfinance-ta-patterns": 1
   },
   "repos": 40,
-  "stars": 42
+  "stars": 44
 }
