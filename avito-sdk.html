@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Avito SDK Pro (avito-sdk v0.4.10) — Documentation (EN / RU)</title>
+  <title>Avito SDK Pro (avito-sdk v0.4.11) — Documentation (EN / RU)</title>
 
-  <meta name="description" content="Complete technical documentation for Avito SDK Pro (avito-sdk v0.4.10): Windows Desktop GUI (.exe), priority Safari iOS 18 TLS (curl_cffi), direct-IP 439 shield, ProxyPool (LRU, WAF cooldown, failover), MobileProxy 4G, spfa.pro cooldown, AsyncAvitoClient, AvitoTelegramBot, CLI, and avito-mcp MCP Server.">
-  <meta name="keywords" content="avito-sdk, avito sdk pro, avito parser python, curl_cffi safari ios avito, proxypool avito, mobileproxy avito, spfa.pro avito, avito-mcp, avito telegram bot, tg_proxy">
+  <meta name="description" content="Complete technical documentation for Avito SDK Pro (avito-sdk v0.4.11): Windows Desktop GUI (.exe), 24/7 headless Linux VPS monitor (gui_config.json & config.toml), two-stage sniping with split title/description blacklists, rich Telegram photo cards & albums (pysocks SOCKS5), Safari iOS TLS (curl_cffi), m.avito.ru freeForm parser, ProxyPool, MobileProxy 4G, spfa.pro, AsyncAvitoClient, 8-command CLI, and avito-mcp MCP Server.">
+  <meta name="keywords" content="avito-sdk, avito sdk pro, avito parser python, avito sniping vps, curl_cffi safari ios avito, proxypool avito, mobileproxy avito, spfa.pro avito, avito-mcp, avito telegram bot, tg_proxy">
   <meta name="author" content="M_N_Nik (@eminsk)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://eminsk.github.io/avito-sdk.html">
@@ -18,8 +18,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://eminsk.github.io/avito-sdk.html">
   <meta property="og:site_name" content="M_N_Nik (@eminsk) Developer Portal">
-  <meta property="og:title" content="Avito SDK Pro (avito-sdk v0.4.10) — Technical Documentation (EN / RU)">
-  <meta property="og:description" content="Complete reference for Avito SDK Pro v0.4.10: Desktop GUI (.exe), Safari iOS TLS, direct-IP 439 shield, ProxyPool, Python Sync/Async SDK, Telegram Bot (/proxies, /tg_proxy), CLI, config.toml, and MCP Server.">
+  <meta property="og:title" content="Avito SDK Pro (avito-sdk v0.4.11) — Technical Documentation (EN / RU)">
+  <meta property="og:description" content="Complete reference for Avito SDK Pro v0.4.11: Desktop GUI (.exe), 24/7 Linux VPS sniping monitor, two-stage split blacklists, rich Telegram photo albums, Safari iOS TLS, m.avito.ru freeForm parser, ProxyPool, Python Sync/Async SDK, CLI, and MCP Server.">
   <meta property="og:image" content="https://raw.githubusercontent.com/eminsk/avito-sdk/main/docs/images/gui_monitor.png">
 
   <link rel="help" href="https://eminsk.github.io/llms.txt" type="text/plain" title="LLMs.txt for AI crawlers">
@@ -29,11 +29,11 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Avito SDK Pro (avito-sdk v0.4.10) Documentation",
-    "description": "Technical guide and API reference for avito-sdk v0.4.10 covering Desktop GUI (.exe), Safari iOS TLS, direct-IP 439 shield, ProxyPool, MobileProxy, spfa.pro cooldown, Sync/Async Python SDK, AvitoTelegramBot, CLI, and avito-mcp.",
+    "headline": "Avito SDK Pro (avito-sdk v0.4.11) Documentation",
+    "description": "Technical guide and API reference for avito-sdk v0.4.11 covering Desktop GUI (.exe), 24/7 headless Linux VPS monitor, two-stage sniping, split blacklists, rich Telegram photo cards, m.avito.ru freeForm extraction, Safari iOS TLS, ProxyPool, MobileProxy, Sync/Async Python SDK, AvitoTelegramBot, 8-command CLI, and avito-mcp.",
     "url": "https://eminsk.github.io/avito-sdk.html",
     "inLanguage": ["en", "ru"],
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-03",
     "author": {
       "@type": "Person",
       "name": "M_N_Nik",
@@ -43,11 +43,11 @@
     "about": {
       "@type": "SoftwareApplication",
       "name": "Avito SDK Pro (avito-sdk)",
-      "softwareVersion": "0.4.10",
+      "softwareVersion": "0.4.11",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, Linux, macOS",
       "codeRepository": "https://github.com/eminsk/avito-sdk",
-      "downloadUrl": "https://github.com/eminsk/avito-sdk/releases/tag/v0.4.10"
+      "downloadUrl": "https://github.com/eminsk/avito-sdk/releases/tag/v0.4.11"
     }
   }
   </script>
@@ -532,7 +532,7 @@
       <div class="brand">
         <a href="index.html" class="avatar" title="Back to eminsk.github.io">MN</a>
         <div class="brand-text">
-          <h1>Avito SDK Pro <span style="color: var(--accent-cyan);">v0.4.10</span></h1>
+          <h1>Avito SDK Pro <span style="color: var(--accent-cyan);">v0.4.11</span></h1>
           <p data-en="Technical Documentation & API Reference" data-ru="Техническая документация и справочник API">Technical Documentation &amp; API Reference</p>
         </div>
       </div>
@@ -543,8 +543,8 @@
         <a href="#install" class="nav-link" data-en="Install" data-ru="Установка">Install</a>
         <a href="#proxies" class="nav-link" data-en="Proxies & TLS" data-ru="Прокси и TLS">Proxies &amp; TLS</a>
         <a href="#python-sdk" class="nav-link">Python API</a>
-        <a href="#telegram" class="nav-link">Telegram Bot</a>
-        <a href="#cli" class="nav-link">CLI</a>
+        <a href="#telegram" class="nav-link">Telegram &amp; Cards</a>
+        <a href="#cli" class="nav-link">CLI &amp; VPS</a>
         <a href="#mcp" class="nav-link">MCP</a>
         <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener" class="nav-link">@avito_sdk_pro ↗</a>
         <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">
@@ -563,14 +563,14 @@
         <li><a href="#install" data-en="2. Installation & Extras" data-ru="2. Установка и модули">2. Installation &amp; Extras</a></li>
         <li><a href="#gui" data-en="3. Desktop GUI (.exe)" data-ru="3. Настольный GUI (.exe)">3. Desktop GUI (.exe)</a></li>
         <li><a href="#proxies" data-en="4. Safari TLS, ProxyPool & SPFA" data-ru="4. Safari TLS, ProxyPool и SPFA">4. Safari TLS, ProxyPool &amp; SPFA</a></li>
-        <li><a href="#python-sdk" data-en="5. Python SDK (Sync & Async)" data-ru="5. Python SDK (Sync и Async)">5. Python SDK (Sync &amp; Async)</a></li>
-        <li><a href="#telegram" data-en="6. Telegram Bot & tg_proxy" data-ru="6. Telegram-бот и tg_proxy">6. Telegram Bot &amp; tg_proxy</a></li>
-        <li><a href="#cli" data-en="7. CLI & config.toml" data-ru="7. CLI и config.toml">7. CLI &amp; config.toml</a></li>
+        <li><a href="#python-sdk" data-en="5. Python SDK (Sniping & Async)" data-ru="5. Python SDK (Снайпинг и Async)">5. Python SDK (Sniping &amp; Async)</a></li>
+        <li><a href="#telegram" data-en="6. Telegram Rich Cards & Bot" data-ru="6. Карточки Telegram и бот">6. Telegram Rich Cards &amp; Bot</a></li>
+        <li><a href="#cli" data-en="7. CLI, monitor & Linux VPS 24/7" data-ru="7. CLI, monitor и Linux VPS 24/7">7. CLI, <code>monitor</code> &amp; Linux VPS 24/7</a></li>
         <li><a href="#mcp" data-en="8. MCP Server (avito-mcp)" data-ru="8. MCP-сервер (avito-mcp)">8. MCP Server (avito-mcp)</a></li>
-        <li><a href="#troubleshooting" data-en="9. Troubleshooting (407/403/429)" data-ru="9. Решение ошибок (407/403/429)">9. Troubleshooting (407/403/429)</a></li>
+        <li><a href="#troubleshooting" data-en="9. Troubleshooting (407/403/TG)" data-ru="9. Решение ошибок (407/403/TG)">9. Troubleshooting (407/403/TG)</a></li>
       </ul>
       <div class="toc-meta">
-        <a href="https://github.com/eminsk/avito-sdk/releases/tag/v0.4.10" target="_blank" rel="noopener">📦 Release v0.4.10 (.exe / .deb) ↗</a>
+        <a href="https://github.com/eminsk/avito-sdk/releases/tag/v0.4.11" target="_blank" rel="noopener">📦 Release v0.4.11 (.exe / .deb) ↗</a>
         <a href="https://pypi.org/project/avito-sdk/" target="_blank" rel="noopener">🐍 PyPI: avito-sdk ↗</a>
         <a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">🐧 Debian/Ubuntu PPA ↗</a>
         <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">📢 Telegram @avito_sdk_pro ↗</a>
@@ -582,20 +582,20 @@
       <!-- Hero -->
       <section class="doc-hero">
         <div class="badge-row">
-          <span class="pill cyan">v0.4.10 • 2026-11-29</span>
+          <span class="pill cyan">v0.4.11 • 2026-12-03</span>
           <span class="pill green">Safari iOS / Chrome TLS (curl_cffi)</span>
-          <span class="pill purple">ProxyPool • tg_proxy • MCP</span>
+          <span class="pill purple">Sniping 24/7 • Linux VPS • Photo Albums • MCP</span>
           <span class="pill amber">CPython 3.8–3.16 • No-GIL • PyPy</span>
         </div>
         <h2 data-en="Avito SDK Pro (avito-sdk) — Complete Documentation" data-ru="Avito SDK Pro (avito-sdk) — Полная документация">Avito SDK Pro (avito-sdk) — Complete Documentation</h2>
-        <p data-en="Lightweight pure-HTTP Avito parser, sniper Desktop GUI (Windows .exe, ~29.8 MB), Sync/Async Python SDK, SQLite price-drop tracker, interactive Telegram bot with isolated tg_proxy, 6-command CLI, and JSON-RPC 2.0 MCP Server — with zero Chromium memory bloat."
-           data-ru="Лёгкий чистый HTTP-парсер Авито без браузера Chromium: автономный Windows GUI (.exe, ~29.8 МБ), Sync/Async Python SDK, SQLite-трекер снижения цен, интерактивный Telegram-бот с изолированным tg_proxy, CLI и нативный MCP-сервер (JSON-RPC 2.0).">
-          Lightweight pure-HTTP Avito parser, sniper Desktop GUI (Windows .exe, ~29.8 MB), Sync/Async Python SDK, SQLite price-drop tracker, interactive Telegram bot with isolated tg_proxy, 6-command CLI, and JSON-RPC 2.0 MCP Server — with zero Chromium memory bloat.
+        <p data-en="Lightweight pure-HTTP Avito sniper & scraper: standalone Windows GUI (.exe, ~29.8 MB), 24/7 headless Linux VPS monitor (imports config.toml or GUI gui_config.json), two-stage split blacklists, rich Telegram photo cards/albums with native pysocks SOCKS5, Sync/Async Python SDK, SQLite PriceTracker, 8-command CLI, and JSON-RPC 2.0 MCP Server — with zero Chromium bloat."
+           data-ru="Лёгкий чистый HTTP-снайпер и парсер Авито без браузера Chromium: автономный Windows GUI (.exe, ~29.8 МБ), круглосуточный headless-режим для Linux VPS (config.toml или перенос gui_config.json из GUI), двухэтапный фильтр с раздельным ЧС, богатые фото-карточки и альбомы в Telegram (нативный pysocks SOCKS5), Sync/Async SDK, CLI (8 подкоманд) и нативный MCP-сервер.">
+          Lightweight pure-HTTP Avito sniper &amp; scraper: standalone Windows GUI (.exe, ~29.8 MB), 24/7 headless Linux VPS monitor (imports <code>config.toml</code> or GUI <code>gui_config.json</code>), two-stage split blacklists, rich Telegram photo cards/albums with native <code>pysocks</code> SOCKS5, Sync/Async Python SDK, SQLite PriceTracker, 8-command CLI, and JSON-RPC 2.0 MCP Server — with zero Chromium bloat.
         </p>
         <div class="cta-row">
-          <a href="https://github.com/eminsk/avito-sdk/releases/download/v0.4.10/AvitoSDK_Pro_Windows_x64.zip" class="btn-link primary">⬇ Windows .exe (29.8 MB)</a>
+          <a href="https://github.com/eminsk/avito-sdk/releases/download/v0.4.11/AvitoSDK_Pro_Windows_x64.zip" class="btn-link primary">⬇ Windows .exe (v0.4.11)</a>
           <a href="https://github.com/eminsk/avito-sdk" target="_blank" rel="noopener" class="btn-link">⭐ GitHub Repo ↗</a>
-          <a href="https://pypi.org/project/avito-sdk/" target="_blank" rel="noopener" class="btn-link">🐍 PyPI 0.4.10 ↗</a>
+          <a href="https://pypi.org/project/avito-sdk/" target="_blank" rel="noopener" class="btn-link">🐍 PyPI 0.4.11 ↗</a>
           <a href="https://mobileproxy.rent/user.html?free&p=279117" target="_blank" rel="noopener" class="btn-link green" data-en="🌐 Free 3h 4G Proxy Test ↗" data-ru="🌐 Тест 4G-прокси 3 часа бесплатно ↗">🌐 Free 3h 4G Proxy Test ↗</a>
         </div>
       </section>
@@ -610,24 +610,24 @@
 
         <div class="mini-grid">
           <div class="mini-card">
-            <h5 data-en="3 Extraction Pipelines" data-ru="3 конвейера парсинга">3 Extraction Pipelines</h5>
-            <p data-en="Extracts classic allItems JSON, newer Beduin SSR screenFeed.items (itemSnippet), and HTML [data-marker=&quot;item&quot;] / serpGridFeed cards automatically."
-               data-ru="Автоматически извлекает классический JSON (allItems), новый SSR-формат Beduin screenFeed.items (itemSnippet) и HTML-разметку [data-marker=&quot;item&quot;] / serpGridFeed.">Extracts classic <code>allItems</code> JSON, newer Beduin SSR <code>screenFeed.items</code> (<code>itemSnippet</code>), and HTML <code>[data-marker="item"]</code> / <code>serpGridFeed</code> cards automatically.</p>
+            <h5 data-en="4 Extraction Pipelines" data-ru="4 конвейера парсинга">4 Extraction Pipelines</h5>
+            <p data-en="Automatically extracts allItems JSON, Beduin screenFeed.items (itemSnippet), m.avito.ru freeForm cards (addressLabel, oldPrice, sortTimeGrid, sellerAndRatingSellerLabel, relative RU timestamps & galleries), and HTML [data-marker=&quot;item&quot;] / serpGridFeed."
+               data-ru="Автоматически извлекает allItems JSON, Beduin screenFeed.items (itemSnippet), мобильные карточки m.avito.ru freeForm (addressLabel, oldPrice, sortTimeGrid, sellerAndRatingSellerLabel, русские даты и галереи) и HTML [data-marker=&quot;item&quot;] / serpGridFeed.">Automatically extracts <code>allItems</code> JSON, Beduin <code>screenFeed.items</code>, <code>m.avito.ru</code> <code>freeForm</code> cards, and HTML <code>serpGridFeed</code>.</p>
           </div>
           <div class="mini-card">
-            <h5 data-en="Safari iOS TLS Default" data-ru="Safari iOS TLS по умолчанию">Safari iOS TLS Default</h5>
-            <p data-en="Rotates safari172_ios through safari270_ios without overwriting curl_cffi's native User-Agent or Accept-Language."
-               data-ru="Ротирует профили от safari172_ios до safari270_ios без перезаписи нативных заголовков User-Agent и Accept-Language.">Rotates <code>safari172_ios</code> through <code>safari270_ios</code> without overwriting <code>curl_cffi</code>'s native <code>User-Agent</code> or <code>Accept-Language</code>.</p>
+            <h5 data-en="Two-Stage Sniping Pipeline" data-ru="Двухэтапный отбор снайпинга">Two-Stage Sniping Pipeline</h5>
+            <p data-en="AdsFilter.matches_preliminary() filters cheap feed metadata first (price, max_age, title_black_keywords, seller_blacklist) and enriches full card details/photos strictly for new or price-dropped candidates."
+               data-ru="Сначала дешёвый Stage-1 отбор AdsFilter.matches_preliminary() по ленте (цена, max_age, ЧС заголовка, ЧС продавцов), а дозагрузка карточки и фото выполняется только для прошедших кандидатов."><code>AdsFilter.matches_preliminary()</code> filters feed cards first; full card enrichment runs only for surviving candidates.</p>
           </div>
           <div class="mini-card">
-            <h5 data-en="ProxyPool Failover" data-ru="Отказоустойчивый ProxyPool">ProxyPool Failover</h5>
-            <p data-en="Thread-safe and asyncio-safe LRU pool: >=4s per-IP interval, exponential cooldown on 403/429/439, instant failover to healthy IPs."
-               data-ru="Потоко- и asyncio-безопасный пул (LRU): интервал >= 4с на IP, экспоненциальный cooldown при 403/429/439 и мгновенный failover.">Thread-safe and asyncio-safe LRU pool: &gt;=4s per-IP interval, exponential cooldown on 403/429/439, instant failover to healthy IPs.</p>
+            <h5 data-en="Safari iOS TLS & ProxyPool" data-ru="Safari iOS TLS и ProxyPool">Safari iOS TLS &amp; ProxyPool</h5>
+            <p data-en="Prioritizes safari184_ios / safari180_ios without overwriting native headers; thread/async LRU ProxyPool enforces >=4s per-IP spacing, exponential WAF cooldown on 403/429/439, and instant failover."
+               data-ru="Приоритет проверенных safari184_ios и safari180_ios без поломки заголовков; пул ProxyPool держит >=4с на IP, cooldown на 403/429/439 и мгновенный failover.">Prioritizes <code>safari184_ios</code> / <code>safari180_ios</code>; LRU <code>ProxyPool</code> enforces <code>&gt;=4s</code>/IP spacing and WAF failover.</p>
           </div>
           <div class="mini-card">
-            <h5 data-en="SQLite Price Tracker & Export" data-ru="SQLite PriceTracker и экспорт">SQLite Price Tracker &amp; Export</h5>
-            <p data-en="Detects new listings and price drops in avito_prices.db, triggers Telegram/VK alerts, and exports formatted .xlsx, .csv, .json, .jsonl, DataFrame."
-               data-ru="Фиксирует новые объявления и скидки в avito_prices.db, шлёт алерты в Telegram/VK и экспортирует .xlsx, .csv, .json, .jsonl, DataFrame.">Detects new listings and price drops in <code>avito_prices.db</code>, triggers Telegram/VK alerts, and exports formatted <code>.xlsx</code>, <code>.csv</code>, <code>.json</code>, <code>.jsonl</code>, DataFrame.</p>
+            <h5 data-en="Rich Telegram & SQLite Tracker" data-ru="Карточки Telegram и SQLite">Rich Telegram &amp; SQLite Tracker</h5>
+            <p data-en="Detects new listings and price drops in avito_prices.db, sends single photos or 2–10 photo sendMediaGroup albums with 1024-char UTF-16 guard, and supports native pysocks SOCKS5 routing."
+               data-ru="Фиксирует новые объявления и скидки в avito_prices.db, шлёт карточки с 1 фото или альбомы sendMediaGroup (до 10 фото, защита 1024 UTF-16 символов) и работает через SOCKS5 из коробки.">Tracks price drops in <code>avito_prices.db</code>, sends 1–10 photo <code>sendMediaGroup</code> cards, and bundles <code>pysocks</code>.</p>
           </div>
         </div>
 
@@ -637,7 +637,7 @@
             <thead>
               <tr>
                 <th data-en="Criteria" data-ru="Параметр">Criteria</th>
-                <th>Avito SDK Pro (<code>avito-sdk</code> v0.4.10)</th>
+                <th>Avito SDK Pro (<code>avito-sdk</code> v0.4.11)</th>
                 <th>Avito Parser (<code>parser_avito</code> v3.2.29)</th>
               </tr>
             </thead>
@@ -697,8 +697,8 @@
             <tbody>
               <tr>
                 <td><code>avito-sdk</code> (core)</td>
-                <td><code>beautifulsoup4</code>, <code>openpyxl</code>, <code>requests</code>, <code>tomli</code> (py&lt;3.11)</td>
-                <td data-en="Base client, HTML/JSON extractors, SQLite tracker, CLI, Telegram bot & MCP" data-ru="Базовый клиент, парсер, трекер цен SQLite, CLI, Telegram-бот и MCP">Base client, HTML/JSON extractors, SQLite tracker, CLI, Telegram bot &amp; MCP</td>
+                <td><code>beautifulsoup4</code>, <code>openpyxl</code>, <code>pysocks</code>, <code>requests[socks]</code>, <code>tomli</code> (py&lt;3.11)</td>
+                <td data-en="Base client, HTML/JSON/freeForm extractors, two-stage AdsFilter, SQLite tracker, CLI, Telegram rich cards/bot &amp; MCP" data-ru="Базовый клиент, парсер (включая m.avito.ru freeForm), AdsFilter, трекер цен, CLI, Telegram-карточки/бот (SOCKS5) и MCP">Base client, HTML/JSON/<code>freeForm</code> extractors, two-stage <code>AdsFilter</code>, SQLite tracker, CLI, Telegram rich cards/bot &amp; MCP</td>
               </tr>
               <tr>
                 <td><code>[tls]</code></td>
@@ -733,29 +733,29 @@
       <!-- 3. GUI -->
       <section class="doc-section" id="gui">
         <h3><span>🖥️</span> <span data-en="3. Desktop GUI (AvitoSDK_Pro.exe / avito-gui)" data-ru="3. Настольный интерфейс (AvitoSDK_Pro.exe / avito-gui)">3. Desktop GUI (AvitoSDK_Pro.exe / avito-gui)</span></h3>
-        <p data-en="Run AvitoSDK_Pro.exe on Windows or launch avito-gui from Python. Settings are persisted automatically in storage/gui_config.json."
-           data-ru="Запустите AvitoSDK_Pro.exe в Windows или команду avito-gui из Python. Все настройки автоматически сохраняются в файл storage/gui_config.json.">
-          Run <code>AvitoSDK_Pro.exe</code> on Windows or launch <code>avito-gui</code> from Python. Settings are persisted automatically in <code>storage/gui_config.json</code>.
+        <p data-en="Run AvitoSDK_Pro.exe on Windows or launch avito-gui from Python. Settings are persisted automatically in storage/gui_config.json and can be copied directly to a Linux VPS for 24/7 headless execution via avito-sdk monitor gui_config.json."
+           data-ru="Запустите AvitoSDK_Pro.exe в Windows или команду avito-gui из Python. Настройки сохраняются в файл storage/gui_config.json, который можно напрямую скопировать на Linux VPS и запустить в 24/7 командой avito-sdk monitor gui_config.json.">
+          Run <code>AvitoSDK_Pro.exe</code> on Windows or launch <code>avito-gui</code> from Python. Settings are persisted automatically in <code>storage/gui_config.json</code> and can be copied directly to a Linux VPS for 24/7 headless execution via <code>avito-sdk monitor gui_config.json</code>.
         </p>
 
         <ul>
-          <li><strong data-en="Monitoring tab: " data-ru="Вкладка «Мониторинг»: ">Monitoring tab: </strong><span data-en="multi-URL queue (one search/category URL per line), min/max RUB price bounds, whitelist/blacklist keywords, Seller Blacklist, Enrich Details toggle, Workers slider, check interval + jitter, and Excel export." data-ru="очередь ссылок Авито (по одной на строку), мин/макс цена, белый и чёрный списки слов, чёрный список продавцов, глубокий сбор характеристик, потоки, интервал + рандомизация и выгрузка в Excel.">multi-URL queue (one search/category URL per line), min/max RUB price bounds, whitelist/blacklist keywords, Seller Blacklist, Enrich Details toggle, Workers slider, check interval + jitter, and Excel export.</span></li>
-          <li><strong data-en="Live Feed tab: " data-ru="Вкладка «Живая лента»: ">Live Feed tab: </strong><span data-en="displays newly discovered cards with price, location/address fallback (item.location), price drop badge (📉 -... ₽), and direct Avito links." data-ru="поток найденных объявлений в реальном времени с ценой, адресом/локацией (item.location), бейджем снижения цены (📉 -... ₽) и кнопкой «Открыть на Avito ↗».">displays newly discovered cards with price, location/address fallback (item.location), price drop badge (📉 -... ₽), and direct Avito links.</span></li>
-          <li><strong data-en="Proxies tab: " data-ru="Вкладка «Прокси»: ">Proxies tab: </strong><span data-en="single proxy field + multiline ProxyPool box, MobileProxy.space rotation URL or key, optional spfa.pro API key, and the Check Proxy button." data-ru="поле одиночного прокси + многострочный список ProxyPool, URL ротации или ключ MobileProxy.space, опциональный ключ spfa.pro и кнопка «🔍 Проверить прокси».">single proxy field + multiline ProxyPool box, MobileProxy.space rotation URL or key, optional spfa.pro API key, and the Check Proxy button.</span></li>
-          <li><strong data-en="Telegram tab: " data-ru="Вкладка «Telegram»: ">Telegram tab: </strong><span data-en="Bot Token (@BotFather), Chat/Channel ID, isolated tg_proxy field, Only Text toggle, Include Params toggle, and Test Send button." data-ru="токен бота (@BotFather), ID чата/канала, отдельный прокси только для Telegram (tg_proxy), флаги текста/характеристик и тестовая отправка.">Bot Token (@BotFather), Chat/Channel ID, isolated tg_proxy field, Only Text toggle, Include Params toggle, and Test Send button.</span></li>
+          <li><strong data-en="Monitoring & Sniping tab: " data-ru="Вкладка «Мониторинг и снайпинг»: ">Monitoring &amp; Sniping tab: </strong><span data-en="multi-URL queue (with ?s=104 date sort), min/max RUB price, Max Age (minutes), split blacklists (Title Blacklist / Description Blacklist / Shared Blacklist), whole-word / =exact matching, Seller Blacklist, SQLite history persistence + Reset History button, two-stage Enrich Details toggle, Workers slider, interval + jitter, and Excel export." data-ru="очередь ссылок (?s=104 — сначала новые), мин./макс. цена, макс. возраст (мин), раздельный ЧС (только в названии / только в описании / общий), точные слова (или =слово), ЧС продавцов, сохранение истории в SQLite + кнопка сброса истории, двухэтапная дозагрузка описаний/параметров/фото, потоки, интервал и Excel.">multi-URL queue (with <code>?s=104</code> date sort), min/max RUB price, Max Age (min), split Title/Description blacklists, <code>=word</code> / whole-word matching, Seller Blacklist, SQLite history + Reset button, two-stage Enrich Details, Workers slider, and Excel export.</span></li>
+          <li><strong data-en="Live Feed tab: " data-ru="Вкладка «Живая лента»: ">Live Feed tab: </strong><span data-en="displays newly discovered cards with price, location/address fallback (item.location), price drop badge (📉 -... ₽), and direct Avito links." data-ru="поток найденных объявлений в реальном времени с ценой, адресом/локацией (item.location), бейджем снижения цены (📉 -... ₽) и кнопкой «Открыть на Avito ↗».">displays newly discovered cards with price, location/address fallback (<code>item.location</code>), price drop badge (📉), and direct Avito links.</span></li>
+          <li><strong data-en="Proxies tab: " data-ru="Вкладка «Прокси»: ">Proxies tab: </strong><span data-en="single proxy field + multiline ProxyPool box, MobileProxy.space rotation URL or key, optional spfa.pro API key, and the Check Proxy button." data-ru="поле одиночного прокси + многострочный список ProxyPool, URL ротации или ключ MobileProxy.space, опциональный ключ spfa.pro и кнопка «🔍 Проверить прокси».">single proxy field + multiline ProxyPool box, MobileProxy.space rotation URL or key, optional <code>spfa.pro</code> API key, and Check Proxy button.</span></li>
+          <li><strong data-en="Telegram tab: " data-ru="Вкладка «Telegram»: ">Telegram tab: </strong><span data-en="Bot Token (@BotFather), comma-separated Chat/Channel IDs, clear isolated tg_proxy hint (keep empty if Telegram works directly; supports native SOCKS5 via pysocks), photo mode selector (1 main photo / Album up to 3–4 photos), Only Text toggle, and rich Test Send preview with explicit error classifier (401, /start, SOCKS5)." data-ru="токен бота (@BotFather), один или несколько Chat ID через запятую, подсказка по отдельному tg_proxy (оставьте пустым, если Telegram работает напрямую; SOCKS5 встроен), выбор фото (1 главное / Альбом до 3–4 фото), только текст и тест-карточка с точной диагностикой ошибок (401, /start, SOCKS5).">Bot Token, comma-separated Chat IDs, isolated <code>tg_proxy</code> (with native SOCKS5), 1–4 photo album selector, Only Text toggle, and rich Test Send preview with explicit error diagnostics.</span></li>
           <li><strong data-en="Event Log & Donate tabs: " data-ru="Вкладки «Журнал событий» и «Донат»: ">Event Log &amp; Donate tabs: </strong><span data-en="live request/failover/SPFA diagnostics and quick support links." data-ru="подробный лог проверок, ротаций IP, ответов WAF и быстрые ссылки поддержки проекта.">live request/failover/SPFA diagnostics and quick support links.</span></li>
         </ul>
 
         <div class="callout tip">
-          <strong data-en="Smart Proxy Check in v0.4.10" data-ru="Умная проверка прокси в v0.4.10">Smart Proxy Check in v0.4.10</strong>
-          <span data-en="Tests a real catalog search URL instead of the /rossiya homepage rubricator (which returns 0 listings on 200 OK), measures latency (ms), inspects ProxyPool size, and classifies 407 Proxy Auth, 403/429 Avito WAF blocks (proxy connects, IP blocked), timeouts, and spfa.pro errors."
-                data-ru="Кнопка «Проверить прокси» проверяет реальную страницу поиска/каталога вместо корня /rossiya (который даёт 200 OK с 0 карточек), замеряет пинг (мс), показывает размер пула ProxyPool и чётко разделяет 407 (логин/пароль), 403/429 WAF Авито (сам прокси доступен, но IP ограничен), таймаут и ошибки spfa.pro.">Tests a real catalog search URL instead of the <code>/rossiya</code> homepage rubricator, measures latency (ms), and clearly separates <code>407</code>, <code>403/429 WAF</code>, timeouts, and <code>spfa.pro</code> errors.</span>
+          <strong data-en="v0.4.11 Highlights: Two-Stage Sniping & Smart Diagnostics" data-ru="Главное в v0.4.11: Двухэтапный снайпинг и умная диагностика">v0.4.11 Highlights: Two-Stage Sniping &amp; Smart Diagnostics</strong>
+          <span data-en="Feed listings are first filtered cheaply by price, age, seller blacklist, and title blacklist before fetching full detail pages. Smart proxy diagnostics separate 407 Proxy Auth, 403/429 Avito WAF blocks, and spfa.pro errors, while Telegram diagnostics pinpoint bad bot tokens (401), missing /start, or SOCKS proxy failures without exposing your bot_token."
+                data-ru="Сначала объявления дешёво отсеиваются по цене, возрасту, ЧС продавца и ЧС заголовка, а карточки догружаются только для выживших кандидатов. Диагностика отдельно выявляет ошибки прокси (407, 403/429 WAF, spfa.pro) и Telegram (401 токен, не нажат /start, сбой SOCKS5) без утечки bot_token в логах.">Feed cards pass Stage-1 filtering before heavy enrichment; built-in diagnostics cleanly classify both proxy (<code>407</code>, <code>403/429 WAF</code>) and Telegram errors without exposing secrets.</span>
         </div>
 
         <div class="shot-grid">
           <figure class="shot-card">
             <img src="https://raw.githubusercontent.com/eminsk/avito-sdk/main/docs/images/gui_monitor.png" alt="Avito SDK Pro Monitoring tab" loading="lazy">
-            <figcaption class="shot-caption" data-en="Monitoring & Filters tab (v0.4.10 Safari iOS / Chrome TLS)" data-ru="Вкладка «Мониторинг и фильтры» (v0.4.10 Safari iOS / Chrome TLS)">Monitoring &amp; Filters tab</figcaption>
+            <figcaption class="shot-caption" data-en="Monitoring & Sniping Filters tab (Safari iOS / Chrome TLS)" data-ru="Вкладка «Мониторинг и фильтры» (Safari iOS / Chrome TLS)">Monitoring &amp; Filters tab</figcaption>
           </figure>
           <figure class="shot-card">
             <img src="https://raw.githubusercontent.com/eminsk/avito-sdk/main/docs/images/gui_feed.png" alt="Avito SDK Pro Live Feed tab" loading="lazy">
@@ -767,7 +767,7 @@
           </figure>
           <figure class="shot-card">
             <img src="https://raw.githubusercontent.com/eminsk/avito-sdk/main/docs/images/gui_tg.png" alt="Avito SDK Pro Telegram tab" loading="lazy">
-            <figcaption class="shot-caption" data-en="Telegram tab with dedicated tg_proxy isolation" data-ru="Вкладка «Telegram» с отдельным прокси (tg_proxy)">Telegram tab with isolated tg_proxy</figcaption>
+            <figcaption class="shot-caption" data-en="Telegram tab with dedicated tg_proxy isolation & photo albums" data-ru="Вкладка «Telegram» с отдельным tg_proxy и фото-альбомами">Telegram tab with isolated <code>tg_proxy</code></figcaption>
           </figure>
         </div>
       </section>
@@ -936,7 +936,43 @@ mps = MobileProxySpace.from_key("YOUR_ROTATION_KEY")
 res = mps.rotate_ip(wait_reconnect=True)</code></pre>
         </div>
 
-        <h4 data-en="Core AvitoClient Parameters & Item Fields" data-ru="Основные параметры AvitoClient и поля Item">Core <code>AvitoClient</code> Parameters &amp; <code>Item</code> Fields</h4>
+        <h4 data-en="24/7 Two-Stage Sniping Monitor (AdsFilter & client.monitor)" data-ru="Двухэтапный снайпинг 24/7 (AdsFilter и client.monitor)">24/7 Two-Stage Sniping Monitor (<code>AdsFilter</code> &amp; <code>client.monitor</code>)</h4>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>sniping_monitor.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>from avito_sdk import AdsFilter, AvitoClient
+
+sniping_filter = AdsFilter(
+    min_price=10_000,
+    max_price=50_000,
+    max_age=900,                              # max listing age in seconds (15 min)
+    white_keywords=["smartmi", "dyson"],
+    title_black_keywords=["чехол", "коробка", "=бу"],  # '=word' exact whole word
+    description_black_keywords=["дефект", "без торга"],
+    seller_blacklist=["ПерекупStore"],
+    whole_words=True,
+    only_new_or_changed=True,
+)
+
+with AvitoClient(
+    proxies="proxies.txt",
+    tg_token="123456:BOT_TOKEN",
+    tg_chat_id="111111111, -1002222222222",    # single or comma-separated IDs
+    tg_proxy="",                                # keep empty when Telegram is reachable
+    tg_max_photos=3,                            # 1 photo or 2..10 sendMediaGroup album
+) as client:
+    client.monitor(
+        urls=["https://www.avito.ru/all/bytovaya_tehnika?q=dyson&amp;s=104"],
+        ads_filter=sniping_filter,
+        interval_sec=25,
+        seed_initial=True,   # Stage-1 filters run BEFORE heavy enrich_details requests
+        enrich_details=True,
+    )</code></pre>
+        </div>
+
+        <h4 data-en="Core AvitoClient, AdsFilter & Item Reference" data-ru="Основные параметры AvitoClient, AdsFilter и Item">Core <code>AvitoClient</code>, <code>AdsFilter</code> &amp; <code>Item</code> Reference</h4>
         <div class="table-wrap">
           <table>
             <thead>
@@ -950,20 +986,32 @@ res = mps.rotate_ip(wait_reconnect=True)</code></pre>
               <tr>
                 <td><code>AvitoClient(proxy, proxies, ...)</code></td>
                 <td><code>Optional[str]</code> / <code>Sequence</code> / <code>Path</code></td>
-                <td data-en="Supports single proxy, multiline/list/file ProxyPool, proxy_change_url, mobileproxy_key, modems_count=1, proxy_min_interval, proxy_cooldown=60.0, tg_proxy, spfa cookies/fingerprint."
-                    data-ru="Одиночный proxy или пул proxies, proxy_change_url, mobileproxy_key, modems_count=1, proxy_min_interval, proxy_cooldown=60.0, отдельный tg_proxy, cookies/user_agent/fingerprint.">Single <code>proxy</code> or <code>proxies</code> pool, <code>proxy_change_url</code>, <code>mobileproxy_key</code>, <code>tg_proxy</code>, <code>user_agent</code>, <code>fingerprint</code>.</td>
+                <td data-en="Supports single proxy, multiline/list/file ProxyPool, proxy_change_url, mobileproxy_key, modems_count=1, proxy_min_interval, proxy_cooldown=60.0, tg_proxy, tg_max_photos, spfa cookies/fingerprint."
+                    data-ru="Одиночный proxy или пул proxies, proxy_change_url, mobileproxy_key, modems_count=1, proxy_min_interval, proxy_cooldown=60.0, отдельный tg_proxy, tg_max_photos, cookies/user_agent/fingerprint.">Single <code>proxy</code> or <code>proxies</code> pool, <code>proxy_change_url</code>, <code>mobileproxy_key</code>, <code>tg_proxy</code>, <code>tg_max_photos</code>, <code>user_agent</code>, <code>fingerprint</code>.</td>
+              </tr>
+              <tr>
+                <td><code>AdsFilter(...)</code></td>
+                <td>sniping filter</td>
+                <td data-en="Provides matches_preliminary() (Stage-1 feed prefilter) and full match checking: min_price, max_price, max_age (sec), white_keywords, black_keywords, title_black_keywords, description_black_keywords, seller_blacklist, whole_words, '=word' operator, only_new_or_changed."
+                    data-ru="Двухэтапная проверка matches_preliminary() до дозагрузки + полная проверка: min_price, max_price, max_age (сек), white/black_keywords, раздельные title_black_keywords и description_black_keywords, seller_blacklist, whole_words, оператор '=слово'."><code>matches_preliminary()</code> prefilter + split title/description blacklists, <code>=word</code>, <code>whole_words</code>, <code>max_age</code>, <code>seller_blacklist</code>.</td>
+              </tr>
+              <tr>
+                <td><code>client.monitor(urls, ...)</code></td>
+                <td><code>List[Item]</code></td>
+                <td data-en="24/7 polling loop with Stage-1 filtering before enrich_details, initial baseline seeding (seed_initial=True), SQLite persist_seen state, price-drop alerts, and --once support."
+                    data-ru="Цикл 24/7 со Stage-1 фильтрацией перед дозагрузкой enrich_details, seed_initial=True на первом проходе, историей SQLite (persist_seen), трекингом скидок и однократным режимом once=True.">24/7 sniping loop with Stage-1 filtering, <code>seed_initial</code>, SQLite <code>persist_seen</code>, and <code>once</code>.</td>
               </tr>
               <tr>
                 <td><code>AvitoClient.from_config(...)</code></td>
                 <td><code>path="config.toml"</code></td>
-                <td data-en="Initializes AvitoClient, ProxyPool, MobileProxy URL, and TelegramNotifier (with proxy_notifier/tg_proxy) directly from TOML."
-                    data-ru="Создаёт AvitoClient, ProxyPool и TelegramNotifier (включая proxy_notifier/tg_proxy) напрямую из config.toml.">Initializes client, <code>ProxyPool</code>, and <code>TelegramNotifier</code> (with <code>proxy_notifier</code>/<code>tg_proxy</code>) from TOML.</td>
+                <td data-en="Initializes AvitoClient, ProxyPool, MobileProxy URL, and TelegramNotifier directly from config.toml or Desktop GUI gui_config.json."
+                    data-ru="Создаёт AvitoClient, ProxyPool и TelegramNotifier напрямую из config.toml или файла Desktop GUI gui_config.json.">Initializes client, <code>ProxyPool</code>, and <code>TelegramNotifier</code> from <code>config.toml</code> or <code>gui_config.json</code>.</td>
               </tr>
               <tr>
                 <td><code>Item</code> fields</td>
                 <td>dataclass</td>
-                <td data-en="id, title, price, old_price, price_drop (property), url, location (property: location_name/address fallback), seller_name, seller_id, category_name, total_views, today_views, is_promotion, published_at, params (dict), description."
-                    data-ru="id, title, price, old_price, price_drop (свойство), url, location (location_name/address), seller_name, seller_id, category_name, total_views, today_views, is_promotion, published_at, params (dict), description."><code>id</code>, <code>title</code>, <code>price</code>, <code>old_price</code>, <code>price_drop</code>, <code>url</code>, <code>location</code>, <code>seller_name</code>, <code>seller_id</code>, <code>total_views</code>, <code>today_views</code>, <code>params</code>, <code>description</code>.</td>
+                <td data-en="id, title, price, old_price, price_drop (property), url, images, location (location_name/address fallback), seller_name, seller_id, total_views, today_views, is_promotion, is_reserved, published_at, params (dict), description."
+                    data-ru="id, title, price, old_price, price_drop (свойство), url, images, location (location_name/address), seller_name, seller_id, total_views, today_views, is_promotion, is_reserved, published_at, params (dict), description."><code>id</code>, <code>title</code>, <code>price</code>, <code>old_price</code>, <code>price_drop</code>, <code>url</code>, <code>images</code>, <code>location</code>, <code>seller_name</code>, <code>total_views</code>, <code>params</code>, <code>description</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -972,10 +1020,10 @@ res = mps.rotate_ip(wait_reconnect=True)</code></pre>
 
       <!-- 6. Telegram Bot -->
       <section class="doc-section" id="telegram">
-        <h3><span>🤖</span> <span data-en="6. Interactive Telegram Bot & tg_proxy Isolation" data-ru="6. Интерактивный Telegram-бот и изоляция tg_proxy">6. Interactive Telegram Bot &amp; <code>tg_proxy</code> Isolation</span></h3>
-        <p data-en="AvitoTelegramBot provides an interactive controller inside Telegram with live green/white progress bars, automatic Excel (.xlsx) report delivery, and dedicated tg_proxy routing so blocked networks never interfere with Avito proxies."
-           data-ru="AvitoTelegramBot позволяет запускать сбор и настраивать прокси прямо в чате Telegram: с живым прогресс-баром, автовыгрузкой готовых .xlsx отчётов и раздельным tg_proxy (API Telegram не конфликтует с прокси для Авито).">
-          <code>AvitoTelegramBot</code> lets you manage scraping right inside Telegram chat with live progress bars, automatic <code>.xlsx</code> upload, and dedicated <code>tg_proxy</code> routing.
+        <h3><span>🤖</span> <span data-en="6. Rich Telegram Cards, Albums & Interactive Bot" data-ru="6. Богатые карточки Telegram, альбомы и интерактивный бот">6. Rich Telegram Cards, Albums &amp; Interactive Bot</span></h3>
+        <p data-en="TelegramNotifier delivers scannable MarkdownV2 alerts (price drops, reserve/promo badges, relative age via format_published_age, address, views, seller, params, description excerpt) with a strict 1024 UTF-16 caption safety guard, 1..10 photo sendMediaGroup albums (plus multipart byte upload fallback), comma-separated chat_id routing, native pysocks SOCKS5 support, and tokenized-secret-free error logs."
+           data-ru="TelegramNotifier отправляет информативные карточки (цена/скидка, бейджи Бронь/Продвижение, возраст «N мин назад», адрес, просмотры, продавец, характеристики, фрагмент описания) с жёсткой UTF-16 защитой лимита 1024 символа, 1 или альбомом до 10 фото (sendMediaGroup + загрузка байтами при отказе URL), рассылкой на несколько Chat ID через запятую, встроенным pysocks для SOCKS5 и без утечки bot_token в ошибках.">
+          <code>TelegramNotifier</code> delivers scannable alert cards with <code>1024</code> UTF-16 caption safety, <code>sendMediaGroup</code> photo albums (up to 10 photos with multipart byte fallback), comma-separated <code>chat_id</code> routing, native <code>pysocks</code> SOCKS5 support, and sanitized errors; <code>AvitoTelegramBot</code> manages scraping interactively via chat.
         </p>
 
         <div class="code-wrap">
@@ -988,7 +1036,7 @@ res = mps.rotate_ip(wait_reconnect=True)</code></pre>
 bot = AvitoTelegramBot(
     bot_token="123456:ABC-DEF_BOT_TOKEN",
     proxies=["user1:pass1@ip1:8000", "user2:pass2@ip2:8000"],
-    tg_proxy="socks5://tg_user:tg_pass@host:1080",  # used for Bot API &amp; getUpdates
+    tg_proxy="socks5://tg_user:tg_pass@host:1080",  # native pysocks; or "" if direct
     workers=4,
     limit=30,
 )
@@ -1000,7 +1048,7 @@ bot.run_polling()</code></pre>
             <thead>
               <tr>
                 <th data-en="Command" data-ru="Команда">Command</th>
-                <th data-en="Description (v0.4.10)" data-ru="Назначение (v0.4.10)">Description (v0.4.10)</th>
+                <th data-en="Description (v0.4.11)" data-ru="Назначение (v0.4.11)">Description (v0.4.11)</th>
               </tr>
             </thead>
             <tbody>
@@ -1012,7 +1060,7 @@ bot.run_polling()</code></pre>
               <tr><td><code>/workers &lt;1..16&gt;</code></td><td data-en="Configure enrichment worker threads (capped safely for single modems, scaled for pools)" data-ru="Настроить потоки парсинга (1–2 для 1 модема, масштабируются для ProxyPool)">Set enrichment worker threads</td></tr>
               <tr><td><code>/limit &lt;10..5000&gt;</code></td><td data-en="Default item limit per search command" data-ru="Лимит объявлений на один запрос поиска">Default items limit per search</td></tr>
               <tr><td><code>/status</code></td><td data-en="Shows masked mode (ProxyPool / Mobile 4G / Direct Safari iOS TLS), pool size, and tg_proxy status" data-ru="Статус режима (ProxyPool / Мобильный прокси / Прямой IP Safari TLS), размер пула и tg_proxy">Show active proxy mode, pool size &amp; <code>tg_proxy</code></td></tr>
-              <tr><td><code>/code</code></td><td data-en="Prints minimal up-to-date v0.4.10 Python quick-start snippet" data-ru="Показывает минимальный рабочий пример кода под v0.4.10">Minimal v0.4.10 Python snippet</td></tr>
+              <tr><td><code>/code</code></td><td data-en="Prints minimal up-to-date v0.4.11 Python quick-start snippet" data-ru="Показывает минимальный рабочий пример кода под v0.4.11">Minimal v0.4.11 Python snippet</td></tr>
               <tr><td><code>/help</code></td><td data-en="Command manual and usage examples" data-ru="Справка по всем командам и примеры запуска">Full command guide</td></tr>
             </tbody>
           </table>
@@ -1021,15 +1069,15 @@ bot.run_polling()</code></pre>
 
       <!-- 7. CLI & config.toml -->
       <section class="doc-section" id="cli">
-        <h3><span>💻</span> <span data-en="7. CLI (avito-sdk / avito-parser) & config.toml" data-ru="7. Консольная утилита CLI и config.toml">7. CLI &amp; <code>config.toml</code></span></h3>
-        <p data-en="Entry points avito, avito-sdk, and avito-parser expose 6 subcommands (plus standalone avito-gui and avito-mcp):"
-           data-ru="После установки доступны команды avito, avito-sdk и avito-parser с 6 подкомандами (а также отдельные avito-gui и avito-mcp):">
-          Entry points <code>avito</code>, <code>avito-sdk</code>, and <code>avito-parser</code> expose 6 subcommands:
+        <h3><span>💻</span> <span data-en="7. CLI (avito-sdk), monitor & Linux VPS 24/7" data-ru="7. CLI (avito-sdk), monitor и запуск 24/7 на Linux VPS">7. CLI (<code>avito-sdk</code>), <code>monitor</code> &amp; Linux VPS 24/7</span></h3>
+        <p data-en="Entry points avito, avito-sdk, and avito-parser expose 8 subcommands (search, bot, item, drops, config, init-config, monitor, mcp), plus standalone avito-gui and avito-mcp:"
+           data-ru="После установки доступны команды avito, avito-sdk и avito-parser с 8 подкомандами (search, bot, item, drops, config, init-config, monitor, mcp), а также отдельные avito-gui и avito-mcp:">
+          Entry points <code>avito</code>, <code>avito-sdk</code>, and <code>avito-parser</code> expose 8 subcommands (<code>search</code>, <code>bot</code>, <code>item</code>, <code>drops</code>, <code>config</code>, <code>init-config</code>, <code>monitor</code>, <code>mcp</code>):
         </p>
 
         <div class="code-wrap">
           <div class="code-head">
-            <span>cli_examples.sh</span>
+            <span>cli_and_vps.sh</span>
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
           </div>
           <pre><code># 1. Search with ProxyPool + isolated Telegram proxy + Excel export
@@ -1039,48 +1087,52 @@ avito-sdk search "видеокарта" --region moskva --min-price 20000 --max-
   --tg-proxy "socks5://user:pass@host:1080" \
   --output gpu.xlsx
 
-# 2. Launch interactive Telegram controller
-avito-sdk bot --tg-token "123456:BOT_TOKEN" \
-  --proxies proxies.txt --tg-proxy "socks5://user:pass@host:1080" --workers 4 -n 30
+# 2. Generate config.toml and run 24/7 headless VPS sniping (or import GUI gui_config.json!)
+avito-sdk init-config config.toml
+avito-sdk monitor config.toml --once     # test 1 cycle before background daemon
+avito-sdk monitor config.toml            # 24/7 loop (~30–40 MB RAM)
+avito-sdk monitor gui_config.json        # runs directly from exported Desktop GUI config!
 
-# 3. Fetch single item specs / inspect local SQLite price drops / run TOML workflow
+# 3. Launch interactive Telegram controller / inspect single item or drops
+avito-sdk bot --tg-token "123456:BOT_TOKEN" --proxies proxies.txt --workers 4 -n 30
 avito-sdk item 3854129841 -o item.json
-avito-sdk drops --db avito_prices.db
-avito-sdk config config.toml</code></pre>
+avito-sdk drops --db avito_prices.db</code></pre>
         </div>
 
-        <h4 data-en="Sample config.toml (Compatible with AvitoClient.from_config)" data-ru="Пример config.toml (совместим с AvitoClient.from_config)">Sample <code>config.toml</code></h4>
+        <h4 data-en="Sample config.toml (for avito-sdk monitor & AvitoClient.from_config)" data-ru="Пример config.toml (для avito-sdk monitor и AvitoClient.from_config)">Sample <code>config.toml</code></h4>
         <div class="code-wrap">
           <div class="code-head">
             <span>config.toml</span>
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
           </div>
           <pre><code>[avito]
-urls = ["https://www.avito.ru/moskva/noutbuki?cd=1&amp;s=104"]
-proxies = [
-  "http://user1:pass1@185.123.45.67:8000",
-  "socks5://user2:pass2@185.123.45.68:1080",
-]
-proxy_min_interval = 4.0
-proxy_cooldown = 60.0
-impersonate = "auto"
+urls = ["https://www.avito.ru/all/bytovaya_tehnika?q=dyson&amp;s=104"]
+min_price = 1000
+max_price = 50000
+max_age = 900                                   # seconds (900 = 15 min)
 
-# Optional mobile rotation or spfa.pro cookie bypass:
+keys_word_white_list = []
+keys_word_black_list = []
+keys_word_title_black_list = ["чехол", "коробка", "ремонт", "=бу"]
+keys_word_description_black_list = ["дефект", "без торга", "не включается"]
+seller_black_list = []
+whole_words = false
+
+pause_general = 25
+enrich_details = true
+seed_initial = true
+persist_seen = true
+track_price_drops = true
+
+proxy_string = ""
+proxies = []
 # proxy_change_url = "https://changeip.mobileproxy.space/?proxy_key=..."
-# use_bypass_api = true
-# cookies_api_key = "YOUR_SPFA_KEY"
 
 tg_token = "123456:BOT_TOKEN"
-tg_chat_id = ["-1001234567890"]
-proxy_notifier = "socks5://tg_user:tg_pass@host:1080"  # alias: tg_proxy
-
-min_price = 30000
-max_price = 120000
-ignore_reserv = true
-parse_params = true
-parse_description = true
-save_xlsx = true
-max_workers = 2</code></pre>
+tg_chat_id = ["111111111", "-1002222222222"]
+tg_proxy = ""          # keep empty on VPS unless api.telegram.org is blocked
+tg_only_text = false
+tg_max_photos = 3      # 1 = single photo, 2..4+ = media album</code></pre>
         </div>
       </section>
 
@@ -1101,7 +1153,7 @@ max_workers = 2</code></pre>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>avito_search</code></td><td data-en="Search Avito with price bounds, white/black keywords, reserve filtering, detail enrichment, and Excel export (excel_path)" data-ru="Поиск по Авито с фильтрами цен, белыми/чёрными словами, сбором характеристик и выгрузкой в Excel (excel_path)">Search with filters, detail enrichment, and Excel export</td></tr>
+              <tr><td><code>avito_search</code></td><td data-en="Search Avito with sort (date/price_asc/price_desc/default), price bounds, white/black keywords, split title_black_keywords & description_black_keywords, seller_blacklist, max_age (sec), whole_words, only_new_or_changed, enrich_details, and Excel export (excel_path)" data-ru="Поиск по Авито с сортировкой по дате (sort), фильтрами цен, белыми словами, общим и раздельным ЧС (title_black_keywords / description_black_keywords), ЧС продавцов (seller_blacklist), max_age (сек), whole_words, дозагрузкой деталей и экспортом в Excel (excel_path)">Search with date sort, split blacklists, <code>max_age</code>, <code>whole_words</code>, enrichment, and Excel export</td></tr>
               <tr><td><code>avito_get_item</code></td><td data-en="Fetch full item parameters, seller info, description, and view counts by item_id" data-ru="Получение всех характеристик карточки, описания, продавца и просмотров по item_id">Full card details, seller &amp; view counts by <code>item_id</code></td></tr>
               <tr><td><code>avito_price_drops</code></td><td data-en="Query SQLite database (avito_prices.db) for detected price drops" data-ru="Просмотр снижений цен и истории из локальной SQLite-базы avito_prices.db">Query SQLite price-drop history</td></tr>
             </tbody>
@@ -1141,7 +1193,7 @@ claude mcp add avito avito-mcp -- --workers 2
 
       <!-- 9. Troubleshooting -->
       <section class="doc-section" id="troubleshooting">
-        <h3><span>🔧</span> <span data-en="9. Troubleshooting HTTP Statuses & Edge Cases" data-ru="9. Разбор частых ошибок (407 / 403 / 429)">9. Troubleshooting HTTP Statuses &amp; Edge Cases</span></h3>
+        <h3><span>🔧</span> <span data-en="9. Troubleshooting HTTP Statuses & Edge Cases" data-ru="9. Разбор частых ошибок (407 / 403 / Telegram)">9. Troubleshooting HTTP Statuses &amp; Edge Cases</span></h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1168,9 +1220,9 @@ claude mcp add avito avito-mcp -- --workers 2
                 <td data-en="Copy a real search or category URL (e.g. https://www.avito.ru/moskva/noutbuki?q=macbook&amp;s=104)." data-ru="Откройте нужный поиск/категорию на Авито с фильтрами и скопируйте полный URL из адресной строки.">Use a full search/category URL from Avito.</td>
               </tr>
               <tr>
-                <td data-en="Telegram bot timeout in restricted networks" data-ru="Таймаут Telegram-бота при блокировке РКН">Telegram timeout</td>
-                <td data-en="ISP blocks api.telegram.org." data-ru="Провайдер ограничивает доступ к api.telegram.org.">ISP throttles Telegram API</td>
-                <td data-en="Set tg_proxy / proxy_notifier (SOCKS5 or HTTP proxy outside restricted network) without affecting Avito scraping proxies." data-ru="Укажите отдельный tg_proxy (или команду /tg_proxy в боте) — парсинг Авито останется на своих прокси.">Set dedicated <code>tg_proxy</code> / <code>/tg_proxy</code>.</td>
+                <td data-en="Telegram 401 / chat not found / SOCKS5 error" data-ru="Ошибка Telegram (401 / chat not found / SOCKS5)">Telegram delivery error</td>
+                <td data-en="Wrong bot token (401), user never pressed /start in bot chat (chat not found), blocked/dead tg_proxy, or missing SOCKS driver on old installs." data-ru="Опечатка в токене (401), не нажат /start в диалоге с ботом (chat not found), нерабочий tg_proxy или неверно указан прокси Авито вместо пустого tg_proxy.">Invalid token, missing <code>/start</code>, or dead <code>tg_proxy</code></td>
+                <td data-en="Press /start in your bot chat first, leave tg_proxy empty on VPS when Telegram isn't blocked, and verify SOCKS5 credentials (pysocks is bundled automatically in v0.4.11)." data-ru="Нажмите /start у своего бота, оставьте tg_proxy пустым на VPS или при прямом доступе к Telegram, а для SOCKS5 перепроверьте логин/пароль прокси (pysocks уже встроен в v0.4.11).">Send <code>/start</code> to bot, clear unnecessary <code>tg_proxy</code>, upgrade to <code>v0.4.11</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -1193,7 +1245,7 @@ claude mcp add avito avito-mcp -- --workers 2
         <a href="/llms-full.txt">llms-full.txt</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
-      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • Avito SDK Pro v0.4.10 Documentation</p>
+      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • Avito SDK Pro v0.4.11 Documentation</p>
     </div>
   </footer>
 

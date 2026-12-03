@@ -5,7 +5,7 @@
   <!-- Core Portal -->
   <url>
     <loc>https://eminsk.github.io/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/" />
@@ -16,7 +16,7 @@
   <!-- Product Documentation Pages -->
   <url>
     <loc>https://eminsk.github.io/avito-sdk.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eminsk.github.io/avito-sdk.html" />
@@ -135,13 +135,13 @@
   <!-- AI & LLM Machine Index Files -->
   <url>
     <loc>https://eminsk.github.io/llms.txt</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://eminsk.github.io/llms-full.txt</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
