@@ -24,6 +24,7 @@
     "gpt4free": 0,
     "marshmallow": 0,
     "nanogemm": 3,
+    "nanogemm-feedstock": 0,
     "nanorecall": 1,
     "nanovector": 8,
     "ozon_parser": 1,
@@ -41,6 +42,6 @@
     "xlsx_vievers": 2,
     "yfinance-ta-patterns": 1
   },
-  "repos": 40,
+  "repos": 41,
   "stars": 45
 }
