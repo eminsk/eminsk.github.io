@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NanoGEMM (nanogemm v0.3.13) — Bilingual Documentation (EN / RU)</title>
+  <title>NanoGEMM (nanogemm v0.4.2) — Technical Documentation &amp; API Reference (EN / RU)</title>
 
-  <meta name="description" content="Bare-metal AVX2+FMA, ARM NEON &amp; FASM x64 GEMM microkernel engine in ~100 KB for Python supporting FP32 matmul, sgemm, 3D/4D Transformer bmm, INT8 matmul_int8, and nanogemm-mcp.">
-  <meta name="keywords" content="nanogemm, avx2 fma gemm python, matrix multiplication simd, bmm int8 gemm, fasm microkernel, nanogemm-mcp">
+  <meta name="description" content="Complete EN/RU documentation for NanoGEMM (v0.4.2): bare-metal AVX2+FMA, ARM NEON &amp; FASM x64/x86 GEMM engine in ~100 KB with adaptive NumPy hybrid routing, built-in ng.np compatibility layer, 4D Transformer BMM, INT8 SIMD GEMM, CLI, and nanogemm-mcp server across CPython 3.8–3.16, No-GIL 3.13t–3.16t, and PyPy 3.8–3.12.">
+  <meta name="keywords" content="nanogemm, avx2 fma gemm python, hybrid numpy matmul, bmm int8 gemm, fasm microkernel, python nogil 3.13t 3.14t 3.15t 3.16t, pypy gemm, nanogemm-mcp, matrix multiplication cpu benchmark">
   <meta name="author" content="M_N_Nik (@eminsk)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://eminsk.github.io/nanogemm.html">
@@ -18,8 +18,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://eminsk.github.io/nanogemm.html">
   <meta property="og:site_name" content="M_N_Nik (@eminsk) Developer Portal">
-  <meta property="og:title" content="NanoGEMM (nanogemm v0.3.13) — Complete Documentation (EN / RU)">
-  <meta property="og:description" content="Bare-metal AVX2+FMA, ARM NEON &amp; FASM x64 GEMM microkernel engine in ~100 KB for Python supporting FP32 matmul, sgemm, 3D/4D Transformer bmm, INT8 matmul_int8, and nanogemm-mcp.">
+  <meta property="og:title" content="NanoGEMM (nanogemm v0.4.2) — Complete Documentation &amp; API Reference (EN / RU)">
+  <meta property="og:description" content="Bare-metal AVX2+FMA, ARM NEON &amp; FASM GEMM microkernel (~100 KB) with adaptive NumPy hybrid routing, built-in ng.np layer, 4D BMM, INT8 quantization, CLI, and nanogemm-mcp.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
 
@@ -28,42 +28,41 @@
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "@id": "https://eminsk.github.io/nanogemm.html#article",
-      "headline": "NanoGEMM (nanogemm v0.3.13) — Technical Documentation & Reference",
-      "description": "Bare-metal AVX2+FMA, ARM NEON & FASM x64 GEMM microkernel engine in ~100 KB for Python supporting FP32 matmul, sgemm, 3D/4D Transformer bmm, INT8 matmul_int8, and nanogemm-mcp.",
-      "url": "https://eminsk.github.io/nanogemm.html",
-      "inLanguage": [
-        "en",
-        "ru"
-      ],
-      "dateModified": "2026-11-29",
-      "author": {
-        "@type": "Person",
-        "name": "M_N_Nik",
-        "alternateName": "eminsk",
-        "url": "https://github.com/eminsk"
-      },
-      "about": {
-        "@type": "SoftwareApplication",
-        "name": "nanogemm",
-        "softwareVersion": "v0.3.13",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Windows, Linux, macOS",
-        "programmingLanguage": "Python",
-        "codeRepository": "https://github.com/eminsk/nanogemm",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://eminsk.github.io/nanogemm.html#article",
+        "headline": "NanoGEMM (nanogemm v0.4.2) — Complete Technical Documentation & API Reference",
+        "description": "Bare-metal AVX2+FMA, ARM NEON & FASM GEMM engine in ~100 KB for Python supporting adaptive hybrid NumPy routing, built-in ng.np compatibility, FP32 matmul, sgemm, 3D/4D Transformer bmm, INT8 matmul_int8, quantized_matmul, CLI, and nanogemm-mcp.",
+        "url": "https://eminsk.github.io/nanogemm.html",
+        "inLanguage": ["en", "ru"],
+        "datePublished": "2026-09-07",
+        "dateModified": "2026-12-10",
+        "author": {
+          "@type": "Person",
+          "name": "M_N_Nik",
+          "alternateName": "eminsk",
+          "url": "https://github.com/eminsk"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "nanogemm",
+          "softwareVersion": "v0.4.2",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Windows, Linux, macOS",
+          "programmingLanguage": ["Python", "C", "Assembly"],
+          "codeRepository": "https://github.com/eminsk/nanogemm",
+          "downloadUrl": "https://pypi.org/project/nanogemm/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
         }
       }
-    }
-  ]
-}
+    ]
+  }
   </script>
 
   <style>
@@ -75,23 +74,25 @@
       --text: #e6eefb;
       --text-muted: #93a4be;
       --accent-cyan: #f59e0b;
-      --accent-blue: #ef4444;
+      --accent-blue: #38bdf8;
       --accent-green: #00ffa3;
       --accent-purple: #b070ff;
-      --accent-amber: #fbb034;
+      --accent-amber: #fbbf24;
+      --accent-red: #ef4444;
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.42);
+      --border-hover: rgba(245, 158, 11, 0.45);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
       --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
       --radius: 12px;
       --transition: all 0.22s ease;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.11) 0%, transparent 45%),
         radial-gradient(circle at 86% 18%, rgba(176, 112, 255, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 50% 90%, rgba(0, 255, 163, 0.04) 0%, transparent 50%);
       color: var(--text);
@@ -103,17 +104,19 @@
       overflow-x: hidden;
     }
     a { color: var(--accent-cyan); text-decoration: none; transition: var(--transition); }
-    a:hover { color: #fff; text-shadow: 0 0 10px rgba(56, 189, 248, 0.45); }
+    a:hover { color: #fff; text-shadow: 0 0 10px rgba(245, 158, 11, 0.45); }
     code {
       font-family: var(--font-mono);
       font-size: 0.88em;
       background: rgba(255, 255, 255, 0.06);
       padding: 2px 6px;
       border-radius: 5px;
-      color: #a5e8ff;
+      color: #fde68a;
     }
     pre code { background: none; padding: 0; color: #dbeafe; font-size: 13px; line-height: 1.55; }
+
     .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
     header.site-header {
       position: sticky; top: 0; z-index: 100;
       backdrop-filter: blur(18px);
@@ -125,11 +128,11 @@
     .brand { display: flex; align-items: center; gap: 12px; }
     .avatar {
       width: 40px; height: 40px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-cyan));
       display: flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: 14px; color: #050911;
       font-family: var(--font-mono);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
     }
     .brand-text h1 { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
     .brand-text p { font-size: 12px; color: var(--text-muted); }
@@ -140,24 +143,26 @@
     }
     .nav-link:hover { color: #fff; border-color: var(--border); background: rgba(255, 255, 255, 0.04); text-shadow: none; }
     .lang-btn {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.38);
       color: #fff; padding: 6px 14px; border-radius: 20px;
       cursor: pointer; font-size: 13px; font-weight: 600;
       transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
     }
-    .lang-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: var(--accent-cyan); }
+    .lang-btn:hover { background: rgba(245, 158, 11, 0.22); border-color: var(--accent-cyan); }
+
     .docs-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; padding: 32px 0 64px; align-items: start; }
     aside.toc { position: sticky; top: 88px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
     .toc-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 12px; font-weight: 700; }
     .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
     .toc-list a { display: block; padding: 7px 10px; border-radius: 7px; color: var(--text-muted); font-size: 13px; font-weight: 500; border-left: 2px solid transparent; }
-    .toc-list a:hover, .toc-list a.active { color: #fff; background: rgba(56, 189, 248, 0.09); border-left-color: var(--accent-cyan); text-shadow: none; }
+    .toc-list a:hover, .toc-list a.active { color: #fff; background: rgba(245, 158, 11, 0.1); border-left-color: var(--accent-cyan); text-shadow: none; }
     .toc-meta { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+
     article.doc-main { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
     .doc-hero {
-      background: linear-gradient(145deg, rgba(14, 22, 42, 0.94), rgba(10, 22, 48, 0.88));
-      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 16px; padding: 32px;
+      background: linear-gradient(145deg, rgba(22, 18, 12, 0.94), rgba(14, 21, 38, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.32); border-radius: 16px; padding: 32px;
     }
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .pill {
@@ -165,21 +170,23 @@
       font-size: 12px; font-family: var(--font-mono); font-weight: 600;
       border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: var(--text);
     }
-    .pill.cyan { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.38); color: var(--accent-cyan); }
+    .pill.cyan { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: var(--accent-amber); }
     .pill.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.35); color: var(--accent-green); }
     .pill.purple { background: rgba(176, 112, 255, 0.14); border-color: rgba(176, 112, 255, 0.35); color: var(--accent-purple); }
-    .pill.amber { background: rgba(251, 176, 52, 0.12); border-color: rgba(251, 176, 52, 0.35); color: var(--accent-amber); }
+    .pill.blue { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); color: var(--accent-blue); }
+
     .doc-hero h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; color: #fff; }
-    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 860px; margin-bottom: 20px; }
+    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 880px; margin-bottom: 20px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-link {
       display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 8px;
       font-size: 13px; font-weight: 600; border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.05); color: #fff;
     }
-    .btn-link:hover { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); color: var(--accent-cyan); }
-    .btn-link.primary { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+    .btn-link:hover { border-color: var(--accent-cyan); background: rgba(245, 158, 11, 0.14); color: var(--accent-amber); }
+    .btn-link.primary { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.52); color: #fff; }
     .btn-link.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.4); color: var(--accent-green); }
+
     section.doc-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; scroll-margin-top: 86px; }
     section.doc-section h3 {
       font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 14px;
@@ -190,13 +197,15 @@
     section.doc-section ul, section.doc-section ol { color: var(--text-muted); font-size: 14.5px; padding-left: 20px; margin-bottom: 14px; }
     section.doc-section li { margin-bottom: 7px; }
     section.doc-section li strong { color: #e2e8f0; }
+
     .callout {
       border-radius: 10px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px;
-      border-left: 3px solid var(--accent-cyan); background: rgba(56, 189, 248, 0.06); color: #d6e2f5;
+      border-left: 3px solid var(--accent-blue); background: rgba(56, 189, 248, 0.06); color: #d6e2f5;
     }
-    .callout.warn { border-left-color: var(--accent-amber); background: rgba(251, 176, 52, 0.08); }
+    .callout.warn { border-left-color: var(--accent-amber); background: rgba(251, 191, 36, 0.08); }
     .callout.tip { border-left-color: var(--accent-green); background: rgba(0, 255, 163, 0.07); }
     .callout strong { color: #fff; display: block; margin-bottom: 4px; }
+
     .code-wrap { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
     .code-head {
       display: flex; align-items: center; justify-content: space-between; padding: 7px 14px;
@@ -207,8 +216,9 @@
       background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
       padding: 3px 9px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: var(--transition);
     }
-    .copy-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .copy-btn:hover { border-color: var(--accent-cyan); color: var(--accent-amber); }
     .code-wrap pre { padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); }
+
     .install-box { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
     .install-tabs { display: flex; flex-wrap: wrap; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border); }
     .install-tab {
@@ -216,26 +226,35 @@
       font-size: 12.5px; font-family: var(--font-mono); font-weight: 600; cursor: pointer;
       border-bottom: 2px solid transparent; transition: var(--transition);
     }
-    .install-tab.active { color: #fff; border-bottom-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.08); }
+    .install-tab.active { color: #fff; border-bottom-color: var(--accent-cyan); background: rgba(245, 158, 11, 0.09); }
     .install-cmd-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
     .install-cmd {
       background: none; padding: 0; font-family: var(--font-mono); font-size: 13px;
       color: var(--accent-green); overflow-x: auto; white-space: nowrap; user-select: all;
     }
+
     .table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
     th { background: rgba(255, 255, 255, 0.04); color: #fff; font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     td { padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-muted); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
     td strong { color: #e6eefb; }
+
     .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0; }
     .mini-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
     .mini-card h5 { font-size: 14px; color: #fff; margin-bottom: 6px; font-weight: 700; }
     .mini-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 0; }
+
+    .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+    .metric-card { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .metric-val { font-size: 22px; font-weight: 800; color: var(--accent-green); font-family: var(--font-mono); }
+    .metric-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
     footer.site-footer { border-top: 1px solid var(--border); background: rgba(5, 8, 15, 0.95); padding: 32px 0; margin-top: auto; text-align: center; }
     .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
     .footer-links a { color: var(--text-muted); font-size: 13.5px; }
     .footer-copy { color: #586882; font-size: 12.5px; font-family: var(--font-mono); }
+
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 999;
       background: #0d1626; border: 1px solid var(--accent-green); color: #fff;
@@ -243,33 +262,48 @@
       opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.25s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
     @media (max-width: 960px) {
       .docs-layout { grid-template-columns: 1fr; }
       aside.toc { position: static; }
     }
   </style>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114660351', 'ym');
+    ym(114660351, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
 </head>
 <body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114660351" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <div class="avatar">NG</div>
+        <a href="index.html" class="avatar" title="Back to eminsk.github.io">NG</a>
         <div class="brand-text">
-          <h1>nanogemm Docs</h1>
-          <p data-en="v0.3.13 • Bare-Metal AVX2+FMA / NEON Matrix Engine" data-ru="v0.3.13 • Bare-metal AVX2+FMA / NEON матричный движок">v0.3.13 • Bare-Metal AVX2+FMA / NEON Matrix Engine</p>
+          <h1>NanoGEMM <span style="color: var(--accent-cyan);">v0.4.2</span></h1>
+          <p data-en="Technical Documentation &amp; API Reference" data-ru="Техническая документация и справочник API">Technical Documentation &amp; API Reference</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="index.html" class="nav-link"><span data-en="← Portal" data-ru="← Портал">← Portal</span></a>
+        <a href="index.html" class="nav-link"><span data-en="← All Projects" data-ru="← Все проекты">← All Projects</span></a>
+        <a href="yfinance-ta-patterns.html" class="nav-link">yfinance-ta</a>
         <a href="avito-sdk.html" class="nav-link">Avito SDK</a>
-        <a href="wb-sdk-pro.html" class="nav-link">WB SDK</a>
-        <a href="ozon-sdk-pro.html" class="nav-link">Ozon SDK</a>
-        <a href="pyfasm64.html" class="nav-link">PyFASM64</a>
-        <a href="pureapk.html" class="nav-link">pureapk</a>
-        <a href="https://eminsk.github.io/ppa/" class="nav-link">PPA</a>
-        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">
-          <span id="langFlag">🇷🇺</span>
-          <span id="langText">RU</span>
+        <a href="#overview" class="nav-link" data-en="Overview" data-ru="Обзор">Overview</a>
+        <a href="#install" class="nav-link" data-en="Install" data-ru="Установка">Install</a>
+        <a href="#hybrid" class="nav-link" data-en="Hybrid &amp; ng.np" data-ru="Гибрид и ng.np">Hybrid &amp; <code>ng.np</code></a>
+        <a href="#python-api" class="nav-link">Python API</a>
+        <a href="#benchmarks" class="nav-link" data-en="Benchmarks" data-ru="Бенчмарки">Benchmarks</a>
+        <a href="#mcp" class="nav-link">MCP</a>
+        <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">
+          <span id="langFlag">🇷🇺</span> <span id="langText">RU</span>
         </button>
       </div>
     </div>
@@ -277,80 +311,524 @@
 
   <div class="container docs-layout">
     <aside class="toc">
-      <div class="toc-title" data-en="Documentation Sections" data-ru="Разделы документации">Documentation Sections</div>
+      <div class="toc-title" data-en="On This Page" data-ru="Содержание">On This Page</div>
       <ul class="toc-list">
-        <li><a href="#install"><span data-en="1. Installation &amp; Kernels" data-ru="1. Установка и ядра">1. Installation &amp; Kernels</span></a></li>
-<li><a href="#api"><span data-en="2. FP32, BMM &amp; INT8 API" data-ru="2. FP32, BMM и INT8 API">2. FP32, BMM &amp; INT8 API</span></a></li>
-<li><a href="#cli-mcp"><span data-en="3. CLI &amp; Native MCP Server" data-ru="3. CLI и MCP-сервер">3. CLI &amp; Native MCP Server</span></a></li>
+        <li><a href="#overview"><span data-en="1. Overview &amp; Architecture" data-ru="1. Обзор и архитектура">1. Overview &amp; Architecture</span></a></li>
+        <li><a href="#install"><span data-en="2. Installation &amp; Runtimes" data-ru="2. Установка и матрицы Python">2. Installation &amp; Runtimes</span></a></li>
+        <li><a href="#hybrid"><span data-en="3. Hybrid Router &amp; Built-in ng.np" data-ru="3. Гибридный роутер и встроенный ng.np">3. Hybrid Router &amp; Built-in <code>ng.np</code></span></a></li>
+        <li><a href="#benchmarks"><span data-en="4. Performance Benchmarks" data-ru="4. Бенчмарки (FP32 / INT8 / BMM)">4. Performance Benchmarks</span></a></li>
+        <li><a href="#python-api"><span data-en="5. Complete Python API Reference" data-ru="5. Полный справочник Python API">5. Complete Python API Reference</span></a></li>
+        <li><a href="#fasm"><span data-en="6. Standalone FASM x64 &amp; x86 Engines" data-ru="6. Ассемблерные ядра FASM x64 / x86">6. Standalone FASM x64 &amp; x86 Engines</span></a></li>
+        <li><a href="#cli"><span data-en="7. CLI Tools &amp; Calibration" data-ru="7. Команды CLI и калибровка">7. CLI Tools &amp; Calibration</span></a></li>
+        <li><a href="#mcp"><span data-en="8. Native MCP Server (nanogemm-mcp)" data-ru="8. Нативный MCP-сервер (nanogemm-mcp)">8. Native MCP Server (<code>nanogemm-mcp</code>)</span></a></li>
+        <li><a href="#troubleshooting"><span data-en="9. Troubleshooting &amp; Tuning" data-ru="9. Решение проблем и тюнинг">9. Troubleshooting &amp; Tuning</span></a></li>
       </ul>
       <div class="toc-meta">
-        <a href="https://github.com/eminsk/nanogemm" target="_blank" rel="noopener">Repository: nanogemm ↗</a><a href="https://pypi.org/project/nanogemm/" target="_blank" rel="noopener">PyPI Package ↗</a><a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">APT: python3-nanogemm ↗</a>
+        <a href="https://github.com/eminsk/nanogemm/releases/tag/v0.4.2" target="_blank" rel="noopener">📦 Release v0.4.2 (.whl / .deb) ↗</a>
+        <a href="https://pypi.org/project/nanogemm/" target="_blank" rel="noopener">🐍 PyPI: nanogemm ↗</a>
+        <a href="https://anaconda.org/conda-forge/nanogemm" target="_blank" rel="noopener">🧬 Conda-Forge ↗</a>
+        <a href="https://colab.research.google.com/github/eminsk/nanogemm/blob/main/notebooks/benchmark.ipynb" target="_blank" rel="noopener">📓 Google Colab Benchmark ↗</a>
+        <a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">🐧 Debian/Ubuntu PPA ↗</a>
+        <a href="https://tdd.cat/2026-09-07/" target="_blank" rel="noopener">🏆 The Daily Diff (9/10) ↗</a>
+        <a href="https://github.com/eminsk/nanogemm/issues" target="_blank" rel="noopener">🐛 GitHub Issues ↗</a>
       </div>
     </aside>
 
     <article class="doc-main">
-      <div class="doc-hero">
+      <!-- Hero -->
+      <section class="doc-hero">
         <div class="badge-row">
-          <span class="pill amber">v0.3.13 PyPI • v0.3.8 APT</span>
-<span class="pill cyan">FP32 • SGEMM • 4D BMM • INT8</span>
-<span class="pill green">W^X Safe (Zero-JIT ~100 KB)</span>
-<span class="pill purple">MCP: nanogemm-mcp</span>
+          <span class="pill cyan">v0.4.2 • 2026-12-10</span>
+          <span class="pill green">Adaptive Hybrid Router + Built-in ng.np</span>
+          <span class="pill purple">AVX2+FMA • ARM NEON • FASM x64/x86</span>
+          <span class="pill blue">CPython 3.8–3.16 • No-GIL 3.13t–3.16t • PyPy 3.8–3.12</span>
         </div>
-        <h2 data-en="NanoGEMM — Bare-Metal Small-Tensor GEMM Microkernel (~100 KB)" data-ru="NanoGEMM — Bare-metal микроядро умножения матриц (~100 КБ)">NanoGEMM — Bare-Metal Small-Tensor GEMM Microkernel (~100 KB)</h2>
-        <p data-en="Eliminates OpenBLAS thread-pool barriers and dispatch overhead on edge AI and LLM tensor sizes (16x16 to 64x64) via direct 6x16 AVX2+FMA and 4x8 ARM NEON register tiling, batched Transformer BMM, and quantized INT8 GEMM." data-ru="Устраняет накладные расходы OpenBLAS и пулов потоков на малых и средних тензорах (16x16 — 64x64) за счёт прямого регистрового тайлинга 6x16 (AVX2+FMA) и 4x8 (ARM NEON), батчевого Transformer BMM и квантованного INT8 GEMM.">Eliminates OpenBLAS thread-pool barriers and dispatch overhead on edge AI and LLM tensor sizes (16x16 to 64x64) via direct 6x16 AVX2+FMA and 4x8 ARM NEON register tiling, batched Transformer BMM, and quantized INT8 GEMM.</p>
+        <h2 data-en="NanoGEMM (nanogemm) — Complete Documentation &amp; Hybrid Engine" data-ru="NanoGEMM (nanogemm) — Полная документация и гибридный движок">NanoGEMM (<code>nanogemm</code>) — Complete Documentation &amp; Hybrid Engine</h2>
+        <p data-en="Minimalist ~100 KB bare-metal C99 + Flat Assembler (FASM) matrix multiplication microkernel with adaptive hybrid NumPy routing, built-in latest NumPy integration (up to NumPy 2.5.5) plus a zero-dependency ng.np compatibility engine for PyPy 3.12 &amp; CPython 3.16, 4D Transformer BMM, quantized INT8 GEMM (up to 11.4x faster than NumPy), native PEP 703 No-GIL concurrency, CLI, and nanogemm-mcp server."
+           data-ru="Минималистичный (~100 КБ) bare-metal движок умножения матриц на C99 и ассемблере FASM с адаптивным гибридным роутером, встроенной интеграцией свежего NumPy (вплоть до NumPy 2.5.5) и автономным движком совместимости ng.np для PyPy 3.12 и CPython 3.16, батчевым 4D Transformer BMM, квантованием INT8 (до 11.4x быстрее NumPy), честным PEP 703 No-GIL, CLI и MCP-сервером nanogemm-mcp.">
+          Minimalist ~100 KB bare-metal C99 + Flat Assembler (FASM) matrix multiplication microkernel with adaptive hybrid NumPy routing, built-in latest NumPy integration (up to NumPy 2.5.5) plus a zero-dependency <code>ng.np</code> compatibility engine for PyPy 3.12 &amp; CPython 3.16, 4D Transformer BMM, quantized INT8 GEMM, native PEP 703 No-GIL concurrency, CLI, and <code>nanogemm-mcp</code> server.
+        </p>
         <div class="cta-row">
-          <a href="https://github.com/eminsk/nanogemm" target="_blank" rel="noopener" class="btn-link primary">GitHub ↗</a><a href="https://pypi.org/project/nanogemm/" target="_blank" rel="noopener" class="btn-link">PyPI ↗</a><a href="https://anaconda.org/conda-forge/nanogemm" target="_blank" rel="noopener" class="btn-link">Conda-Forge ↗</a><a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener" class="btn-link">Debian PPA ↗</a><a href="https://colab.research.google.com/github/eminsk/nanogemm/blob/main/notebooks/benchmark.ipynb" target="_blank" rel="noopener" class="btn-link green">Google Colab ↗</a>
+          <a href="https://colab.research.google.com/github/eminsk/nanogemm/blob/main/notebooks/benchmark.ipynb" target="_blank" rel="noopener" class="btn-link green">📓 Open Benchmark in Colab ↗</a>
+          <a href="https://github.com/eminsk/nanogemm" target="_blank" rel="noopener" class="btn-link primary">⭐ GitHub Repo ↗</a>
+          <a href="https://pypi.org/project/nanogemm/" target="_blank" rel="noopener" class="btn-link">🐍 PyPI v0.4.2 ↗</a>
+          <a href="https://anaconda.org/conda-forge/nanogemm" target="_blank" rel="noopener" class="btn-link">🧬 Conda-Forge ↗</a>
+          <a href="https://dev.to/eminsk/how-i-beat-numpy-matrix-multiplication-by-28x-with-a-100kb-c-microkernel-82k" target="_blank" rel="noopener" class="btn-link">📝 Dev.to Deep Dive ↗</a>
         </div>
-      </div>
+      </section>
 
+      <!-- 1. Overview -->
+      <section class="doc-section" id="overview">
+        <h3><span>🧭</span> <span data-en="1. Overview &amp; Microkernel Architecture" data-ru="1. Обзор и архитектура микроядра">1. Overview &amp; Microkernel Architecture</span></h3>
+        <p data-en="Traditional BLAS libraries (OpenBLAS, MKL) are engineered for large matrices (512x512+). On edge AI and LLM token dimensions (16x16 to 64x64), OpenMP thread-pool synchronization, argument sanitization, and buffer packing cost 3–10 µs before arithmetic even starts. NanoGEMM enters CPU SIMD registers in sub-microsecond time with zero heap allocations."
+           data-ru="Классические BLAS-движки (OpenBLAS, MKL) оптимизированы под огромные матрицы (512x512+). На размерах edge-AI и токенов LLM (от 16x16 до 64x64) барьеры потоков OpenMP, валидация ufunc и упаковка буферов съедают 3–10 мкс ещё до начала вычислений. NanoGEMM входит напрямую в SIMD-регистры CPU быстрее микросекунды без выделения памяти в куче.">
+          Traditional BLAS libraries (OpenBLAS, MKL) are engineered for large matrices (<code>512x512+</code>). On edge AI and LLM token dimensions (<code>16x16</code> to <code>64x64</code>), thread-pool synchronization, ufunc dispatch, and buffer packing cost 3–10 µs before arithmetic even starts. NanoGEMM enters CPU SIMD registers in sub-microsecond time with zero heap allocations.
+        </p>
+
+        <div class="metric-row">
+          <div class="metric-card">
+            <div class="metric-val">~100 KB</div>
+            <div class="metric-lbl" data-en="Total Binary Footprint" data-ru="Размер бинарника">Total Binary Footprint</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">7.26x</div>
+            <div class="metric-lbl" data-en="Peak FP32 Speedup (24x24)" data-ru="Ускорение FP32 (24x24)">Peak FP32 Speedup (24x24)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">11.38x</div>
+            <div class="metric-lbl" data-en="Peak INT8 Speedup (128x128)" data-ru="Ускорение INT8 (128x128)">Peak INT8 Speedup (128x128)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Zero-JIT</div>
+            <div class="metric-lbl" data-en="W^X / DEP Security Safe" data-ru="Безопасность W^X / DEP">W^X / DEP Security Safe</div>
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-card">
+            <h5 data-en="6x16 AVX2+FMA Register Tiling" data-ru="Тайлинг регистров 6x16 AVX2+FMA">6x16 AVX2+FMA Register Tiling</h5>
+            <p data-en="Allocates 12 ymm accumulators (ymm0–ymm11) + L1/L2 cache blocking (Mc=64, Nc=128, Kc=128) and dedicated 4x16 / 2x16 boundary tiles so power-of-two matrices execute 100% vectorized."
+               data-ru="Использует 12 аккумуляторов ymm (ymm0–ymm11) и кэш-блоки (Mc=64, Nc=128, Kc=128) со спец-тайлами границ 4x16 / 2x16 — матрицы степеней двойки считаются целиком векторно без скалярного хвоста.">Uses 12 <code>ymm</code> accumulators, <code>Mc=64, Nc=128, Kc=128</code> blocking, and <code>4x16</code> / <code>2x16</code> boundary tiles.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="4x8 ARM NEON Microkernel" data-ru="Микроядро 4x8 ARM NEON">4x8 ARM NEON Microkernel</h5>
+            <p data-en="Targets Apple Silicon (M1–M4) and Linux AArch64 (Graviton / Ampere) via 8 float32x4_t accumulators, vld1q_f32 loads, and vmlaq_n_f32 FMA instructions."
+               data-ru="Оптимизировано под Apple Silicon (M1–M4) и Linux AArch64 (AWS Graviton / Ampere) на базе 8 регистров float32x4_t с инструкциями vld1q_f32 и vmlaq_n_f32.">Targets Apple Silicon and AArch64 via 8 <code>float32x4_t</code> registers and <code>vmlaq_n_f32</code>.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="Adaptive Hybrid Router" data-ru="Адаптивный гибридный роутер">Adaptive Hybrid Router</h5>
+            <p data-en="Routes small/medium/INT8/BMM workloads through NanoGEMM SIMD and large dense GEMMs (> 2M FLOPs) to NumPy BLAS — guaranteeing zero slowdown on any matrix shape."
+               data-ru="Направляет малые/средние/INT8/BMM тензоры в NanoGEMM SIMD, а крупные плотные матрицы (&gt; 2M FLOPs) — в многопоточный NumPy BLAS без потери скорости на любом размере.">Routes small/INT8/BMM shapes to NanoGEMM and large dense GEMMs (&gt; 2M FLOPs) to NumPy BLAS.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="True PEP 703 No-GIL Concurrency" data-ru="Честная многопоточность No-GIL">True PEP 703 No-GIL Concurrency</h5>
+            <p data-en="Declares Py_MOD_GIL_NOT_USED and releases the GIL (Py_BEGIN_ALLOW_THREADS) during kernel loops so ThreadPoolExecutor scales linearly without mutex contention."
+               data-ru="Декларирует Py_MOD_GIL_NOT_USED и освобождает GIL (Py_BEGIN_ALLOW_THREADS) на время счёта — потоки ThreadPoolExecutor масштабируются линейно на все ядра.">Declares <code>Py_MOD_GIL_NOT_USED</code> and releases the GIL with <code>Py_BEGIN_ALLOW_THREADS</code>.</p>
+          </div>
+        </div>
+
+        <h4 data-en="NanoGEMM vs LIBXSMM vs OpenBLAS / MKL" data-ru="Сравнение: NanoGEMM vs LIBXSMM vs OpenBLAS / MKL">NanoGEMM vs LIBXSMM vs OpenBLAS / MKL</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Metric" data-ru="Критерий">Metric</th>
+                <th>NanoGEMM (<code>v0.4.2</code>)</th>
+                <th>LIBXSMM</th>
+                <th>OpenBLAS / MKL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-en="Core Paradigm" data-ru="Парадигма">Core Paradigm</td>
+                <td data-en="Static AOT Register Tiling + Hybrid NumPy BLAS Router" data-ru="Статический AOT-тайлинг + гибридный роутер в NumPy BLAS">Static AOT Register Tiling + Hybrid NumPy BLAS Router</td>
+                <td data-en="Runtime JIT x86 Machine Code Emission" data-ru="JIT-генерация машинного кода в рантайме">Runtime JIT Machine Code Emission</td>
+                <td data-en="Multi-threaded Dynamic BLAS + Buffer Packing" data-ru="Многопоточный динамический BLAS + упаковка буферов">Multi-threaded Dynamic BLAS + Packing</td>
+              </tr>
+              <tr>
+                <td data-en="Binary Footprint" data-ru="Размер">Binary Footprint</td>
+                <td><strong>~100 KB</strong></td>
+                <td>~15–30 MB</td>
+                <td>~30–50 MB</td>
+              </tr>
+              <tr>
+                <td data-en="W^X / Hardened Security" data-ru="Политика W^X">W^X / Hardened Security</td>
+                <td data-en="100% Compliant (Zero-JIT, no PROT_EXEC heap)" data-ru="100% совместимо (Zero-JIT, без исполняемой кучи)">100% Compliant (Zero-JIT)</td>
+                <td data-en="Requires executable memory (PROT_EXEC)" data-ru="Требует память с правом выполнения (PROT_EXEC)">Requires <code>PROT_EXEC</code></td>
+                <td data-en="100% Compliant" data-ru="100% совместимо">100% Compliant</td>
+              </tr>
+              <tr>
+                <td data-en="Python Dispatch Latency" data-ru="Задержка вызова Python">Python Dispatch Latency</td>
+                <td data-en="Sub-microsecond (&lt; 1.5 µs) via C-API Buffer Protocol" data-ru="Менее 1.5 мкс напрямую через C-API Buffer Protocol">&lt; 1.5 µs (Buffer Protocol)</td>
+                <td data-en="Custom ctypes / C++ wrapper" data-ru="Требует обёртки C++/ctypes">Custom ctypes wrapper</td>
+                <td data-en="3–10 µs (ufunc type checking &amp; thread barriers)" data-ru="3–10 мкс (проверки ufunc и барьеры потоков)">3–10 µs (ufunc + thread barrier)</td>
+              </tr>
+              <tr>
+                <td data-en="Optimal Sweet Spot" data-ru="Рабочий диапазон">Optimal Sweet Spot</td>
+                <td data-en="Every size (NanoGEMM <= 2M FLOPs, NumPy BLAS > 2M FLOPs)" data-ru="Любой размер (NanoGEMM <= 2M FLOPs, NumPy BLAS > 2M FLOPs)">All sizes (Hybrid crossover)</td>
+                <td data-en="Small-to-medium matrices in C/C++" data-ru="Малые/средние матрицы в C/C++">Small/medium in C/C++</td>
+                <td data-en="Large dense matrices (512x512+)" data-ru="Крупные матрицы (512x512+)">Large matrices (<code>512x512+</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Install -->
       <section class="doc-section" id="install">
-  <h3><span>📦</span> <span data-en="1. Installation &amp; Compatibility Matrix" data-ru="1. Установка и совместимость">1. Installation &amp; Compatibility Matrix</span></h3>
-  <div class="install-box">
-  <div class="install-tabs">
-    <button class="install-tab active" onclick='switchTab(this, "pip install nanogemm")'>pip</button><button class="install-tab" onclick='switchTab(this, "uv add nanogemm")'>uv</button><button class="install-tab" onclick='switchTab(this, "conda install -c conda-forge nanogemm")'>conda</button><button class="install-tab" onclick='switchTab(this, "curl -sS https://eminsk.github.io/ppa/setup.sh | sudo bash && sudo apt install python3-nanogemm")'>apt</button>
-  </div>
-  <div class="install-cmd-wrap">
-    <code class="install-cmd">pip install nanogemm</code>
-    <button class="copy-btn" onclick="copyInstall(this)" title="Copy command">📋</button>
-  </div>
-</div><div class="table-wrap"><table><thead><tr><th>Runtime / OS</th><th>Versions</th><th>Status &amp; Mode</th></tr></thead><tbody><tr><td><strong>CPython</strong></td><td>3.8 – 3.16</td><td>C99 6x16 AVX2+FMA / 4x8 NEON + FASM x64 DLL</td></tr><tr><td><strong>Free-Threaded No-GIL</strong></td><td>3.13t – 3.16t (PEP 703)</td><td>Py_MOD_GIL_NOT_USED & Py_BEGIN_ALLOW_THREADS</td></tr><tr><td><strong>PyPy JIT</strong></td><td>3.8 – 3.12</td><td>Pure ctypes FASM x64/x86 fallback on PyPy</td></tr><tr><td><strong>Operating Systems</strong></td><td>Windows / Linux / macOS</td><td>Windows / Linux / macOS (Apple Silicon M-series & x86_64)</td></tr></tbody></table></div>
-</section><section class="doc-section" id="api">
-  <h3><span>🧮</span> <span data-en="2. Matrix Multiplication, Transformer BMM &amp; INT8" data-ru="2. Матричное умножение, Transformer BMM и INT8">2. Matrix Multiplication, Transformer BMM &amp; INT8</span></h3>
-  <div class="code-wrap">
-  <div class="code-head">
-    <span>nanogemm_demo.py</span>
-    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-  </div>
-  <pre><code>import numpy as np
-import nanogemm as ng
+        <h3><span>📦</span> <span data-en="2. Installation &amp; Universal Compatibility Matrix" data-ru="2. Установка и матрица совместимости Python">2. Installation &amp; Universal Compatibility Matrix</span></h3>
+        <p data-en="Pre-compiled binary wheels are published for Windows x64, Linux x86_64 (manylinux), and macOS Apple Silicon (arm64), automatically bundling the latest compatible NumPy on CPython 3.8–3.15 (including No-GIL 3.13t–3.15t) and providing built-in nanogemm.np on PyPy and CPython 3.16."
+           data-ru="Готовые бинарные колёса (wheels) собраны для Windows x64, Linux x86_64 и macOS Apple Silicon (arm64). На CPython 3.8–3.15 (включая No-GIL 3.13t–3.15t) автоматически ставится новейший совместимый NumPy, а на PyPy 3.12 и CPython 3.16 подключается встроенный слой совместимости nanogemm.np.">
+          Pre-compiled binary wheels are published for Windows x64, Linux x86_64 (<code>manylinux</code>), and macOS Apple Silicon (<code>arm64</code>), automatically bundling the latest compatible NumPy on CPython 3.8–3.15 and providing built-in <code>nanogemm.np</code> on PyPy 3.12 and CPython 3.16.
+        </p>
 
-print(&quot;Active ISA:&quot;, ng.get_simd_isa(), &quot;Backend:&quot;, ng.get_backend())
+        <div class="install-box">
+          <div class="install-tabs">
+            <button class="install-tab active" onclick="switchTab(this, 'uv add nanogemm')">uv</button>
+            <button class="install-tab" onclick="switchTab(this, 'pip install -U nanogemm')">pip</button>
+            <button class="install-tab" onclick="switchTab(this, 'conda install -c conda-forge nanogemm')">conda-forge</button>
+            <button class="install-tab" onclick="switchTab(this, 'conda install -c m_n_nik nanogemm')">anaconda (m_n_nik)</button>
+            <button class="install-tab" onclick="switchTab(this, 'curl -sS https://eminsk.github.io/ppa/setup.sh | sudo bash && sudo apt install python3-nanogemm')">Debian/Ubuntu APT</button>
+            <button class="install-tab" onclick="switchTab(this, 'git clone https://github.com/eminsk/nanogemm.git && cd nanogemm && pip install -e .')">Source (-e .)</button>
+          </div>
+          <div class="install-cmd-wrap">
+            <code class="install-cmd">uv add nanogemm</code>
+            <button class="copy-btn" onclick="copyInstall(this)">📋</button>
+          </div>
+        </div>
 
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Runtime / Platform" data-ru="Среда / Платформа">Runtime / Platform</th>
+                <th data-en="Supported Versions" data-ru="Версии">Supported Versions</th>
+                <th data-en="Execution &amp; NumPy Integration" data-ru="Режим работы и интеграция NumPy">Execution &amp; NumPy Integration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CPython (Standard GIL)</strong></td>
+                <td><code>3.8 – 3.16</code></td>
+                <td data-en="C99 AVX2+FMA / 4x8 NEON + auto-bundled NumPy (up to 2.5.5 on 3.12/3.14/3.15, 2.4.6 on 3.11/3.13, 2.2.6 on 3.10, 2.0.2 on 3.9, 1.24.4 on 3.8); built-in compat layer on 3.16."
+                    data-ru="C99 AVX2+FMA / 4x8 NEON + авто-установка свежего NumPy (до 2.5.5 на 3.12/3.14/3.15, 2.4.6 на 3.11/3.13, 2.2.6 на 3.10, 2.0.2 на 3.9, 1.24.4 на 3.8); встроенный ng.np на 3.16.">C99 AVX2+FMA / NEON + latest NumPy up to <code>2.5.5</code> (compat layer on <code>3.16</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Free-Threaded (No-GIL)</strong></td>
+                <td><code>3.13t – 3.16t</code> (PEP 703)</td>
+                <td data-en="Explicit Py_MOD_GIL_NOT_USED + Py_BEGIN_ALLOW_THREADS. Native binary wheels for 3.14t &amp; 3.15t; hybrid + ng.np compat on 3.13t &amp; 3.16t."
+                    data-ru="Явный Py_MOD_GIL_NOT_USED и Py_BEGIN_ALLOW_THREADS. Готовые бинарные колёса для 3.14t и 3.15t; гибрид + ng.np на 3.13t и 3.16t."><code>Py_MOD_GIL_NOT_USED</code> + <code>Py_BEGIN_ALLOW_THREADS</code>; native wheels on <code>3.14t/3.15t</code></td>
+              </tr>
+              <tr>
+                <td><strong>PyPy JIT</strong></td>
+                <td><code>3.8 – 3.12</code></td>
+                <td data-en="Zero external NumPy required: automatic FASM x64/x86 ctypes microkernel or pure-Python fallback + built-in nanogemm.np engine."
+                    data-ru="Работает без внешнего NumPy: FASM x64/x86 через ctypes или чистый Python + встроенный движок nanogemm.np (array, zeros, matmul, linalg.norm).">Zero external NumPy needed: FASM ctypes / pure-Python + built-in <code>nanogemm.np</code></td>
+              </tr>
+              <tr>
+                <td><strong>OS &amp; Distros</strong></td>
+                <td>Windows / Linux / macOS</td>
+                <td data-en="PyPI wheels (win_amd64, manylinux_x86_64, macosx_arm64), Conda-Forge, Debian/Ubuntu PPA (.deb), Arch AUR (python-nanogemm)."
+                    data-ru="Колёса PyPI (win_amd64, manylinux_x86_64, macosx_arm64), Conda-Forge, Debian/Ubuntu PPA (.deb) и Arch AUR (python-nanogemm).">PyPI, Conda-Forge, Debian/Ubuntu PPA (<code>.deb</code>), Arch AUR</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Hybrid Router & Built-in NumPy -->
+      <section class="doc-section" id="hybrid">
+        <h3><span>⚡</span> <span data-en="3. Adaptive Hybrid Router &amp; Built-in NumPy (ng.np)" data-ru="3. Адаптивный гибридный роутер и встроенный NumPy (ng.np)">3. Adaptive Hybrid Router &amp; Built-in NumPy (<code>ng.np</code>)</span></h3>
+        <p data-en="Introduced in NanoGEMM v0.4.x: you no longer have to choose manually between NanoGEMM's ultra-low dispatch latency and multi-threaded OpenBLAS/MKL throughput, nor handle missing NumPy wheels on PyPy 3.12 or bleeding-edge CPython 3.16."
+           data-ru="Главное обновление линейки v0.4.x: вам больше не нужно вручную выбирать между минимальной задержкой NanoGEMM и многопоточным OpenBLAS на гигантских матрицах, а также ловить ImportError на PyPy 3.12 или альфа-сборках CPython 3.16.">
+          In <code>v0.4.2</code>, <code>nanogemm</code> unifies both worlds: low-latency SIMD execution where NumPy is slow, multi-threaded BLAS where NumPy is fast, and a single <code>from nanogemm import np</code> entry point everywhere.
+        </p>
+
+        <div class="callout tip">
+          <strong data-en="Zero-Slowdown Guarantee Across All Matrix Dimensions" data-ru="Гарантия отсутствия замедлений на любых размерах матриц">Zero-Slowdown Guarantee Across All Matrix Dimensions</strong>
+          <span data-en="With backend='auto' (default), operations up to _CROSSOVER_OPS (2,000,000 FLOPs, or calibrated dynamically via ng.calibrate()) execute on NanoGEMM's AVX2+FMA / NEON microkernel, while larger dense GEMMs seamlessly route to NumPy BLAS. Non-contiguous views automatically coalesce safely, and INT8 / 4D BMM stay SIMD-accelerated."
+                data-ru="В режиме backend='auto' (по умолчанию) операции до порога _CROSSOVER_OPS (2 000 000 FLOPs или откалиброванного через ng.calibrate()) выполняются на микроядре NanoGEMM, а более крупные плотные матрицы автоматически уходят в NumPy BLAS. Непрерывность буфера и перекрытие памяти обрабатываются автоматически.">With <code>backend="auto"</code>, tensors &le; 2M FLOPs (or calibrated dynamically with <code>ng.calibrate()</code>) run on NanoGEMM; larger dense tensors delegate to NumPy BLAS.</span>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>hybrid_and_builtin_np.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>import nanogemm as ng
+from nanogemm import np  # Real NumPy (up to 2.5.5) OR built-in compat engine on PyPy 3.12 / 3.16
+
+print("ISA:", ng.get_simd_isa(), "| Backend:", ng.get_backend())
+print("External NumPy:", ng.has_numpy(), "| Version:", ng.numpy_version())
+
+# 1. Inspect hybrid routing decision for any matrix shape without executing it
+small_decision = ng.route_info(32, 32, 32)
+large_decision = ng.route_info(512, 512, 512)
+print("32x32 ->", small_decision)   # {'backend': 'nanogemm', 'ops': 65536, ...}
+print("512x512 ->", large_decision) # {'backend': 'numpy', 'ops': 268435456, ...}
+
+# 2. Live CPU self-calibration (finds exact crossover where NumPy BLAS catches up)
+crossover_flops = ng.calibrate()
+print("Calibrated crossover FLOPs:", crossover_flops)
+
+# 3. Drop-in monkeypatch for existing NumPy codebases: accelerate small np.matmul / np.dot!
+A = np.random.randn(24, 24).astype(np.float32)
+B = np.random.randn(24, 24).astype(np.float32)
+
+with ng.accelerated_numpy():
+    C = np.matmul(A, B)  # Transparently dispatched to NanoGEMM (~3-7x faster)!
+
+# Or enable globally and restore later:
+ng.accelerate_numpy()
+C2 = np.matmul(A, B)
+print("NumPy accelerated:", ng.is_numpy_accelerated())
+ng.restore_numpy()</code></pre>
+        </div>
+      </section>
+
+      <!-- 4. Benchmarks -->
+      <section class="doc-section" id="benchmarks">
+        <h3><span>📊</span> <span data-en="4. Performance Benchmarks (FP32, INT8 &amp; BMM)" data-ru="4. Результаты бенчмарков (FP32, INT8 и BMM)">4. Performance Benchmarks (FP32, INT8 &amp; BMM)</span></h3>
+        <p data-en="Measured single-threaded on x86-64 AVX2+FMA CPU against standard NumPy (linked to OpenBLAS) across 10,000 warmed iterations:"
+           data-ru="Измерения в однопоточном режиме на x86-64 AVX2+FMA относительно стандартного NumPy (OpenBLAS) за 10 000 прогретых итераций:">
+          Measured single-threaded on x86-64 AVX2+FMA CPU against standard NumPy (OpenBLAS) across 10,000 warmed iterations:
+        </p>
+
+        <h4 data-en="FP32 Dense Matrix Multiplication (matmul / sgemm)" data-ru="Умножение плотных матриц FP32 (matmul / sgemm)">FP32 Dense Matrix Multiplication (<code>matmul</code> / <code>sgemm</code>)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Matrix Shape" data-ru="Размер матриц">Matrix Shape</th>
+                <th data-en="NumPy Latency" data-ru="Задержка NumPy">NumPy Latency</th>
+                <th data-en="NanoGEMM Latency" data-ru="Задержка NanoGEMM">NanoGEMM Latency</th>
+                <th data-en="Speedup" data-ru="Ускорение">Speedup</th>
+                <th data-en="Throughput" data-ru="Пропускная способность">Throughput</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>16 × 16</code></td><td>4.05 µs</td><td><strong>1.71 µs</strong> (C: 0.68 µs)</td><td><strong>2.36x – 5.50x faster</strong></td><td>4.79 – 12.14 GFLOPS</td></tr>
+              <tr><td><code>24 × 24</code></td><td>19.39 µs</td><td><strong>2.67 µs</strong> (C: 1.27 µs)</td><td><strong>7.26x faster</strong></td><td>10.36 – 21.73 GFLOPS</td></tr>
+              <tr><td><code>32 × 32</code></td><td>7.14 µs</td><td><strong>4.21 µs</strong> (C: 2.18 µs)</td><td><strong>1.70x – 2.95x faster</strong></td><td>15.58 – 30.06 GFLOPS</td></tr>
+              <tr><td><code>48 × 48</code></td><td>12.65 µs</td><td><strong>11.15 µs</strong> (C: 6.27 µs)</td><td><strong>1.13x – 1.73x faster</strong></td><td>19.83 – 35.29 GFLOPS</td></tr>
+              <tr><td><code>64 × 64</code></td><td>19.69 µs</td><td><strong>13.89 µs</strong></td><td><strong>1.42x faster</strong></td><td>37.74 GFLOPS</td></tr>
+              <tr><td><code>128 × 128+</code></td><td>89.44 µs</td><td><strong>Hybrid → NumPy BLAS</strong></td><td><strong>1.00x (Zero Slowdown)</strong></td><td>Multi-core OpenBLAS</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 data-en="Quantized INT8 SIMD GEMM (matmul_int8)" data-ru="Квантованный INT8 SIMD GEMM (matmul_int8)">Quantized INT8 SIMD GEMM (<code>matmul_int8</code>)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Matrix Shape" data-ru="Размер матриц">Matrix Shape</th>
+                <th data-en="NumPy Latency" data-ru="Задержка NumPy">NumPy Latency</th>
+                <th data-en="NanoGEMM INT8" data-ru="NanoGEMM INT8">NanoGEMM INT8</th>
+                <th data-en="Speedup" data-ru="Ускорение">Speedup</th>
+                <th data-en="Throughput" data-ru="Производительность">Throughput</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>16 × 16</code></td><td>6.71 µs</td><td><strong>4.57 µs</strong></td><td><strong>1.47x faster</strong></td><td>1.79 GOP/s</td></tr>
+              <tr><td><code>32 × 32</code></td><td>40.02 µs</td><td><strong>4.99 µs</strong></td><td><strong>8.03x faster</strong></td><td>13.14 GOP/s</td></tr>
+              <tr><td><code>64 × 64</code></td><td>303.97 µs</td><td><strong>28.88 µs</strong></td><td><strong>10.53x faster</strong></td><td>18.16 GOP/s</td></tr>
+              <tr><td><code>128 × 128</code></td><td>2524.86 µs</td><td><strong>221.79 µs</strong></td><td><strong>11.38x faster</strong></td><td>18.91 GOP/s</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 data-en="4D Transformer Batched Attention (bmm)" data-ru="Батчевый Transformer Attention (bmm)">4D Transformer Batched Attention (<code>bmm</code>)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Attention Tensor Shape (Heads, Seq, Dim)" data-ru="Форма тензора (Heads, Seq, Dim)">Attention Tensor Shape</th>
+                <th data-en="NumPy Latency" data-ru="Задержка NumPy">NumPy Latency</th>
+                <th data-en="NanoGEMM BMM" data-ru="NanoGEMM BMM">NanoGEMM BMM</th>
+                <th data-en="Speedup" data-ru="Ускорение">Speedup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Heads=8, Seq=32, Dim=32</code></td><td>25.48 µs</td><td><strong>14.96 µs</strong></td><td><strong>1.70x faster</strong></td></tr>
+              <tr><td><code>Heads=16, Seq=32, Dim=64</code></td><td>74.84 µs</td><td><strong>50.56 µs</strong></td><td><strong>1.48x faster</strong></td></tr>
+              <tr><td><code>Heads=32, Seq=64, Dim=64</code></td><td>450.56 µs</td><td><strong>388.69 µs</strong></td><td><strong>1.16x faster</strong></td></tr>
+              <tr><td><code>Heads=64, Seq=32, Dim=32</code></td><td>148.62 µs</td><td><strong>106.96 µs</strong></td><td><strong>1.39x faster</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Python API -->
+      <section class="doc-section" id="python-api">
+        <h3><span>🐍</span> <span data-en="5. Complete Python API Reference" data-ru="5. Полный справочник Python API">5. Complete Python API Reference</span></h3>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>nanogemm_full_api.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>import nanogemm as ng
+from nanogemm import np
+
+# 1. Core FP32 GEMM with optional zero-allocation out= buffer
 A = np.random.randn(32, 64).astype(np.float32)
 B = np.random.randn(64, 128).astype(np.float32)
-
-# Direct FP32 GEMM (with optional zero-copy out buffer)
 out = np.empty((32, 128), dtype=np.float32)
 C = ng.matmul(A, B, out=out)
 
-# Standard BLAS SGEMM: C = alpha * (A @ B) + beta * C
-res = ng.sgemm(A, B, alpha=2.0, beta=0.5, c=out)
+# 2. Standard BLAS SGEMM: C = alpha * (A @ B) + beta * C
+ng.sgemm(A, B, alpha=2.0, beta=0.5, c=out)
 
-# 4D Batched Multi-Head Attention (Batch x Heads x Seq x Dim)
+# 3. 3D &amp; 4D Batched Transformer Matrix Multiplication (zero Python loop)
 Q = np.random.randn(8, 16, 32, 64).astype(np.float32)
 K_t = np.random.randn(8, 16, 64, 32).astype(np.float32)
-attn = ng.bmm(Q, K_t)
+attn_scores = ng.bmm(Q, K_t)
 
-# Quantized INT8 SIMD GEMM &amp; Linear scale pass
+# 4. Quantized INT8 SIMD GEMM (int8 x int8 -&gt; int32) + Linear Dequantized Scale Pass
 A_q = np.random.randint(-128, 127, size=(32, 64), dtype=np.int8)
 B_q = np.random.randint(-128, 127, size=(64, 128), dtype=np.int8)
 C_i32 = ng.matmul_int8(A_q, B_q)
-Y_f32 = ng.quantized_matmul(A_q, B_q, scale_a=0.05, scale_b=0.02)</code></pre>
-</div>
-</section><section class="doc-section" id="cli-mcp">
-  <h3><span>🔌</span> <span data-en="3. CLI Subcommands &amp; MCP Tools (nanogemm-mcp)" data-ru="3. Команды CLI и инструменты MCP (nanogemm-mcp)">3. CLI Subcommands &amp; MCP Tools (nanogemm-mcp)</span></h3>
-  <div class="table-wrap"><table><thead><tr><th>CLI / MCP Tool</th><th>Parameters / Behavior</th></tr></thead><tbody><tr><td><code>nanogemm benchmark</code> / <code>gemm_benchmark</code></td><td>Microbenchmark NanoGEMM vs NumPy (`m, k, n, iterations`) returning latency & speedup</td></tr><tr><td><code>gemm_multiply</code></td><td>Execute direct FP32/INT8 GEMM (`matrix_a, matrix_b, alpha, beta`) over JSON-RPC</td></tr><tr><td><code>nanogemm info</code> / <code>gemm_hardware_info</code></td><td>Report CPU AVX2/FMA/NEON/SSE2 ISA and loaded kernel backend</td></tr><tr><td><code>nanogemm mcp</code> / <code>nanogemm-mcp</code></td><td>Launch JSON-RPC 2.0 stdio MCP server for Antigravity, Claude, Cursor</td></tr></tbody></table></div>
-</section>
+Y_f32 = ng.quantized_matmul(A_q, B_q, scale_a=0.05, scale_b=0.02)
+
+# 5. Activated Neural Layer Scoring (linear / relu / sigmoid)
+X = np.random.randn(64, 16).astype(np.float32)
+W = np.random.randn(16).astype(np.float32)
+probs = ng.score_batch(X, W, bias=0.1, activation="sigmoid")
+
+# 6. Pointer / Flat-buffer C-level dispatch (zero Python object overhead)
+ng.matmul_flat(A, B, out, m=32, n=128, k=64)</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Function / Symbol" data-ru="Функция / Символ">Function / Symbol</th>
+                <th data-en="Signature / Role" data-ru="Сигнатура и назначение">Signature / Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ng.np</code> / <code>ng.numpy</code></td><td data-en="Exports system NumPy (up to 2.5.5) when installed, or built-in pure-Python NanoArray compat module." data-ru="Экспортирует системный NumPy (до 2.5.5) либо встроенный чистый модуль совместимости NanoArray.">Active NumPy or built-in <code>_compat_np</code> module</td></tr>
+              <tr><td><code>ng.matmul(a, b, out=None)</code></td><td data-en="Hybrid FP32/FP64 GEMM supporting C-contiguous or strided arrays, zero-copy out buffer, and automatic overlap protection." data-ru="Гибридное умножение матриц FP32/FP64 с поддержкой не-непрерывных срезов, out-буфера и защиты перекрытия памяти.">Hybrid FP32/FP64 GEMM with <code>out=</code> buffer</td></tr>
+              <tr><td><code>ng.sgemm(a, b, alpha=1.0, beta=0.0, c=None)</code></td><td data-en="Standard BLAS C = alpha * (A @ B) + beta * C." data-ru="Классический интерфейс BLAS C = alpha * (A @ B) + beta * C.">BLAS <code>alpha * (A @ B) + beta * C</code></td></tr>
+              <tr><td><code>ng.bmm(a, b, out=None)</code></td><td data-en="Direct C-loop batched GEMM over 3D/4D Transformer tensors (Batch x Heads x Seq x Dim)." data-ru="Сверхбыстрый C-цикл батчевого умножения 3D/4D тензоров трансформеров (Batch x Heads x Seq x Dim).">3D/4D Batched Transformer GEMM</td></tr>
+              <tr><td><code>ng.matmul_int8(a, b)</code></td><td data-en="Signed int8 x int8 -> int32 SIMD accumulator multiplication without float conversion." data-ru="Целочисленное SIMD-умножение int8 x int8 -> int32 без потерь на float-конвертацию.">Exact <code>int8 x int8 -&gt; int32</code> GEMM</td></tr>
+              <tr><td><code>ng.quantized_matmul(a, b, scale_a, scale_b)</code></td><td data-en="INT8 quantized linear layer forward pass with FP32 scale rescaling." data-ru="Квантованный линейный слой INT8 с масштабированием обратно в FP32.">End-to-end quantized INT8 linear layer</td></tr>
+              <tr><td><code>ng.score_batch(features, weights, bias=0.0, activation="linear")</code></td><td data-en="SIMD matrix-vector scoring with fused bias + linear/relu/sigmoid activation (used by yfinance-ta-patterns)." data-ru="Матрично-векторный скоринг со сдвигом и активацией (linear/relu/sigmoid) — используется в yfinance-ta-patterns.">Fused neural scoring (<code>linear</code>/<code>relu</code>/<code>sigmoid</code>)</td></tr>
+              <tr><td><code>ng.calibrate()</code> / <code>ng.set_crossover_ops(ops)</code></td><td data-en="Auto-tunes or overrides the FLOP threshold (default 2,000,000) between NanoGEMM and NumPy BLAS." data-ru="Автокалибровка или ручная установка порога FLOP (по умолчанию 2 000 000) переключения между NanoGEMM и NumPy BLAS.">Tune hybrid FLOP crossover threshold</td></tr>
+              <tr><td><code>ng.set_backend(mode)</code> / <code>ng.get_backend()</code></td><td data-en="Switch between 'auto' (hybrid), 'c' (C99), 'fasm' (Assembly DLL), or 'numpy'." data-ru="Переключение режима: 'auto' (гибрид), 'c' (C99), 'fasm' (DLL на FASM) или 'numpy'.">Switch active backend mode</td></tr>
+              <tr><td><code>ng.accelerate_numpy()</code> / <code>ng.accelerated_numpy()</code></td><td data-en="Redirects np.matmul &amp; np.dot calls within crossover ops through NanoGEMM; restore cleanly with restore_numpy()." data-ru="Перехватывает np.matmul и np.dot малых размеров в NanoGEMM (есть контекстный менеджер and restore_numpy()).">Transparently accelerate <code>np.matmul</code> &amp; <code>np.dot</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. FASM Assembly -->
+      <section class="doc-section" id="fasm">
+        <h3><span>⚙️</span> <span data-en="6. Standalone Flat Assembler (FASM) 64-bit &amp; 32-bit Kernels" data-ru="6. Ассемблерные движки Flat Assembler (FASM) x64 и x86">6. Standalone Flat Assembler (FASM) 64-bit &amp; 32-bit Kernels</span></h3>
+        <p data-en="Beyond the portable C99 extension, the repository ships pure hand-written Flat Assembler (FASM) binaries in asm/ compliant with Microsoft x64 ABI and 32-bit cdecl calling conventions:"
+           data-ru="Помимо переносимого модуля C99, в папке asm/ поставляются чистые бинарники, написанные на Flat Assembler (FASM) со строгим соблюдением конвенций Microsoft x64 ABI и x86 cdecl:">
+          Beyond the portable C99 extension, the repository ships standalone hand-written Flat Assembler (FASM) binaries inside <code>asm/</code>:
+        </p>
+        <ul>
+          <li><strong data-en="x86-64 Kernel (asm/nanogemm64.dll): " data-ru="Ядро x86-64 (asm/nanogemm64.dll): ">x86-64 Kernel (<code>asm/nanogemm64.dll</code>): </strong><span data-en="4x16 and 4x8 register-tiled AVX2+FMA loops (vfmadd231ps, vbroadcastss, vmovups) preserving non-volatile RBX/RSI/RDI/R12–R15/XMM6–XMM15, achieving ~38–40 GFLOPS on a single core." data-ru="Тайлы 4x16 и 4x8 на AVX2+FMA (vfmadd231ps, vbroadcastss, vmovups) с сохранением всех неволатильных регистров Microsoft x64 ABI — до ~38–40 GFLOPS на одном ядре.">4x16 &amp; 4x8 AVX2+FMA loops hitting ~38–40 GFLOPS single-core.</span></li>
+          <li><strong data-en="x86 32-bit Kernel (asm/nanogemm32.dll): " data-ru="Ядро x86 32-bit (asm/nanogemm32.dll): ">x86 32-bit Kernel (<code>asm/nanogemm32.dll</code>): </strong><span data-en="Vectorized 4x4 SSE2 microkernel (movups, shufps, mulps, addps) in pure cdecl for legacy 32-bit environments and WoW64 (~13–15 GFLOPS)." data-ru="Векторное SSE2-ядро 4x4 (movups, shufps, mulps, addps) под 32-битный x86 и WoW64 (~13–15 GFLOPS) без внешних библиотек.">Vectorized 4x4 SSE2 cdecl kernel (~13–15 GFLOPS on WoW64 / 32-bit x86).</span></li>
+        </ul>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>build_and_test_fasm.cmd</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>cd asm
+build.bat                     # Assemble nanogemm64.dll, nanogemm32.dll &amp; native .exe harnesses
+cd ..
+python tests/test_fasm.py     # Validate bit-exact parity against NumPy BLAS</code></pre>
+        </div>
+      </section>
+
+      <!-- 7. CLI -->
+      <section class="doc-section" id="cli">
+        <h3><span>💻</span> <span data-en="7. CLI Tools &amp; Live Benchmarks" data-ru="7. Командная строка CLI и живые бенчмарки">7. CLI Tools &amp; Live Benchmarks</span></h3>
+        <p data-en="Installing nanogemm registers both the nanogemm CLI and the standalone nanogemm-mcp entry point:"
+           data-ru="После установки доступны системные команды nanogemm и nanogemm-mcp:">
+          Installing <code>nanogemm</code> registers both the <code>nanogemm</code> CLI and <code>nanogemm-mcp</code>:
+        </p>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>nanogemm_cli.sh</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># 1. Inspect detected SIMD ISA (AVX2, FMA, NEON, SSE2), compiler, backend &amp; crossover threshold
+nanogemm info
+
+# 2. Run live CPU benchmark vs NumPy across square/rectangular shapes
+nanogemm benchmark --min-size 16 --max-size 256 --iters 5000
+
+# 3. Launch JSON-RPC 2.0 MCP server over stdio
+nanogemm mcp
+nanogemm-mcp</code></pre>
+        </div>
+      </section>
+
+      <!-- 8. MCP -->
+      <section class="doc-section" id="mcp">
+        <h3><span>🔌</span> <span data-en="8. Native MCP Server (nanogemm-mcp)" data-ru="8. Нативный MCP-сервер (nanogemm-mcp)">8. Native MCP Server (<code>nanogemm-mcp</code>)</span></h3>
+        <p data-en="Zero-dependency JSON-RPC 2.0 stdio server allowing Google Antigravity, Claude Desktop, Claude Code, Cursor, and Windsurf to inspect host SIMD capabilities, benchmark CPU matrix ops, and run verified matrix math:"
+           data-ru="Автономный JSON-RPC 2.0 stdio MCP-сервер для Google Antigravity, Claude Desktop, Claude Code, Cursor и Windsurf: опрос SIMD-инструкций CPU, бенчмарки на хосте и быстрые матричные расчёты:">
+          Zero-dependency JSON-RPC 2.0 stdio server for AI coding agents and quant workflows:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="MCP Tool" data-ru="Инструмент MCP">MCP Tool</th>
+                <th data-en="Parameters" data-ru="Параметры">Parameters</th>
+                <th data-en="Behavior" data-ru="Назначение">Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>gemm_hardware_info</code></td><td><em>*(none)*</em></td><td data-en="Report CPU architecture, AVX2/FMA/NEON/SSE2 extensions, active backend (auto/c/fasm), and NumPy status." data-ru="Возвращает архитектуру CPU, расширения AVX2/FMA/NEON/SSE2, активный движок и статус NumPy.">CPU ISA, active backend &amp; NumPy version</td></tr>
+              <tr><td><code>gemm_multiply</code></td><td><code>matrix_a, matrix_b, dtype</code></td><td data-en="Execute direct FP32 or INT8 matrix multiplication over JSON-RPC with zero compilation overhead." data-ru="Выполняет прямое умножение двух матриц (FP32 или INT8) по JSON-RPC на SIMD.">Direct FP32 / INT8 matrix multiply</td></tr>
+              <tr><td><code>gemm_benchmark</code></td><td><code>m, k, n, iterations, dtype</code></td><td data-en="Run host CPU microbenchmark comparing NanoGEMM vs NumPy BLAS (latency µs, GFLOPS, speedup)." data-ru="Запускает микробенчмарк хоста NanoGEMM vs NumPy (мкс, GFLOPS и коэффициент ускорения).">Live host CPU benchmark vs NumPy</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>mcp_config.json</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># Register directly in Claude Code or Antigravity:
+claude mcp add nanogemm -- nanogemm-mcp
+
+# Or configure .cursor/mcp.json / claude_desktop_config.json:
+{
+  "mcpServers": {
+    "nanogemm": {
+      "command": "uvx",
+      "args": ["nanogemm", "mcp"]
+    }
+  }
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- 9. Troubleshooting -->
+      <section class="doc-section" id="troubleshooting">
+        <h3><span>🔧</span> <span data-en="9. Troubleshooting &amp; Runtime Edge Cases" data-ru="9. Частые вопросы и диагностика">9. Troubleshooting &amp; Runtime Edge Cases</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Scenario" data-ru="Ситуация">Scenario</th>
+                <th data-en="Behavior &amp; Cause" data-ru="Поведение и причина">Behavior &amp; Cause</th>
+                <th data-en="Recommended Action" data-ru="Что делать">Recommended Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-en="PyPy 3.12 / CPython 3.16 without external NumPy" data-ru="PyPy 3.12 / CPython 3.16 без системного NumPy">PyPy 3.12 / 3.16 without NumPy wheel</td>
+                <td data-en="PyPI lacks official NumPy wheels for bleeding-edge alphas or PyPy 3.12. nanogemm automatically activates built-in _compat_np." data-ru="На PyPI нет готовых колёс NumPy под PyPy 3.12 и ранние альфы. nanogemm автоматически включает внутренний движок совместимости _compat_np.">Auto-switches to built-in <code>_compat_np</code></td>
+                <td data-en="Use 'from nanogemm import np' instead of bare 'import numpy as np'." data-ru="Импортируйте 'from nanogemm import np' вместо 'import numpy as np'.">Import <code>from nanogemm import np</code></td>
+              </tr>
+              <tr>
+                <td data-en="Large matrices (256x256+) vs NumPy" data-ru="Крупные матрицы (256x256+) против NumPy">Large matrices (<code>256x256+</code>)</td>
+                <td data-en="Single-core microkernels intentionally lose to multi-core OpenBLAS/MKL above ~2M FLOPs." data-ru="Однопоточные микроядра логично уступают многопоточному OpenBLAS/MKL выше ~2M FLOPs.">Hybrid router delegates to BLAS above crossover</td>
+                <td data-en="Keep backend='auto' and run ng.calibrate() once per host architecture." data-ru="Оставьте backend='auto' и один раз вызовите ng.calibrate() под ваш процессор.">Keep <code>backend="auto"</code> &amp; call <code>ng.calibrate()</code></td>
+              </tr>
+              <tr>
+                <td data-en="No-GIL Threading (Python 3.13t–3.16t)" data-ru="Многопоточность No-GIL (3.13t–3.16t)">Free-threaded Python <code>3.13t–3.16t</code></td>
+                <td data-en="nanogemm explicitly declares Py_MOD_GIL_NOT_USED and never triggers GIL re-enablement." data-ru="nanogemm явно декларирует Py_MOD_GIL_NOT_USED и не включает GIL обратно при импорте.">GIL stays disabled cleanly</td>
+                <td data-en="Parallelize independent GEMM calls with concurrent.futures.ThreadPoolExecutor." data-ru="Распараллеливайте вызовы через concurrent.futures.ThreadPoolExecutor.">Scale with <code>ThreadPoolExecutor</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </article>
   </div>
 
@@ -358,15 +836,17 @@ Y_f32 = ng.quantized_matmul(A_q, B_q, scale_a=0.05, scale_b=0.02)</code></pre>
     <div class="container">
       <div class="footer-links">
         <a href="index.html"><span data-en="Home Portal" data-ru="Главная страница">Home Portal</span></a>
+        <a href="yfinance-ta-patterns.html">yfinance-ta-patterns</a>
         <a href="avito-sdk.html">Avito SDK Pro</a>
         <a href="wb-sdk-pro.html">WB SDK Pro</a>
         <a href="ozon-sdk-pro.html">Ozon SDK Pro</a>
         <a href="https://github.com/eminsk/nanogemm" target="_blank" rel="noopener">GitHub</a>
-        <a href='https://pypi.org/project/nanogemm/' target='_blank' rel='noopener'>PyPI</a>
+        <a href="https://pypi.org/project/nanogemm/" target="_blank" rel="noopener">PyPI</a>
         <a href="https://eminsk.github.io/ppa/">Debian PPA</a>
-        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">@avito_sdk_pro</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
       </div>
-      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • nanogemm v0.3.13 Documentation</p>
+      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • NanoGEMM v0.4.2 Documentation</p>
     </div>
   </footer>
 
@@ -374,49 +854,66 @@ Y_f32 = ng.quantized_matmul(A_q, B_q, scale_a=0.05, scale_b=0.02)</code></pre>
 
   <script>
     let currentLang = 'en';
+
     function applyLanguage(lang) {
       currentLang = lang === 'ru' ? 'ru' : 'en';
       document.getElementById('langFlag').textContent = currentLang === 'en' ? '🇷🇺' : '🇬🇧';
       document.getElementById('langText').textContent = currentLang === 'en' ? 'RU' : 'EN';
       document.documentElement.lang = currentLang;
       try { localStorage.setItem('eminsk_lang', currentLang); } catch (e) {}
+
       document.querySelectorAll('[data-en]').forEach(el => {
         el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.getAttribute('data-en');
       });
     }
-    function toggleLanguage() { applyLanguage(currentLang === 'en' ? 'ru' : 'en'); }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'en' ? 'ru' : 'en');
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
+      t.textContent = msg;
+      t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2200);
     }
+
     function switchTab(btn, cmd) {
       const box = btn.closest('.install-box');
       box.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
       box.querySelector('.install-cmd').textContent = cmd;
     }
+
     function copyInstall(btn) {
       const cmd = btn.closest('.install-box').querySelector('.install-cmd').textContent.trim();
       navigator.clipboard.writeText(cmd).then(() => {
         showToast(currentLang === 'ru' ? 'Скопировано!' : 'Copied!');
-        btn.textContent = '✓'; setTimeout(() => { btn.textContent = '📋'; }, 1800);
+        btn.textContent = '✓';
+        setTimeout(() => { btn.textContent = '📋'; }, 1800);
       });
     }
+
     function copyCode(btn) {
       const code = btn.closest('.code-wrap').querySelector('pre code').textContent.trim();
       navigator.clipboard.writeText(code).then(() => {
         showToast(currentLang === 'ru' ? 'Код скопирован!' : 'Code copied!');
-        const prev = btn.textContent; btn.textContent = '✓';
+        const prev = btn.textContent;
+        btn.textContent = '✓';
         setTimeout(() => { btn.textContent = prev; }, 1800);
       });
     }
+
     try {
       const urlLang = new URLSearchParams(window.location.search).get('lang');
       const savedLang = localStorage.getItem('eminsk_lang');
-      if (urlLang === 'ru' || (!urlLang && savedLang === 'ru')) applyLanguage('ru');
-      else if (urlLang === 'en') applyLanguage('en');
+      if (urlLang === 'ru' || (!urlLang && savedLang === 'ru')) {
+        applyLanguage('ru');
+      } else if (urlLang === 'en') {
+        applyLanguage('en');
+      }
     } catch (e) {}
+
     const tocLinks = document.querySelectorAll('.toc-list a');
     const sections = document.querySelectorAll('section.doc-section');
     const obs = new IntersectionObserver(entries => {

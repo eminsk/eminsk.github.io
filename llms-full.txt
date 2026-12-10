@@ -99,15 +99,16 @@ Author Profile:
 ---
 
 ### 5. nanogemm
-- **Primary Package Name**: `nanogemm` v0.3.13 on PyPI, Conda-Forge, Debian/Ubuntu PPA (`0.3.8-1`)
+- **Primary Package Name**: `nanogemm` v0.4.2 on PyPI, Conda-Forge, Debian/Ubuntu PPA (`0.4.2-1`)
 - **Documentation (EN / RU)**: https://eminsk.github.io/nanogemm.html
 - **GitHub**: https://github.com/eminsk/nanogemm
-- **Architecture**: Bare-metal General Matrix Multiply (GEMM) micro-engine in ~100KB.
+- **Architecture**: Bare-metal General Matrix Multiply (GEMM) micro-engine in ~100KB with adaptive hybrid NumPy routing and built-in `ng.np`.
 - **Key Technical Capabilities**:
-  1. Custom AVX2+FMA and ARM NEON vectorized tile micro-kernels.
-  2. Outperforms standard NumPy by up to 2.8x for small-to-medium matrix multiplication on CPU (edge inference and LLM embedding projections).
-  3. Native Model Context Protocol (MCP) server `nanogemm-mcp`.
-  4. Over 9,800+ downloads on Conda.
+  1. Custom 6x16 AVX2+FMA, 4x8 ARM NEON, and FASM x64/x86 tile micro-kernels with W^X safety.
+  2. Adaptive hybrid auto-router (`ng.calibrate()`, `ng.accelerate_numpy()`) delivering up to 7.26x FP32 & 11.4x INT8 speedup while delegating huge tensors to NumPy BLAS with zero slowdown.
+  3. Integrated latest NumPy (up to 2.5.5 on CPython) + zero-dependency `_compat_np` (`ng.np`) on PyPy 3.12 & CPython 3.16.
+  4. Native Model Context Protocol (MCP) server `nanogemm-mcp`.
+  5. Supports CPython 3.8–3.16, Free-Threaded No-GIL 3.13t–3.16t (`Py_MOD_GIL_NOT_USED`), and PyPy 3.8–3.12.
 
 ---
 
@@ -125,15 +126,15 @@ Author Profile:
 ---
 
 ### 7. yfinance-ta-patterns
-- **Primary Package Name**: `yfinance-ta-patterns` v0.3.75 on PyPI, Conda-Forge, Debian/Ubuntu PPA
+- **Primary Package Name**: `yfinance-ta-patterns` v0.3.77 on PyPI, Conda-Forge, Debian/Ubuntu PPA
 - **Documentation (EN / RU)**: https://eminsk.github.io/yfinance-ta-patterns.html
 - **GitHub**: https://github.com/eminsk/yfinance-ta-patterns
-- **Architecture**: Quantitative technical analysis and candlestick pattern recognition library.
+- **Architecture**: Quantitative technical analysis and candlestick pattern recognition library powered by `nanogemm>=0.4.2` (zero direct NumPy dependency) and `yfinance 1.8.0`.
 - **Key Technical Capabilities**:
-  1. Detects all 61 TA-Lib candlestick patterns with 100% pure-Python fallback.
-  2. Unbiased next-open backtester with profit factor, win rate, and sharpe ratio calculations.
-  3. AI Confluence Scorer combining pattern recognition with multi-timeframe volume and indicators.
-  4. Integrated economic calendar parser.
+  1. Detects all 61 TA-Lib candlestick patterns with 100% pure-Python / NanoGEMM fallback.
+  2. Unbiased next-open (`Open[i+1]`) backtester with profit factor, win rate, cross-FX normalization, commissions, slippage, and Sharpe ratio.
+  3. AI Confluence Scorer combining pattern recognition with EMA 20/50/200, RVOL, Wilder RSI/ATR, and ATR trade setups (`Entry`/`SL`/`TP`).
+  4. Built-in 56 Forex pairs scanner (`euro_pairs`, `all_forex`, `majors`, `crypto` presets) and integrated Economic Calendar parser.
   5. Native MCP Server `yfinance-ta-mcp` (6 tools).
 
 ---

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>yfinance-ta-patterns (v0.3.75) — Bilingual Documentation (EN / RU)</title>
+  <title>yfinance-ta-patterns (v0.3.77) — Technical Documentation &amp; API Reference (EN / RU)</title>
 
-  <meta name="description" content="Multi-asset Candlestick Pattern Scanner (all 61 TA-Lib patterns with pure-Python/NumPy fallback), AI Confluence Scorer (EMA/RSI/RVOL/ATR), Next-Open Quantitative Backtester, Economic Calendar, CLI, and 6-tool yfinance-ta-mcp Server.">
-  <meta name="keywords" content="yfinance-ta-patterns, candlestick scanner python, ta-lib fallback, ai confluence scorer, forex backtest python, yfinance-ta-mcp">
+  <meta name="description" content="Complete EN/RU documentation for yfinance-ta-patterns (v0.3.77): Multi-asset Candlestick Pattern Scanner (all 61 TA-Lib patterns with zero-build pure-Python/NanoGEMM fallback), AI Confluence Scorer (EMA/RSI/RVOL/ATR), Next-Open Quantitative Backtester, 56 Forex pairs, Economic Calendar, yftp CLI, and 6-tool yfinance-ta-mcp Server.">
+  <meta name="keywords" content="yfinance-ta-patterns, candlestick scanner python, ta-lib fallback, nanogemm, ai confluence scorer, forex backtest python, open i+1 backtest, yfinance-ta-mcp, 56 forex pairs, python nogil 3.14t, pypy">
   <meta name="author" content="M_N_Nik (@eminsk)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://eminsk.github.io/yfinance-ta-patterns.html">
@@ -18,8 +18,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://eminsk.github.io/yfinance-ta-patterns.html">
   <meta property="og:site_name" content="M_N_Nik (@eminsk) Developer Portal">
-  <meta property="og:title" content="yfinance-ta-patterns (v0.3.75) — Complete Documentation (EN / RU)">
-  <meta property="og:description" content="Multi-asset Candlestick Pattern Scanner (all 61 TA-Lib patterns with pure-Python/NumPy fallback), AI Confluence Scorer (EMA/RSI/RVOL/ATR), Next-Open Quantitative Backtester, Economic Calendar, CLI, and 6-tool yfinance-ta-mcp Server.">
+  <meta property="og:title" content="yfinance-ta-patterns (v0.3.77) — Complete Documentation &amp; API Reference (EN / RU)">
+  <meta property="og:description" content="Multi-asset Candlestick Pattern Scanner (all 61 patterns via pure-Python/NanoGEMM or C TA-Lib), AI Confluence Scorer, Open[i+1] Quantitative Backtester, 56 Forex pairs, CLI, and 6-tool MCP Server.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
 
@@ -28,42 +28,40 @@
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "@id": "https://eminsk.github.io/yfinance-ta-patterns.html#article",
-      "headline": "yfinance-ta-patterns (v0.3.75) — Technical Documentation & Reference",
-      "description": "Multi-asset Candlestick Pattern Scanner (all 61 TA-Lib patterns with pure-Python/NumPy fallback), AI Confluence Scorer (EMA/RSI/RVOL/ATR), Next-Open Quantitative Backtester, Economic Calendar, CLI, and 6-tool yfinance-ta-mcp Server.",
-      "url": "https://eminsk.github.io/yfinance-ta-patterns.html",
-      "inLanguage": [
-        "en",
-        "ru"
-      ],
-      "dateModified": "2026-11-29",
-      "author": {
-        "@type": "Person",
-        "name": "M_N_Nik",
-        "alternateName": "eminsk",
-        "url": "https://github.com/eminsk"
-      },
-      "about": {
-        "@type": "SoftwareApplication",
-        "name": "yfinance-ta-patterns",
-        "softwareVersion": "v0.3.75",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Windows, Linux, macOS",
-        "programmingLanguage": "Python",
-        "codeRepository": "https://github.com/eminsk/yfinance-ta-patterns",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://eminsk.github.io/yfinance-ta-patterns.html#article",
+        "headline": "yfinance-ta-patterns (v0.3.77) — Complete Technical Documentation & API Reference",
+        "description": "Multi-asset Candlestick Pattern Scanner supporting all 61 TA-Lib patterns powered by nanogemm>=0.4.2 (zero direct NumPy dependency), deterministic multi-factor AI Confluence Scorer, unbiased Open[i+1] Quantitative Backtester, 56 Forex pairs scanner, Economic Calendar, CLI (yftp), and 6-tool yfinance-ta-mcp Server.",
+        "url": "https://eminsk.github.io/yfinance-ta-patterns.html",
+        "inLanguage": ["en", "ru"],
+        "dateModified": "2026-12-10",
+        "author": {
+          "@type": "Person",
+          "name": "M_N_Nik",
+          "alternateName": "eminsk",
+          "url": "https://github.com/eminsk"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "yfinance-ta-patterns",
+          "softwareVersion": "v0.3.77",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows, Linux, macOS",
+          "programmingLanguage": "Python",
+          "codeRepository": "https://github.com/eminsk/yfinance-ta-patterns",
+          "downloadUrl": "https://pypi.org/project/yfinance-ta-patterns/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
         }
       }
-    }
-  ]
-}
+    ]
+  }
   </script>
 
   <style>
@@ -80,20 +78,21 @@
       --accent-purple: #b070ff;
       --accent-amber: #fbb034;
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.42);
+      --border-hover: rgba(16, 185, 129, 0.45);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
       --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
       --radius: 12px;
       --transition: all 0.22s ease;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.11) 0%, transparent 45%),
-        radial-gradient(circle at 86% 18%, rgba(176, 112, 255, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(0, 255, 163, 0.04) 0%, transparent 50%);
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(176, 112, 255, 0.04) 0%, transparent 50%);
       color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.68;
@@ -103,17 +102,19 @@
       overflow-x: hidden;
     }
     a { color: var(--accent-cyan); text-decoration: none; transition: var(--transition); }
-    a:hover { color: #fff; text-shadow: 0 0 10px rgba(56, 189, 248, 0.45); }
+    a:hover { color: #fff; text-shadow: 0 0 10px rgba(16, 185, 129, 0.45); }
     code {
       font-family: var(--font-mono);
       font-size: 0.88em;
       background: rgba(255, 255, 255, 0.06);
       padding: 2px 6px;
       border-radius: 5px;
-      color: #a5e8ff;
+      color: #a7f3d0;
     }
     pre code { background: none; padding: 0; color: #dbeafe; font-size: 13px; line-height: 1.55; }
+
     .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
     header.site-header {
       position: sticky; top: 0; z-index: 100;
       backdrop-filter: blur(18px);
@@ -129,7 +130,7 @@
       display: flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: 14px; color: #050911;
       font-family: var(--font-mono);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
     }
     .brand-text h1 { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
     .brand-text p { font-size: 12px; color: var(--text-muted); }
@@ -140,24 +141,26 @@
     }
     .nav-link:hover { color: #fff; border-color: var(--border); background: rgba(255, 255, 255, 0.04); text-shadow: none; }
     .lang-btn {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.38);
       color: #fff; padding: 6px 14px; border-radius: 20px;
       cursor: pointer; font-size: 13px; font-weight: 600;
       transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
     }
-    .lang-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: var(--accent-cyan); }
+    .lang-btn:hover { background: rgba(16, 185, 129, 0.22); border-color: var(--accent-cyan); }
+
     .docs-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; padding: 32px 0 64px; align-items: start; }
     aside.toc { position: sticky; top: 88px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
     .toc-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 12px; font-weight: 700; }
     .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
     .toc-list a { display: block; padding: 7px 10px; border-radius: 7px; color: var(--text-muted); font-size: 13px; font-weight: 500; border-left: 2px solid transparent; }
-    .toc-list a:hover, .toc-list a.active { color: #fff; background: rgba(56, 189, 248, 0.09); border-left-color: var(--accent-cyan); text-shadow: none; }
+    .toc-list a:hover, .toc-list a.active { color: #fff; background: rgba(16, 185, 129, 0.1); border-left-color: var(--accent-cyan); text-shadow: none; }
     .toc-meta { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+
     article.doc-main { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
     .doc-hero {
-      background: linear-gradient(145deg, rgba(14, 22, 42, 0.94), rgba(10, 22, 48, 0.88));
-      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 16px; padding: 32px;
+      background: linear-gradient(145deg, rgba(10, 26, 22, 0.94), rgba(10, 22, 48, 0.88));
+      border: 1px solid rgba(16, 185, 129, 0.32); border-radius: 16px; padding: 32px;
     }
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .pill {
@@ -165,21 +168,23 @@
       font-size: 12px; font-family: var(--font-mono); font-weight: 600;
       border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: var(--text);
     }
-    .pill.cyan { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.38); color: var(--accent-cyan); }
     .pill.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.35); color: var(--accent-green); }
+    .pill.cyan { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.38); color: var(--accent-blue); }
     .pill.purple { background: rgba(176, 112, 255, 0.14); border-color: rgba(176, 112, 255, 0.35); color: var(--accent-purple); }
     .pill.amber { background: rgba(251, 176, 52, 0.12); border-color: rgba(251, 176, 52, 0.35); color: var(--accent-amber); }
+
     .doc-hero h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; color: #fff; }
-    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 860px; margin-bottom: 20px; }
+    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 880px; margin-bottom: 20px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-link {
       display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 8px;
       font-size: 13px; font-weight: 600; border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.05); color: #fff;
     }
-    .btn-link:hover { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); color: var(--accent-cyan); }
-    .btn-link.primary { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.5); color: #fff; }
-    .btn-link.green { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.4); color: var(--accent-green); }
+    .btn-link:hover { border-color: var(--accent-cyan); background: rgba(16, 185, 129, 0.14); color: var(--accent-green); }
+    .btn-link.primary { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.5); color: #fff; }
+    .btn-link.blue { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.42); color: var(--accent-blue); }
+
     section.doc-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; scroll-margin-top: 86px; }
     section.doc-section h3 {
       font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 14px;
@@ -190,13 +195,15 @@
     section.doc-section ul, section.doc-section ol { color: var(--text-muted); font-size: 14.5px; padding-left: 20px; margin-bottom: 14px; }
     section.doc-section li { margin-bottom: 7px; }
     section.doc-section li strong { color: #e2e8f0; }
+
     .callout {
       border-radius: 10px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px;
-      border-left: 3px solid var(--accent-cyan); background: rgba(56, 189, 248, 0.06); color: #d6e2f5;
+      border-left: 3px solid var(--accent-blue); background: rgba(56, 189, 248, 0.06); color: #d6e2f5;
     }
     .callout.warn { border-left-color: var(--accent-amber); background: rgba(251, 176, 52, 0.08); }
     .callout.tip { border-left-color: var(--accent-green); background: rgba(0, 255, 163, 0.07); }
     .callout strong { color: #fff; display: block; margin-bottom: 4px; }
+
     .code-wrap { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
     .code-head {
       display: flex; align-items: center; justify-content: space-between; padding: 7px 14px;
@@ -207,8 +214,9 @@
       background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
       padding: 3px 9px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: var(--transition);
     }
-    .copy-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .copy-btn:hover { border-color: var(--accent-cyan); color: var(--accent-green); }
     .code-wrap pre { padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); }
+
     .install-box { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
     .install-tabs { display: flex; flex-wrap: wrap; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border); }
     .install-tab {
@@ -216,26 +224,35 @@
       font-size: 12.5px; font-family: var(--font-mono); font-weight: 600; cursor: pointer;
       border-bottom: 2px solid transparent; transition: var(--transition);
     }
-    .install-tab.active { color: #fff; border-bottom-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.08); }
+    .install-tab.active { color: #fff; border-bottom-color: var(--accent-cyan); background: rgba(16, 185, 129, 0.09); }
     .install-cmd-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
     .install-cmd {
       background: none; padding: 0; font-family: var(--font-mono); font-size: 13px;
       color: var(--accent-green); overflow-x: auto; white-space: nowrap; user-select: all;
     }
+
     .table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
     th { background: rgba(255, 255, 255, 0.04); color: #fff; font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     td { padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-muted); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
     td strong { color: #e6eefb; }
+
     .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0; }
     .mini-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
     .mini-card h5 { font-size: 14px; color: #fff; margin-bottom: 6px; font-weight: 700; }
     .mini-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 0; }
+
+    .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+    .metric-card { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .metric-val { font-size: 22px; font-weight: 800; color: var(--accent-green); font-family: var(--font-mono); }
+    .metric-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
     footer.site-footer { border-top: 1px solid var(--border); background: rgba(5, 8, 15, 0.95); padding: 32px 0; margin-top: auto; text-align: center; }
     .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
     .footer-links a { color: var(--text-muted); font-size: 13.5px; }
     .footer-copy { color: #586882; font-size: 12.5px; font-family: var(--font-mono); }
+
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 999;
       background: #0d1626; border: 1px solid var(--accent-green); color: #fff;
@@ -243,33 +260,49 @@
       opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.25s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
     @media (max-width: 960px) {
       .docs-layout { grid-template-columns: 1fr; }
       aside.toc { position: static; }
     }
   </style>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114660351', 'ym');
+    ym(114660351, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
 </head>
 <body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114660351" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <div class="avatar">TA</div>
+        <a href="index.html" class="avatar" title="Back to eminsk.github.io">TA</a>
         <div class="brand-text">
-          <h1>yfinance-ta-patterns Docs</h1>
-          <p data-en="v0.3.75 • 61-Pattern Scanner, AI Confluence &amp; Backtester" data-ru="v0.3.75 • Сканер 61 паттерна, ИИ-конфлюенс и бэктестер">v0.3.75 • 61-Pattern Scanner, AI Confluence &amp; Backtester</p>
+          <h1>yfinance-ta-patterns <span style="color: var(--accent-cyan);">v0.3.77</span></h1>
+          <p data-en="Technical Documentation &amp; API Reference" data-ru="Техническая документация и справочник API">Technical Documentation &amp; API Reference</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="index.html" class="nav-link"><span data-en="← Portal" data-ru="← Портал">← Portal</span></a>
+        <a href="index.html" class="nav-link"><span data-en="← All Projects" data-ru="← Все проекты">← All Projects</span></a>
+        <a href="nanogemm.html" class="nav-link">NanoGEMM</a>
         <a href="avito-sdk.html" class="nav-link">Avito SDK</a>
-        <a href="wb-sdk-pro.html" class="nav-link">WB SDK</a>
-        <a href="ozon-sdk-pro.html" class="nav-link">Ozon SDK</a>
-        <a href="pyfasm64.html" class="nav-link">PyFASM64</a>
-        <a href="pureapk.html" class="nav-link">pureapk</a>
-        <a href="https://eminsk.github.io/ppa/" class="nav-link">PPA</a>
-        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">
-          <span id="langFlag">🇷🇺</span>
-          <span id="langText">RU</span>
+        <a href="#overview" class="nav-link" data-en="Overview" data-ru="Обзор">Overview</a>
+        <a href="#install" class="nav-link" data-en="Install" data-ru="Установка">Install</a>
+        <a href="#patterns" class="nav-link" data-en="61 Patterns" data-ru="61 паттерн">61 Patterns</a>
+        <a href="#ai-scorer" class="nav-link" data-en="AI Scorer" data-ru="ИИ-скор">AI Scorer</a>
+        <a href="#backtester" class="nav-link" data-en="Backtester" data-ru="Бэктест">Backtester</a>
+        <a href="#cli" class="nav-link">CLI (<code>yftp</code>)</a>
+        <a href="#mcp" class="nav-link">MCP</a>
+        <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">
+          <span id="langFlag">🇷🇺</span> <span id="langText">RU</span>
         </button>
       </div>
     </div>
@@ -277,84 +310,454 @@
 
   <div class="container docs-layout">
     <aside class="toc">
-      <div class="toc-title" data-en="Documentation Sections" data-ru="Разделы документации">Documentation Sections</div>
+      <div class="toc-title" data-en="On This Page" data-ru="Содержание">On This Page</div>
       <ul class="toc-list">
-        <li><a href="#install"><span data-en="1. Installation &amp; Runtimes" data-ru="1. Установка и совместимость">1. Installation &amp; Runtimes</span></a></li>
-<li><a href="#api"><span data-en="2. Python API &amp; Backtester" data-ru="2. Python API и бэктестер">2. Python API &amp; Backtester</span></a></li>
-<li><a href="#cli-mcp"><span data-en="3. CLI &amp; 6-Tool MCP Server" data-ru="3. CLI и 6 инструментов MCP">3. CLI &amp; 6-Tool MCP Server</span></a></li>
+        <li><a href="#overview"><span data-en="1. Overview &amp; NanoGEMM Core" data-ru="1. Обзор и ядро NanoGEMM">1. Overview &amp; NanoGEMM Core</span></a></li>
+        <li><a href="#install"><span data-en="2. Installation &amp; Runtimes" data-ru="2. Установка и совместимость">2. Installation &amp; Runtimes</span></a></li>
+        <li><a href="#patterns"><span data-en="3. All 61 TA-Lib Patterns &amp; Engine" data-ru="3. Все 61 паттерн и Pure-Python">3. All 61 TA-Lib Patterns &amp; Engine</span></a></li>
+        <li><a href="#ai-scorer"><span data-en="4. AI Confluence Scorer &amp; GEMM" data-ru="4. ИИ-скор конфлюенса и GEMM">4. AI Confluence Scorer &amp; GEMM</span></a></li>
+        <li><a href="#backtester"><span data-en="5. Open[i+1] Quantitative Backtester" data-ru="5. Честный бэктестер Open[i+1]">5. Open[i+1] Quantitative Backtester</span></a></li>
+        <li><a href="#data-macro"><span data-en="6. 56 Forex Pairs, Calendar &amp; LLM" data-ru="6. 56 Форекс-пар, календарь и LLM">6. 56 Forex Pairs, Calendar &amp; LLM</span></a></li>
+        <li><a href="#cli"><span data-en="7. CLI Reference (yftp)" data-ru="7. Командная строка (yftp)">7. CLI Reference (<code>yftp</code>)</span></a></li>
+        <li><a href="#mcp"><span data-en="8. 6-Tool MCP Server (yfinance-ta-mcp)" data-ru="8. 6-инструментальный MCP-сервер">8. 6-Tool MCP Server</span></a></li>
+        <li><a href="#troubleshooting"><span data-en="9. Troubleshooting &amp; No-GIL" data-ru="9. Решение проблем и No-GIL">9. Troubleshooting &amp; No-GIL</span></a></li>
       </ul>
       <div class="toc-meta">
-        <a href="https://github.com/eminsk/yfinance-ta-patterns" target="_blank" rel="noopener">Repository: yfinance-ta-patterns ↗</a><a href="https://pypi.org/project/yfinance-ta-patterns/" target="_blank" rel="noopener">PyPI Package ↗</a><a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">APT: python3-yfinance-ta-patterns ↗</a>
+        <a href="https://github.com/eminsk/yfinance-ta-patterns/releases/tag/v0.3.77" target="_blank" rel="noopener">📦 Release v0.3.77 (.whl / .deb) ↗</a>
+        <a href="https://pypi.org/project/yfinance-ta-patterns/" target="_blank" rel="noopener">🐍 PyPI: yfinance-ta-patterns ↗</a>
+        <a href="https://anaconda.org/conda-forge/yfinance-ta-patterns" target="_blank" rel="noopener">🧬 Conda-Forge ↗</a>
+        <a href="https://colab.research.google.com/github/eminsk/yfinance-ta-patterns/blob/main/notebooks/yfinance_ta_patterns_quickstart.ipynb" target="_blank" rel="noopener">📓 Google Colab Quickstart ↗</a>
+        <a href="https://glama.ai/mcp/servers/eminsk/yfinance-ta-patterns" target="_blank" rel="noopener">🌐 Glama MCP Directory ↗</a>
+        <a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">🐧 Debian/Ubuntu PPA ↗</a>
+        <a href="https://github.com/eminsk/yfinance-ta-patterns/issues" target="_blank" rel="noopener">🐛 GitHub Issues ↗</a>
       </div>
     </aside>
 
     <article class="doc-main">
-      <div class="doc-hero">
+      <!-- Hero -->
+      <section class="doc-hero">
         <div class="badge-row">
-          <span class="pill green">v0.3.75 Latest</span>
-<span class="pill cyan">All 61 Candlestick Patterns</span>
-<span class="pill amber">No C Build Needed</span>
-<span class="pill purple">6 MCP Tools: yfinance-ta-mcp</span>
+          <span class="pill green">v0.3.77 • 2026-12-10</span>
+          <span class="pill cyan">Powered by nanogemm>=0.4.2 + yfinance 1.8.0</span>
+          <span class="pill amber">All 61 Candlestick Patterns • Zero C Build</span>
+          <span class="pill purple">6 MCP Tools • 56 Forex Pairs • No-GIL</span>
         </div>
-        <h2 data-en="yfinance-ta-patterns — Institutional Candlestick &amp; Quant Scanner" data-ru="yfinance-ta-patterns — Количественный сканер паттернов и бэктестер">yfinance-ta-patterns — Institutional Candlestick &amp; Quant Scanner</h2>
-        <p data-en="Detects all 61 TA-Lib candlestick patterns across Equities, Crypto, Commodities, and 56 Forex pairs with zero C-build requirements, evaluates deterministic multi-factor AI Confluence (Trend + RSI + RVOL + ATR), simulates unbiased next-open (Open[i+1]) backtests, and ships a 6-tool Native MCP server." data-ru="Определяет все 61 свечной паттерн TA-Lib для акций, крипты, сырья и 56 форекс-пар без сборки C-расширений, оценивает многофакторный скор конфлюенса (EMA/RSI/RVOL/ATR), проводит бэктесты без заглядывания вперёд (Open[i+1]) и включает 6-инструментальный MCP-сервер.">Detects all 61 TA-Lib candlestick patterns across Equities, Crypto, Commodities, and 56 Forex pairs with zero C-build requirements, evaluates deterministic multi-factor AI Confluence (Trend + RSI + RVOL + ATR), simulates unbiased next-open (Open[i+1]) backtests, and ships a 6-tool Native MCP server.</p>
+        <h2 data-en="yfinance-ta-patterns — Complete Documentation &amp; Quant Engine" data-ru="yfinance-ta-patterns — Полная документация и квантовый движок">yfinance-ta-patterns — Complete Documentation &amp; Quant Engine</h2>
+        <p data-en="Institutional candlestick &amp; quantitative analysis engine supporting all 61 TA-Lib candlestick patterns with zero C-build dependencies (powered by nanogemm>=0.4.2 instead of a direct numpy requirement), multi-factor AI Confluence Scoring (EMA 20/50/200 + Wilder RSI + RVOL + ATR), unbiased next-open Open[i+1] backtesting, 56 Forex pairs scanning, live Economic Calendar, yftp CLI, and a 6-tool Native MCP Server."
+           data-ru="Институциональная библиотека и квантовый сканер всех 61 свечных паттернов TA-Lib без обязательной сборки C-расширений и прямой зависимости от NumPy (движок переведён на nanogemm>=0.4.2), многофакторный ИИ-скоринг конфлюенса (EMA 20/50/200 + RSI + RVOL + ATR), честный бэктестер по цене следующего открытия Open[i+1], скан 56 форекс-пар, экономический календарь, CLI (yftp) и 6-инструментальный MCP-сервер.">
+          Institutional candlestick &amp; quantitative analysis engine supporting all 61 TA-Lib candlestick patterns with zero C-build dependencies (powered by <code>nanogemm&gt;=0.4.2</code> with built-in <code>ng.np</code>), deterministic AI Confluence Scoring (EMA 20/50/200 + Wilder RSI + RVOL + ATR), unbiased next-open (<code>Open[i+1]</code>) backtesting, 56 Forex pairs scanning, live Economic Calendar, <code>yftp</code> CLI, and a 6-tool Native MCP Server.
+        </p>
         <div class="cta-row">
-          <a href="https://github.com/eminsk/yfinance-ta-patterns" target="_blank" rel="noopener" class="btn-link primary">GitHub ↗</a><a href="https://pypi.org/project/yfinance-ta-patterns/" target="_blank" rel="noopener" class="btn-link">PyPI ↗</a><a href="https://anaconda.org/conda-forge/yfinance-ta-patterns" target="_blank" rel="noopener" class="btn-link">Conda-Forge ↗</a><a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener" class="btn-link">Debian PPA ↗</a><a href="https://colab.research.google.com/github/eminsk/yfinance-ta-patterns/blob/main/notebooks/yfinance_ta_patterns_quickstart.ipynb" target="_blank" rel="noopener" class="btn-link green">Google Colab ↗</a>
+          <a href="https://colab.research.google.com/github/eminsk/yfinance-ta-patterns/blob/main/notebooks/yfinance_ta_patterns_quickstart.ipynb" target="_blank" rel="noopener" class="btn-link primary">📓 Open Quickstart in Colab ↗</a>
+          <a href="https://github.com/eminsk/yfinance-ta-patterns" target="_blank" rel="noopener" class="btn-link">⭐ GitHub Repo ↗</a>
+          <a href="https://pypi.org/project/yfinance-ta-patterns/" target="_blank" rel="noopener" class="btn-link">🐍 PyPI v0.3.77 ↗</a>
+          <a href="https://anaconda.org/conda-forge/yfinance-ta-patterns" target="_blank" rel="noopener" class="btn-link">🧬 Conda-Forge ↗</a>
+          <a href="https://www.instagram.com/reels/Ddz3Qs5IwKH/" target="_blank" rel="noopener" class="btn-link blue">🎬 Video Feature ↗</a>
         </div>
-      </div>
+      </section>
 
+      <!-- 1. Overview -->
+      <section class="doc-section" id="overview">
+        <h3><span>🧭</span> <span data-en="1. Overview &amp; Zero-Direct-NumPy Architecture" data-ru="1. Обзор и архитектура без прямой зависимости NumPy">1. Overview &amp; Zero-Direct-NumPy Architecture</span></h3>
+        <p data-en="As of v0.3.76–v0.3.77, yfinance-ta-patterns removes both C TA-Lib compilation barriers and any direct numpy / duplicate shim boilerplate by delegating all array, vector, and SIMD linear algebra operations to nanogemm>=0.4.2 (from nanogemm import np), paired with current yfinance 1.8.0 on Python 3.10+."
+           data-ru="Начиная с версий v0.3.76–v0.3.77 библиотека полностью избавилась как от обязательной сборки C TA-Lib, так и от прямой зависимости numpy и дублирующих обёрток: вся векторная математика и SIMD-матричные операции работают через nanogemm>=0.4.2 (from nanogemm import np), в паре с актуальным yfinance 1.8.0 на Python 3.10+.">
+          As of <code>v0.3.76–v0.3.77</code>, <code>yfinance-ta-patterns</code> eliminates both C TA-Lib build hurdles and any direct <code>numpy</code> / duplicate internal shim dependency by running array &amp; SIMD math directly through <code>nanogemm&gt;=0.4.2</code> (<code>from nanogemm import np</code>), paired with current <code>yfinance 1.8.0</code> on Python 3.10+.
+        </p>
+
+        <div class="metric-row">
+          <div class="metric-card">
+            <div class="metric-val">61</div>
+            <div class="metric-lbl" data-en="Canonical TA-Lib Patterns" data-ru="Свечных паттернов TA-Lib">Canonical TA-Lib Patterns</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">56</div>
+            <div class="metric-lbl" data-en="Built-in Forex Pairs" data-ru="Встроенных Форекс-пар">Built-in Forex Pairs</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">6</div>
+            <div class="metric-lbl" data-en="Native MCP Tools" data-ru="Нативных MCP-инструментов">Native MCP Tools</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Open[i+1]</div>
+            <div class="metric-lbl" data-en="Zero-Lookahead Backtester" data-ru="Бэктест без заглядывания">Zero-Lookahead Backtester</div>
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-card">
+            <h5 data-en="61 Patterns — Zero C Compilation" data-ru="Все 61 паттерн без C-сборки">61 Patterns — Zero C Compilation</h5>
+            <p data-en="Canonical pattern recognizer matches C TA-Lib integer signals (+100 / 0 / -100 / +-200) via pure-Python &amp; NanoGEMM-powered math, auto-upgrading to native C talib whenever present."
+               data-ru="Распознаёт все 61 свечной паттерн (+100 / 0 / -100 / +-200) на уровне чистого Python + NanoGEMM без C-компиляции и прозрачно ускоряется через C TA-Lib, если он установлен.">Matches C TA-Lib signals across all 61 candlestick patterns via pure-Python / NanoGEMM fallback, or native C <code>talib</code> when present.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="Powered by NanoGEMM (v0.4.2)" data-ru="На базе NanoGEMM (v0.4.2)">Powered by NanoGEMM (v0.4.2)</h5>
+            <p data-en="Uses nanogemm.np seamlessly on CPython 3.8–3.15 (latest NumPy up to 2.5.5) and falls back to NanoGEMM's built-in NanoArray engine on PyPy 3.12 &amp; CPython 3.16 with SIMD batch scoring."
+               data-ru="Использует nanogemm.np на CPython 3.8–3.15 (актуальный NumPy до 2.5.5) и встроенный движок NanoArray на PyPy 3.12 и CPython 3.16 без внешних колёс NumPy.">Uses <code>nanogemm.np</code> uniformly on CPython, No-GIL, and PyPy 3.12 + SIMD <code>fast_score_batch</code>.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="AI Confluence Scorer" data-ru="Многофакторный ИИ-скоринг">AI Confluence Scorer</h5>
+            <p data-en="Deterministic confluence heuristic (0.0–1.0) combining EMA 20/50/200 regime alignment, zero-lookahead RVOL surge, Wilder RSI (14), and ATR (14) Entry / Stop-Loss / TP1 &amp; TP2 setups."
+               data-ru="Детерминированный скор конфлюенса (0.0–1.0): тренд EMA 20/50/200, относительный объём RVOL без утечки будущего, RSI (14) и ATR (14) для уровней Entry / SL / TP1 / TP2.">Deterministic confluence score combining EMA 20/50/200, RVOL, Wilder RSI, and ATR setups.</p>
+          </div>
+          <div class="mini-card">
+            <h5 data-en="Unbiased FX &amp; Equities Backtester" data-ru="Объективный бэктест FX и акций">Unbiased FX &amp; Equities Backtester</h5>
+            <p data-en="Executes strictly at Open[i+1], converts cross-currency FX PnL into USD account equity, deducts commissions/slippage, and filters overfitting with min_signals."
+               data-ru="Открывает сделки строго по Open[i+1], конвертирует кросс-курсы Форекс в валюту счёта (USD), учитывает комиссии/проскальзывание и отсекает случайные сигналы по min_signals.">Fills on <code>Open[i+1]</code> with cross-FX normalization, commissions, slippage &amp; Sharpe tracking.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Install -->
       <section class="doc-section" id="install">
-  <h3><span>📦</span> <span data-en="1. Installation &amp; Compatibility Matrix" data-ru="1. Установка и матрица совместимости">1. Installation &amp; Compatibility Matrix</span></h3>
-  <div class="install-box">
-  <div class="install-tabs">
-    <button class="install-tab active" onclick='switchTab(this, "uv add yfinance-ta-patterns")'>uv</button><button class="install-tab" onclick='switchTab(this, "pip install yfinance-ta-patterns")'>pip</button><button class="install-tab" onclick='switchTab(this, "conda install -c conda-forge yfinance-ta-patterns")'>conda</button><button class="install-tab" onclick='switchTab(this, "curl -sS https://eminsk.github.io/ppa/setup.sh | sudo bash && sudo apt install python3-yfinance-ta-patterns")'>apt</button>
-  </div>
-  <div class="install-cmd-wrap">
-    <code class="install-cmd">uv add yfinance-ta-patterns</code>
-    <button class="copy-btn" onclick="copyInstall(this)" title="Copy command">📋</button>
-  </div>
-</div><div class="table-wrap"><table><thead><tr><th>Runtime / OS</th><th>Versions</th><th>Status &amp; Mode</th></tr></thead><tbody><tr><td><strong>CPython</strong></td><td>3.8 – 3.16</td><td>CPython 3.8–3.15 zero-compile pure-NumPy/yfinance engine</td></tr><tr><td><strong>Free-Threaded No-GIL</strong></td><td>3.13t – 3.16t (PEP 703)</td><td>CPython 3.14t verified No-GIL (3.13t wheels-only with --no-build)</td></tr><tr><td><strong>PyPy JIT</strong></td><td>3.8 – 3.12</td><td>Pure-Python fallback for all 61 patterns when NumPy/pandas provided</td></tr><tr><td><strong>Operating Systems</strong></td><td>Windows / Linux / macOS</td><td>Linux x86_64, Windows, macOS (optional [gemm] & [talib] extras)</td></tr></tbody></table></div>
-</section><section class="doc-section" id="api">
-  <h3><span>📈</span> <span data-en="2. Data Loader, AI Confluence Scorer &amp; Analyst" data-ru="2. Загрузчик данных, скорер конфлюенса и аналитик">2. Data Loader, AI Confluence Scorer &amp; Analyst</span></h3>
-  <div class="code-wrap">
-  <div class="code-head">
-    <span>quant_scan.py</span>
-    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-  </div>
-  <pre><code>from yfinance_ta_patterns import (
+        <h3><span>📦</span> <span data-en="2. Installation &amp; Compatibility Matrix" data-ru="2. Установка и матрица совместимости">2. Installation &amp; Compatibility Matrix</span></h3>
+        <p data-en="Installs cleanly in seconds via uv, pip, Conda-Forge, Debian/Ubuntu APT PPA, or pipx. Requires Python >= 3.8 across CPython 3.8–3.16, Free-Threaded 3.13t–3.16t, and PyPy 3.8–3.12."
+           data-ru="Устанавливается за секунды через uv, pip, Conda-Forge, Debian/Ubuntu APT PPA или pipx. Поддерживает CPython 3.8–3.16, Free-Threaded No-GIL 3.13t–3.16t и PyPy 3.8–3.12.">
+          Installs cleanly in seconds via <code>uv</code>, <code>pip</code>, Conda-Forge, Debian/Ubuntu APT PPA, or <code>pipx</code>.
+        </p>
+
+        <div class="install-box">
+          <div class="install-tabs">
+            <button class="install-tab active" onclick="switchTab(this, 'uv add yfinance-ta-patterns')">uv</button>
+            <button class="install-tab" onclick="switchTab(this, 'pip install -U yfinance-ta-patterns')">pip</button>
+            <button class="install-tab" onclick="switchTab(this, 'uvx --from yfinance-ta-patterns yftp --all-patterns --symbol AAPL --timeframe 1h --ai')">uvx CLI</button>
+            <button class="install-tab" onclick="switchTab(this, 'conda install -c conda-forge yfinance-ta-patterns ta-lib')">conda + C TA-Lib</button>
+            <button class="install-tab" onclick="switchTab(this, 'curl -sS https://eminsk.github.io/ppa/setup.sh | sudo bash && sudo apt install python3-yfinance-ta-patterns')">Debian/Ubuntu APT</button>
+            <button class="install-tab" onclick="switchTab(this, 'uv add &quot;yfinance-ta-patterns[talib]&quot;')">[talib] extra</button>
+          </div>
+          <div class="install-cmd-wrap">
+            <code class="install-cmd">uv add yfinance-ta-patterns</code>
+            <button class="copy-btn" onclick="copyInstall(this)">📋</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Runtime" data-ru="Среда Python">Runtime</th>
+                <th data-en="Versions" data-ru="Версии">Versions</th>
+                <th data-en="Dependencies &amp; Verification" data-ru="Зависимости и статус CI">Dependencies &amp; Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CPython (Standard GIL)</strong></td>
+                <td><code>3.8 – 3.15</code></td>
+                <td data-en="Zero C compile required; resolves nanogemm>=0.4.2, pandas>=2.0, yfinance 1.8.0 (Py>=3.10) or yfinance 1.2.0 (Py 3.8–3.9)."
+                    data-ru="Нулевая C-сборка; подключает nanogemm>=0.4.2, pandas>=2.0, yfinance 1.8.0 (Python >=3.10) или 1.2.0 (Python 3.8–3.9).">Zero C compile; <code>nanogemm&gt;=0.4.2</code> + <code>yfinance 1.8.0</code> (Py &ge;3.10)</td>
+              </tr>
+              <tr>
+                <td><strong>CPython 3.14t / 3.15t</strong></td>
+                <td><code>Free-Threaded No-GIL</code></td>
+                <td data-en="Full test suite runs with GIL disabled. Core library, nanogemm, NumPy &amp; pandas keep GIL off (start with PYTHON_GIL=0 if using yfinance/lxml)."
+                    data-ru="Полный прогон тестов с отключённым GIL (PEP 703). Ядро, nanogemm, NumPy и pandas не включают GIL (для yfinance/lxml можно задать PYTHON_GIL=0).">Full suite verified No-GIL; core keeps GIL disabled</td>
+              </tr>
+              <tr>
+                <td><strong>CPython 3.13t</strong></td>
+                <td><code>Free-Threaded No-GIL</code></td>
+                <td data-en="Works via wheels-only install (--no-build) resolving pre-curl-cffi yfinance wheels while cffi lacks 3.13t support."
+                    data-ru="Работает в режиме колёс (--no-build) с совместимыми релизами yfinance, т.к. cffi пока не поддерживает сборку под 3.13t.">Verified via wheels-only (<code>--no-build</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>PyPy JIT &amp; CPython 3.16</strong></td>
+                <td><code>PyPy 3.8–3.12 • 3.16 / 3.16t</code></td>
+                <td data-en="Pure-Python 61-pattern engine + nanogemm._compat_np NanoArray works cleanly even with zero external NumPy installed."
+                    data-ru="Все 61 свечной паттерн и матричный скоринг nanogemm._compat_np работают без единой внешней C-зависимости даже на чистом PyPy 3.12 и CPython 3.16.">Zero-external-NumPy compat subset + 61 patterns verified</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. 61 Patterns -->
+      <section class="doc-section" id="patterns">
+        <h3><span>🕯️</span> <span data-en="3. All 61 TA-Lib Patterns &amp; Fallback Engine" data-ru="3. Все 61 свечной паттерн и Pure-Python движок">3. All 61 TA-Lib Patterns &amp; Fallback Engine</span></h3>
+        <p data-en="Every classic single-candle, dual-candle, and multi-candle pattern in TA-Lib is available via TALibWrapper and PatternAnalyzer — producing bullish (+100/+200), neutral (0), and bearish (-100/-200) arrays regardless of whether native C talib is present:"
+           data-ru="Все 61 канонический паттерн TA-Lib доступны через TALibWrapper и PatternAnalyzer, выдавая массивы сигналов (+100/+200 — бычий, 0 — нет сигнала, -100/-200 — медвежий) вне зависимости от того, установлен ли бинарный C TA-Lib:">
+          All 61 TA-Lib candlestick functions (<code>CDLHAMMER</code>, <code>CDLENGULFING</code>, <code>CDLMORNINGSTAR</code>, <code>CDLEVENINGSTAR</code>, <code>CDLSHOOTINGSTAR</code>, <code>CDLDOJI</code>, <code>CDL3WHITESOLDIERS</code>, <code>CDLHARAMI</code>, <code>CDLHIKKAKE</code>, etc.) run out-of-the-box:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>patterns_and_status.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>from yfinance_ta_patterns import (
+    ALL_CDL_PATTERNS,
+    PatternAnalyzer,
+    get_all_patterns,
+    get_talib_status,
+    is_freethreaded,
+    is_gil_enabled,
+)
+import pandas as pd
+
+print("Supported patterns:", len(get_all_patterns()))  # 61
+print("Runtime diagnostics:", get_talib_status())
+print("No-GIL build:", is_freethreaded(), "| GIL active:", is_gil_enabled())
+
+# Analyze local or downloaded OHLCV DataFrame
+analyzer = PatternAnalyzer(ohlcv_df)
+signals_df = analyzer.analyze_all()  # Returns integer signal columns for all 61 patterns
+latest_hits = signals_df.iloc[-1][signals_df.iloc[-1] != 0]
+print("Active patterns on latest bar:\n", latest_hits)</code></pre>
+        </div>
+      </section>
+
+      <!-- 4. AI Confluence Scorer -->
+      <section class="doc-section" id="ai-scorer">
+        <h3><span>🧠</span> <span data-en="4. AI Confluence Scorer &amp; NanoGEMM SIMD Engine" data-ru="4. ИИ-скор конфлюенса и SIMD-движок NanoGEMM">4. AI Confluence Scorer &amp; NanoGEMM SIMD Engine</span></h3>
+        <p data-en="Raw candlestick patterns often fire against strong trends or low liquidity. AIPatternScorer computes a calibrated multi-factor confluence score (0.0 to 1.0) paired with actionable ATR-based trade levels and SIMD batch scoring via nanogemm:"
+           data-ru="Голые свечные модели часто срабатывают против тренда или на низкой ликвидности. AIPatternScorer рассчитывает воспроизводимый многофакторный индекс конфлюенса (от 0.0 до 1.0), формирует торговые уровни по ATR и ускоряет пакетный скоринг через NanoGEMM:">
+          <code>AIPatternScorer</code> computes deterministic multi-factor confluence scores (<code>SignalGrade</code>: Strong Buy / Buy / Neutral / Sell / Strong Sell) plus structured <code>TradeSetup</code> levels:
+        </p>
+        <ul>
+          <li><strong data-en="Multi-EMA Trend Alignment (20 / 50 / 200 EMA): " data-ru="Согласованность тренда (EMA 20 / 50 / 200): ">Multi-EMA Trend Alignment (20 / 50 / 200 EMA): </strong><span data-en="Requires >= 200 historical bars for unbiased warm-up; distinguishes counter-trend reversals vs trend continuation." data-ru="Учитывает прогрев EMA200 (>= 200 свечей) и разделяет контртрендовые развороты от паттернов продолжения тренда.">Distinguishes trend continuation vs counter-trend setups with &ge;200-bar warm-up.</span></li>
+          <li><strong data-en="Zero-Lookahead Relative Volume (RVOL) &amp; Wilder RSI (14): " data-ru="Относительный объём RVOL и Wilder RSI (14): ">Zero-Lookahead RVOL &amp; Wilder RSI (14): </strong><span data-en="Confirms breakout/reversal conviction with shifted rolling volume averages and canonical Wilder exhaustion zones." data-ru="Подтверждает импульс по сдвинутому среднему объёму без заглядывания в будущее и зонам перекупленности/перепроданности по Уайлдеру.">Uses shifted rolling RVOL baselines and canonical Wilder RSI smoothing.</span></li>
+          <li><strong data-en="ATR (14) TradeSetups &amp; NanoGEMM Helpers: " data-ru="Уровни ATR (14) и SIMD-функции NanoGEMM: ">ATR (14) <code>TradeSetup</code> &amp; NanoGEMM Helpers: </strong><span data-en="Generates entry price, stop_loss, take_profit_1 (1.5R), and take_profit_2 (3.0R), alongside fast_matmul, fast_score_batch, and cosine_similarity_matrix." data-ru="Автоматически считает Entry, Stop-Loss и Take-Profit (1.5R / 3.0R), а также экспортирует SIMD-утилиты fast_matmul, fast_score_batch и cosine_similarity_matrix.">Generates <code>entry_price</code>, <code>stop_loss</code>, <code>take_profit_1</code>, <code>take_profit_2</code>, plus SIMD <code>fast_score_batch</code>.</span></li>
+        </ul>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>ai_confluence_scoring.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>from nanogemm import np
+from yfinance_ta_patterns import (
     MarketDataLoader,
     AIPatternScorer,
-    AIMarketAnalyst,
-    PatternRankingTester,
+    fast_score_batch,
+    cosine_similarity_matrix,
+    get_gemm_backend,
 )
 
-# Fetch OHLCV with &gt;=200 bars for full EMA200 warm-up
-df = MarketDataLoader(symbol=&quot;AAPL&quot;, period=&quot;2y&quot;, interval=&quot;1d&quot;).get_data()
+# 1. Load 2 years of daily data (>= 200 bars for full EMA200 warm-up)
+df = MarketDataLoader(symbol="NVDA", period="2y", interval="1d").get_data()
 
-# Multi-factor AI Confluence Scoring (Trend + RSI + RVOL + ATR setups)
+# 2. Score all active patterns on the latest bar
 scorer = AIPatternScorer(df)
-for sig in scorer.score_all_active(min_confidence=0.60):
-    print(sig.pattern_name, round(sig.confidence * 100, 1), sig.grade.value, sig.action)
-    if sig.setup:
-        print(&quot;  Entry:&quot;, sig.setup.entry_price, &quot;SL:&quot;, sig.setup.stop_loss, &quot;TP1:&quot;, sig.setup.take_profit_1)
+print("Matrix Engine:", get_gemm_backend())
 
-# LLM-ready market brief &amp; prompt synthesis
-analyst = AIMarketAnalyst(df, symbol=&quot;AAPL&quot;)
-brief = analyst.generate_brief(analyst.analyze(min_confidence=0.65))</code></pre>
-</div>
-</section><section class="doc-section" id="cli-mcp">
-  <h3><span>🔌</span> <span data-en="3. CLI (yftp) &amp; Native MCP Tools (yfinance-ta-mcp)" data-ru="3. CLI (yftp) и MCP-инструменты (yfinance-ta-mcp)">3. CLI (yftp) &amp; Native MCP Tools (yfinance-ta-mcp)</span></h3>
-  <div class="table-wrap"><table><thead><tr><th>MCP Tool</th><th>Key Parameters</th><th>Purpose</th></tr></thead><tbody><tr><td><code>ta_scan_symbol</code></td><td><code>symbol, timeframe, period, min_confidence, include_news</code></td><td>Full asset scan with AI Confluence score, Entry/SL/TP setups & news</td></tr><tr><td><code>ta_scan_watchlist</code></td><td><code>symbols (<=25), timeframe, min_confidence, compact</code></td><td>Rank candlestick setups across multi-asset portfolios</td></tr><tr><td><code>ta_backtest_patterns</code></td><td><code>symbol, timeframe, holding_period, commission_pct</code></td><td>Unbiased Open[i+1] backtest reporting Win Rate, Profit Factor, Sharpe, MaxDD</td></tr><tr><td><code>ta_get_economic_calendar</code></td><td><code>currency, importance, start_date, end_date</code></td><td>Macroeconomic calendar events mapped to EUR, USD, GBP, JPY</td></tr><tr><td><code>ta_get_news</code></td><td><code>symbol, max_items</code></td><td>Real-time financial headlines & timestamps</td></tr><tr><td><code>ta_list_patterns</code></td><td>*(none)*</td><td>Return all 61 supported patterns and backend status</td></tr></tbody></table></div><div class="code-wrap">
-  <div class="code-head">
-    <span>yftp CLI examples</span>
-    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-  </div>
-  <pre><code>yftp --all-patterns --symbol EURUSD,GBPUSD --timeframe 1h --ai --min-confidence 0.65
-yftp --backtest --symbol EURJPY --timeframe 1h --execution next_open --min-signals 10
-yftp --calendar --symbol EURUSD
-yfinance-ta-mcp</code></pre>
-</div>
-</section>
+for sig in scorer.score_all_active(min_confidence=0.60):
+    print(f"{sig.pattern_name} | {sig.confidence:.1%} | {sig.grade.value} | {sig.action}")
+    if sig.setup:
+        print(f"  Entry={sig.setup.entry_price:.2f} SL={sig.setup.stop_loss:.2f} "
+              f"TP1={sig.setup.take_profit_1:.2f} TP2={sig.setup.take_profit_2:.2f}")
+
+# 3. Direct NanoGEMM batch neural confluence scoring &amp; similarity check
+features = np.ones((8, 4), dtype=np.float32)
+weights = np.array([0.3, 0.3, 0.2, 0.2], dtype=np.float32)
+scores = fast_score_batch(features, weights, bias=0.1, activation="sigmoid")
+sim = cosine_similarity_matrix(features, features[:2])</code></pre>
+        </div>
+      </section>
+
+      <!-- 5. Quantitative Backtester -->
+      <section class="doc-section" id="backtester">
+        <h3><span>📉</span> <span data-en="5. Quantitative Next-Open Backtester (PatternRankingTester)" data-ru="5. Квантовый бэктестер по цене Open[i+1]">5. Quantitative Next-Open Backtester (<code>PatternRankingTester</code>)</span></h3>
+        <p data-en="Unlike naive testers that fill orders at the close of the signal candle (Close[i]) before the candle has finished forming, PatternRankingTester defaults to unbiased execution='next_open' (Open[i+1]), models fees/slippage, normalizes multi-pair FX profits into USD, and prevents cherry-picking via min_signals:"
+           data-ru="В отличие от наивных скриптов, входящих в сделку по Close[i] ещё до закрытия сигнальной свечи, PatternRankingTester по умолчанию использует честное исполнение execution='next_open' (Open[i+1]), учитывает комиссию и проскальзывание, пересчитывает кросс-курсы Форекс в USD и отсекает случайный шум по min_signals:">
+          <code>PatternRankingTester</code> eliminates lookahead bias by entering strictly at <code>Open[i+1]</code> with configurable <code>holding_period</code>, <code>commission</code>, <code>slippage</code>, and <code>min_signals</code>:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>unbiased_backtest.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>from yfinance_ta_patterns import MarketDataLoader, PatternRankingTester
+
+df = MarketDataLoader(symbol="EURJPY", period="2y", interval="1h").get_data()
+
+tester = PatternRankingTester(
+    df,
+    symbol="EURJPY",
+    execution="next_open",   # Zero lookahead: fill on bar Open[i+1]
+    holding_period=5,        # Close trade cleanly after 5 bars
+    commission=0.05,         # $0.05 per round-trip trade
+    slippage=0.0,
+)
+
+ranked = tester.rank_patterns(min_signals=10)
+for res in ranked[:5]:
+    print(f"{res.pattern_name:18s} | Signals={res.total_signals:3d} | "
+          f"WinRate={res.win_rate:5.1f}% | PF={res.profit_factor:5.2f} | "
+          f"Sharpe={res.sharpe_ratio:5.2f} | MaxDD={res.max_drawdown_pct:5.2f}%")</code></pre>
+        </div>
+
+        <h4 data-en="Sample Multi-Pair Backtest Output (2y 1h Candles, Open[i+1])" data-ru="Пример отчёта мульти-парного бэктеста (2 года H1, Open[i+1])">Sample Multi-Pair Backtest Output (2y 1h Candles, <code>Open[i+1]</code>)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pair</th><th>Pattern</th><th>Signals</th><th>Win Rate</th><th>Profit Factor</th><th>Sharpe</th><th>MaxDD %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>EURJPY</code></td><td><code>INVERTEDHAMMER</code></td><td>82</td><td><strong>63.0%</strong></td><td>2.55</td><td>0.38</td><td>0.07%</td></tr>
+              <tr><td><code>EURJPY</code></td><td><code>MORNINGSTAR</code></td><td>46</td><td><strong>63.0%</strong></td><td>2.66</td><td>0.34</td><td>0.03%</td></tr>
+              <tr><td><code>EURUSD</code></td><td><code>STALLEDPATTERN</code></td><td>26</td><td><strong>65.4%</strong></td><td>3.09</td><td>0.29</td><td>0.05%</td></tr>
+              <tr><td><code>EURUSD</code></td><td><code>ONNECK</code></td><td>11</td><td><strong>63.6%</strong></td><td>4.44</td><td>0.17</td><td>0.02%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Multi-Asset, 56 Forex Pairs, Calendar & LLM -->
+      <section class="doc-section" id="data-macro">
+        <h3><span>🌍</span> <span data-en="6. Multi-Asset Loader, 56 Forex Pairs, Calendar &amp; LLM Briefs" data-ru="6. 56 Форекс-пар, календарь событий и LLM-брифы">6. Multi-Asset Loader, 56 Forex Pairs, Calendar &amp; LLM Briefs</span></h3>
+        <p data-en="Download normalized OHLCV across Stocks (AAPL), Crypto (BTC-USD), Commodities (GC=F), Indices (^GSPC), and all 56 built-in Forex pairs (FOREX_56_PAIRS), merge live macro releases via EconomicCalendar, and generate structured markdown/prompt payloads via AIMarketAnalyst."
+           data-ru="Универсальная загрузка OHLCV по акциям, крипте, сырьевым фьючерсам, индексам и всем 56 встроенным валютным парам Форекс (FOREX_56_PAIRS), наложение макроэкономического календаря (EconomicCalendar) и генерация промптов для рассуждающих LLM через AIMarketAnalyst.">
+          Download normalized OHLCV across Equities, Crypto, Commodities, Indices, and all 56 built-in Forex crosses (<code>FOREX_56_PAIRS</code>), fetch macro releases via <code>EconomicCalendar</code>, and synthesize reasoning-ready briefs via <code>AIMarketAnalyst</code>.
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>forex_calendar_and_analyst.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>from yfinance_ta_patterns import (
+    FOREX_56_PAIRS,
+    MarketDataLoader,
+    EconomicCalendar,
+    AIMarketAnalyst,
+    resolve_symbol_currencies,
+)
+
+print("Built-in Forex pairs:", len(FOREX_56_PAIRS))  # 56 pairs
+print("Currencies for EURJPY:", resolve_symbol_currencies("EURJPY"))  # ['EUR', 'JPY']
+
+# Fetch 4h resampled candles (UTC-anchored) &amp; check upcoming high-impact events
+df_4h = MarketDataLoader(symbol="EURUSD", period="60d", interval="4h").get_data()
+cal = EconomicCalendar()
+events = cal.get_events(currencies=["EUR", "USD"], min_importance="high")
+
+# Build LLM executive brief + engineered prompt (Claude / o3 / DeepSeek / Gemini)
+analyst = AIMarketAnalyst(df_4h, symbol="EURUSD")
+analyses = analyst.analyze(min_confidence=0.60)
+brief = analyst.generate_brief(analyses)
+llm_prompt = analyst.generate_llm_prompt(analyses)</code></pre>
+        </div>
+      </section>
+
+      <!-- 7. CLI Reference -->
+      <section class="doc-section" id="cli">
+        <h3><span>💻</span> <span data-en="7. CLI Reference (yftp)" data-ru="7. Полный справочник CLI (yftp)">7. CLI Reference (<code>yftp</code>)</span></h3>
+        <p data-en="When --symbol is omitted or set to ALL / FOREX (or --all-pairs), yftp scans all 56 major Forex currency pairs concurrently:"
+           data-ru="Если не указывать --symbol (или передать --all-pairs / ALL / FOREX), утилита yftp автоматически сканирует все 56 основных форекс-пар параллельно:">
+          Omitting <code>--symbol</code> (or passing <code>--all-pairs</code>) scans all 56 Forex pairs concurrently:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>yftp_cli_examples.sh</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># 1. Scan all 56 Forex pairs with AI Confluence >= 0.65 on 1h timeframe
+yftp --all-pairs --timeframe 1h --ai --min-confidence 0.65
+
+# 2. Scan specific multi-asset watchlist + executive AI brief &amp; LLM prompt
+yftp --symbol AAPL,NVDA,BTC-USD,EURUSD --timeframe 4h --ai --ai-analyst --prompt
+
+# 3. Unbiased next-open backtest with commissions &amp; minimum sample guard
+yftp --backtest --symbol EURJPY --timeframe 1h --period 2y \
+     --execution next_open --min-signals 10 --commission 0.05
+
+# 4. Live macro economic calendar, financial headlines &amp; JSON output
+yftp --calendar --news --symbol EURUSD --format json
+
+# 5. Inspect TA-Lib / NanoGEMM / No-GIL runtime diagnostics or start MCP server
+yftp --check-talib
+yftp --mcp</code></pre>
+        </div>
+      </section>
+
+      <!-- 8. MCP Server -->
+      <section class="doc-section" id="mcp">
+        <h3><span>🔌</span> <span data-en="8. 6-Tool Native MCP Server (yfinance-ta-mcp)" data-ru="8. Нативный MCP-сервер (6 инструментов)">8. 6-Tool Native MCP Server (<code>yfinance-ta-mcp</code>)</span></h3>
+        <p data-en="Works over JSON-RPC 2.0 stdio with Google Antigravity, Claude Desktop, Claude Code, Cursor, and Windsurf. Note: omitting symbols in ta_scan_watchlist automatically scans all 56 Forex pairs or accepts presets ('euro_pairs', 'all_forex', 'majors', 'crypto'):"
+           data-ru="Работает по стандарту JSON-RPC 2.0 stdio в Google Antigravity, Claude Desktop, Claude Code, Cursor и Windsurf. При пропуске параметра symbols в ta_scan_watchlist автоматически сканируются все 56 форекс-пар (или готовые пресеты euro_pairs, all_forex, majors, crypto):">
+          Listed in the <a href="https://glama.ai/mcp/servers/eminsk/yfinance-ta-patterns" target="_blank" rel="noopener">Glama MCP Registry</a> with 6 production tools:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="MCP Tool" data-ru="Инструмент">MCP Tool</th>
+                <th data-en="Key Parameters" data-ru="Ключевые параметры">Key Parameters</th>
+                <th data-en="Capabilities" data-ru="Возможности">Capabilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ta_scan_symbol</code></td><td><code>symbol, timeframe, period, min_confidence, include_news</code></td><td data-en="Single-asset scan with AI Confluence Score (Trend + RSI + RVOL + ATR), TradeSetup (Entry/SL/TP1/TP2), event risk warnings &amp; news." data-ru="Глубокий скан актива с ИИ-конфлюенсом, расчётом Entry/SL/TP1/TP2, проверкой риск-событий и свежими новостями.">Deep scan + AI Confluence + setups + news</td></tr>
+              <tr><td><code>ta_scan_watchlist</code></td><td><code>symbols (preset or up to 60), timeframe, min_confidence, compact</code></td><td data-en="12-worker concurrent portfolio scan; defaults to all 56 Forex pairs when omitted or accepts 'euro_pairs', 'all_forex', 'majors', 'crypto'." data-ru="Параллельный 12-поточный сканер портфеля; по умолчанию — все 56 форекс-пар (или пресеты euro_pairs / all_forex / majors / crypto).">Concurrent watchlist / 56 Forex pairs scan</td></tr>
+              <tr><td><code>ta_backtest_patterns</code></td><td><code>symbol, timeframe, holding_period, commission_pct</code></td><td data-en="Zero-lookahead Open[i+1] backtest reporting Win Rate, Profit Factor, Sharpe Ratio, Max Drawdown &amp; ranked patterns." data-ru="Объективный бэктест по Open[i+1] с отчётом Win Rate, Profit Factor, Sharpe, MaxDD и рейтингом паттернов.">Unbiased <code>Open[i+1]</code> pattern backtest</td></tr>
+              <tr><td><code>ta_get_economic_calendar</code></td><td><code>currency, importance, start_date, end_date</code></td><td data-en="High/medium/low macro events mapped to currencies (EUR, USD, GBP, JPY, etc.) with forecast and previous values." data-ru="Макроэкономический календарь по валютам с прогнозом, прошлым значением и важностью.">Live macroeconomic calendar events</td></tr>
+              <tr><td><code>ta_get_news</code></td><td><code>symbol, max_items</code></td><td data-en="Real-time financial headlines, publishers &amp; UTC timestamps via Yahoo Finance." data-ru="Свежие финансовые заголовки новостей и время публикации.">Real-time financial headlines</td></tr>
+              <tr><td><code>ta_list_patterns</code></td><td><em>*(none)*</em></td><td data-en="Returns all 61 candlestick patterns plus C TA-Lib / NanoGEMM SIMD / No-GIL runtime status." data-ru="Список всех 61 свечных паттернов и статус активного бэкенда.">All 61 patterns &amp; runtime backend info</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>mcp_config.json &amp; Claude Code Setup</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># Recommended (~0.4s startup): install globally once, then register
+uv tool install yfinance-ta-patterns
+claude mcp add yfinance-ta -- yfinance-ta-mcp
+
+# Or configure .cursor/mcp.json / claude_desktop_config.json via uvx:
+{
+  "mcpServers": {
+    "yfinance-ta": {
+      "command": "uvx",
+      "args": ["--from", "yfinance-ta-patterns>=0.3.77", "yfinance-ta-mcp"]
+    }
+  }
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- 9. Troubleshooting -->
+      <section class="doc-section" id="troubleshooting">
+        <h3><span>🔧</span> <span data-en="9. Troubleshooting, No-GIL &amp; Edge Cases" data-ru="9. Частые вопросы и режим No-GIL">9. Troubleshooting, No-GIL &amp; Edge Cases</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Symptom / Scenario" data-ru="Симптом / Сценарий">Symptom / Scenario</th>
+                <th data-en="Root Cause" data-ru="Причина">Root Cause</th>
+                <th data-en="Recommended Solution" data-ru="Решение">Recommended Solution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-en="C TA-Lib compile errors on pip install" data-ru="Ошибка компиляции C TA-Lib при установке">Missing TA-Lib C headers</td>
+                <td data-en="Only occurs if installing [talib] extra without system libta-lib." data-ru="Возникает только при явной установке [talib] без системной libta-lib."><code>[talib]</code> is 100% optional</td>
+                <td data-en="Install plain 'yfinance-ta-patterns' (pure-Python + nanogemm engine handles all 61 patterns) or use 'conda install -c conda-forge ta-lib'." data-ru="Устанавливайте базовый пакет 'yfinance-ta-patterns' (все 61 паттерн работают из коробки) либо 'conda install -c conda-forge ta-lib'.">Use plain install or Conda <code>ta-lib</code></td>
+              </tr>
+              <tr>
+                <td data-en="Python 3.14t No-GIL re-enabled after yfinance import" data-ru="GIL включился обратно в Python 3.14t после импорта yfinance"><code>lxml</code> C-extension re-enables GIL</td>
+                <td data-en="Core yfinance-ta-patterns &amp; nanogemm are 100% No-GIL safe, but lazy import of yfinance loads lxml." data-ru="Само ядро и nanogemm не включают GIL, но ленивый импорт yfinance тянет lxml.">Lazy <code>yfinance</code> dependency</td>
+                <td data-en="Launch with 'python -X gil=0' or env 'PYTHON_GIL=0', or feed local OHLCV DataFrames directly without calling MarketDataLoader." data-ru="Запускайте 'python -X gil=0' (или PYTHON_GIL=0), либо передавайте готовые DataFrame напрямую без вызова загрузки.">Run <code>python -X gil=0</code> or pass OHLCV DataFrames</td>
+              </tr>
+              <tr>
+                <td data-en="Python 3.13t install fails on curl-cffi" data-ru="Ошибка сборки cffi/curl-cffi на Python 3.13t">Upstream <code>cffi</code> lacks 3.13t support</td>
+                <td data-en="Standard source resolution tries to build cffi for 3.13t." data-ru="Обычная установка пытается собрать cffi с нуля на 3.13t.">Missing 3.13t <code>cffi</code> wheel</td>
+                <td data-en="Resolve wheels-only ('uv ... --no-build') or upgrade interpreter to Python 3.14t where native wheels exist." data-ru="Используйте '--no-build' или перейдите на Python 3.14t, где все бинарные колёса уже готовы.">Use <code>--no-build</code> or Python <code>3.14t</code></td>
+              </tr>
+              <tr>
+                <td data-en="PyPy 3.12 without pandas / yfinance / numpy" data-ru="PyPy 3.12 без внешних pandas / yfinance / numpy">PyPI lacks PyPy pandas wheels</td>
+                <td data-en="yfinance &amp; pandas are skipped via markers on PyPy if not prebuilt locally." data-ru="По маркерам среды тяжёлые библиотеки не требуют компиляции на PyPy.">Marker skips non-PyPy deps</td>
+                <td data-en="All 61 candlestick patterns &amp; nanogemm._compat_np SIMD matrix scoring still run natively in pure-Python fallback mode." data-ru="Все 61 свечной паттерн и матричный скоринг nanogemm._compat_np всё равно работают автономно из коробки.">Pure-Python + <code>nanogemm.np</code> runs natively</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </article>
   </div>
 
@@ -362,15 +765,17 @@ yfinance-ta-mcp</code></pre>
     <div class="container">
       <div class="footer-links">
         <a href="index.html"><span data-en="Home Portal" data-ru="Главная страница">Home Portal</span></a>
+        <a href="nanogemm.html">NanoGEMM</a>
         <a href="avito-sdk.html">Avito SDK Pro</a>
         <a href="wb-sdk-pro.html">WB SDK Pro</a>
         <a href="ozon-sdk-pro.html">Ozon SDK Pro</a>
         <a href="https://github.com/eminsk/yfinance-ta-patterns" target="_blank" rel="noopener">GitHub</a>
-        <a href='https://pypi.org/project/yfinance-ta-patterns/' target='_blank' rel='noopener'>PyPI</a>
+        <a href="https://pypi.org/project/yfinance-ta-patterns/" target="_blank" rel="noopener">PyPI</a>
         <a href="https://eminsk.github.io/ppa/">Debian PPA</a>
-        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">@avito_sdk_pro</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
       </div>
-      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • yfinance-ta-patterns v0.3.75 Documentation</p>
+      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • yfinance-ta-patterns v0.3.77 Documentation</p>
     </div>
   </footer>
 
@@ -378,49 +783,66 @@ yfinance-ta-mcp</code></pre>
 
   <script>
     let currentLang = 'en';
+
     function applyLanguage(lang) {
       currentLang = lang === 'ru' ? 'ru' : 'en';
       document.getElementById('langFlag').textContent = currentLang === 'en' ? '🇷🇺' : '🇬🇧';
       document.getElementById('langText').textContent = currentLang === 'en' ? 'RU' : 'EN';
       document.documentElement.lang = currentLang;
       try { localStorage.setItem('eminsk_lang', currentLang); } catch (e) {}
+
       document.querySelectorAll('[data-en]').forEach(el => {
         el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.getAttribute('data-en');
       });
     }
-    function toggleLanguage() { applyLanguage(currentLang === 'en' ? 'ru' : 'en'); }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'en' ? 'ru' : 'en');
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
+      t.textContent = msg;
+      t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2200);
     }
+
     function switchTab(btn, cmd) {
       const box = btn.closest('.install-box');
       box.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
       box.querySelector('.install-cmd').textContent = cmd;
     }
+
     function copyInstall(btn) {
       const cmd = btn.closest('.install-box').querySelector('.install-cmd').textContent.trim();
       navigator.clipboard.writeText(cmd).then(() => {
         showToast(currentLang === 'ru' ? 'Скопировано!' : 'Copied!');
-        btn.textContent = '✓'; setTimeout(() => { btn.textContent = '📋'; }, 1800);
+        btn.textContent = '✓';
+        setTimeout(() => { btn.textContent = '📋'; }, 1800);
       });
     }
+
     function copyCode(btn) {
       const code = btn.closest('.code-wrap').querySelector('pre code').textContent.trim();
       navigator.clipboard.writeText(code).then(() => {
         showToast(currentLang === 'ru' ? 'Код скопирован!' : 'Code copied!');
-        const prev = btn.textContent; btn.textContent = '✓';
+        const prev = btn.textContent;
+        btn.textContent = '✓';
         setTimeout(() => { btn.textContent = prev; }, 1800);
       });
     }
+
     try {
       const urlLang = new URLSearchParams(window.location.search).get('lang');
       const savedLang = localStorage.getItem('eminsk_lang');
-      if (urlLang === 'ru' || (!urlLang && savedLang === 'ru')) applyLanguage('ru');
-      else if (urlLang === 'en') applyLanguage('en');
+      if (urlLang === 'ru' || (!urlLang && savedLang === 'ru')) {
+        applyLanguage('ru');
+      } else if (urlLang === 'en') {
+        applyLanguage('en');
+      }
     } catch (e) {}
+
     const tocLinks = document.querySelectorAll('.toc-list a');
     const sections = document.querySelectorAll('section.doc-section');
     const obs = new IntersectionObserver(entries => {

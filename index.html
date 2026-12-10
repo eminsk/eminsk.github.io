@@ -1552,22 +1552,22 @@ top_matches = index.search(query_vector, top_k=5)</code></pre>
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-compiler">Compilers & Systems</span>
-            <span class="card-version">v0.3.13 • 9.8k+ Conda • MCP</span>
+            <span class="card-version">v0.4.2 • 9.8k+ Conda • MCP</span>
             <span class="repo-star-badge" data-repo="nanogemm">⭐ <span class="star-num">3</span></span>
           </div>
           <h3 class="card-title"><a href="nanogemm.html">nanogemm</a></h3>
           <div class="card-subtitle">Bare-Metal SIMD Matrix Multiplication in ~100KB</div>
-          <p class="card-desc" data-en="Minimalist, bare-metal AVX2+FMA & ARM NEON GEMM engine in ~100KB for Python. Outperforms NumPy by up to 2.8x on CPU for edge neural network inference. Native MCP Server."
-             data-ru="Минималистичный bare-metal GEMM-движок на AVX2+FMA и ARM NEON в ~100КБ для Python. Опережает NumPy до 2.8x на CPU для локального инференса нейросетей. Встроенный MCP.">
-            Minimalist, bare-metal AVX2+FMA & ARM NEON GEMM engine in ~100KB for Python. Outperforms NumPy by up to 2.8x on CPU for edge neural network inference. Native MCP Server.
+          <p class="card-desc" data-en="Minimalist AVX2+FMA, ARM NEON &amp; FASM GEMM engine (~100KB) with adaptive NumPy hybrid routing and built-in latest NumPy / ng.np engine (Python 3.8–3.16, No-GIL, PyPy). Up to 7.26x faster FP32 &amp; 11.4x INT8."
+             data-ru="Минималистичный GEMM-движок на AVX2+FMA, ARM NEON и FASM (~100КБ) с адаптивным гибридным роутером в NumPy и встроенным ng.np (Python 3.8–3.16, No-GIL, PyPy). До 7.26x быстрее на FP32 и 11.4x на INT8.">
+            Minimalist AVX2+FMA, ARM NEON &amp; FASM GEMM engine (~100KB) with adaptive NumPy hybrid routing and built-in latest NumPy / ng.np engine (Python 3.8–3.16, No-GIL, PyPy). Up to 7.26x faster FP32 &amp; 11.4x INT8.
           </p>
           <ul class="feature-list">
-            <li data-en="9,800+ Conda downloads; featured in The Daily Diff (9/10 Depth Score)"
-                data-ru="9,800+ скачиваний на Conda; статья в The Daily Diff (оценка 9/10)">9,800+ Conda downloads; featured in The Daily Diff (9/10 Depth Score)</li>
-            <li data-en="Custom vectorized tile micro-kernels in pure C99 and assembly"
-                data-ru="Векторные микроядра тайлинга на чистом C99 и ассемблере">Custom vectorized tile micro-kernels in pure C99 and assembly</li>
-            <li data-en="Up to 2.8x faster than standard NumPy CPU matrix multiplication"
-                data-ru="До 2.8 раз быстрее стандартного NumPy matmul на CPU">Up to 2.8x faster than standard NumPy CPU matrix multiplication</li>
+            <li data-en="Adaptive Hybrid Router: NanoGEMM SIMD + OpenBLAS crossover (ng.calibrate)"
+                data-ru="Адаптивный гибридный роутер: NanoGEMM SIMD + порог OpenBLAS (ng.calibrate)">Adaptive Hybrid Router: NanoGEMM SIMD + OpenBLAS crossover (ng.calibrate)</li>
+            <li data-en="Built-in latest NumPy (up to 2.5.5) + zero-dep ng.np on PyPy 3.12 &amp; 3.16"
+                data-ru="Встроенный свежий NumPy (до 2.5.5) + автономный ng.np на PyPy 3.12 и 3.16">Built-in latest NumPy (up to 2.5.5) + zero-dep ng.np on PyPy 3.12 &amp; 3.16</li>
+            <li data-en="6x16 AVX2+FMA, 4x8 NEON, 4D BMM &amp; INT8 GEMM (zero slowdown guarantee)"
+                data-ru="Ядра 6x16 AVX2+FMA, 4x8 NEON, 4D BMM и INT8 GEMM (без замедлений)">6x16 AVX2+FMA, 4x8 NEON, 4D BMM &amp; INT8 GEMM (zero slowdown guarantee)</li>
             <li data-en="Native MCP Server (nanogemm-mcp)"
                 data-ru="Встроенный MCP сервер (nanogemm-mcp)">Native MCP Server (nanogemm-mcp)</li>
           </ul>
@@ -1586,13 +1586,13 @@ top_matches = index.search(query_vector, top_k=5)</code></pre>
 
           <details class="code-details">
             <summary data-i18n="show_code">Show Code Example</summary>
-            <pre><code>import nanogemm
-import numpy as np
+            <pre><code>import nanogemm as ng
+from nanogemm import np
 
-# Ultra-fast CPU GEMM for edge AI
-A = np.random.randn(256, 512).astype(np.float32)
-B = np.random.randn(512, 128).astype(np.float32)
-C = nanogemm.matmul(A, B)</code></pre>
+# Built-in NumPy / ng.np + Adaptive Hybrid SIMD GEMM
+A = np.random.randn(32, 64).astype(np.float32)
+B = np.random.randn(64, 128).astype(np.float32)
+C = ng.matmul(A, B)</code></pre>
           </details>
         </div>
 
@@ -1655,24 +1655,24 @@ C = nanogemm.matmul(A, B)</code></pre>
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-finance">Data & Finance</span>
-            <span class="card-version">v0.3.75 • 1.9k+ Conda • MCP</span>
+            <span class="card-version">v0.3.77 • 1.9k+ Conda • MCP</span>
             <span class="repo-star-badge" data-repo="yfinance-ta-patterns">⭐ <span class="star-num">1</span></span>
           </div>
           <h3 class="card-title"><a href="yfinance-ta-patterns.html">yfinance-ta-patterns</a></h3>
           <div class="card-subtitle">Institutional Candlestick Scanner & Backtester</div>
-          <p class="card-desc" data-en="Institutional candlestick pattern scanner (all 61 TA-Lib patterns with pure-Python fallback), unbiased next-open backtester, AI Confluence Scorer, and Native MCP Server. Supports No-GIL (3.13t-3.16t) & PyPy."
-             data-ru="Институциональный сканер 61 свечного паттерна TA-Lib (со 100% pure-Python фоллбеком), объективный тестер на открытии следующей свечи, ИИ-скоринг конфлюенса и MCP сервер. No-GIL & PyPy.">
-            Institutional candlestick pattern scanner (all 61 TA-Lib patterns with pure-Python fallback), unbiased next-open backtester, AI Confluence Scorer, and Native MCP Server. Supports No-GIL (3.13t-3.16t) & PyPy.
+          <p class="card-desc" data-en="Institutional candlestick scanner (all 61 TA-Lib patterns, zero direct NumPy dependency via nanogemm>=0.4.2), unbiased Open[i+1] backtester, AI Confluence Scorer, 56 Forex pairs &amp; 6-tool MCP Server."
+             data-ru="Институциональный сканер 61 свечного паттерна TA-Lib (на базе nanogemm>=0.4.2 без прямой зависимости от NumPy), честный бэктестер Open[i+1], ИИ-скоринг конфлюенса, 56 форекс-пар и 6 MCP-инструментов.">
+            Institutional candlestick scanner (all 61 TA-Lib patterns, zero direct NumPy dependency via nanogemm>=0.4.2), unbiased Open[i+1] backtester, AI Confluence Scorer, 56 Forex pairs &amp; 6-tool MCP Server.
           </p>
           <ul class="feature-list">
-            <li data-en="All 61 TA-Lib candlestick recognition patterns supported"
-                data-ru="Все 61 паттерн свечного анализа TA-Lib с чистым Python">All 61 TA-Lib candlestick recognition patterns supported</li>
-            <li data-en="Unbiased next-open backtester with profit factor & win rate"
-                data-ru="Честный бэктестер по ценам открытия без заглядывания вперед">Unbiased next-open backtester with profit factor & win rate</li>
-            <li data-en="Asset Economic Calendar and AI Confluence Scoring"
-                data-ru="Встроенный экономический календарь и скоринг конфлюенса">Asset Economic Calendar and AI Confluence Scoring</li>
-            <li data-en="Native MCP Server (yfinance-ta-mcp)"
-                data-ru="Нативный MCP сервер (yfinance-ta-mcp)">Native MCP Server (yfinance-ta-mcp)</li>
+            <li data-en="All 61 TA-Lib candlestick patterns + pure-Python &amp; NanoGEMM SIMD fallback"
+                data-ru="Все 61 паттерн TA-Lib + pure-Python и SIMD-ускорение NanoGEMM">All 61 TA-Lib candlestick patterns + pure-Python &amp; NanoGEMM SIMD fallback</li>
+            <li data-en="Zero direct NumPy dependency (from nanogemm import np) &amp; yfinance 1.8.0"
+                data-ru="Без прямой зависимости NumPy (from nanogemm import np) и yfinance 1.8.0">Zero direct NumPy dependency (from nanogemm import np) &amp; yfinance 1.8.0</li>
+            <li data-en="Unbiased Open[i+1] backtester, Economic Calendar &amp; 56 Forex pairs"
+                data-ru="Честный бэктест Open[i+1], экономический календарь и 56 форекс-пар">Unbiased Open[i+1] backtester, Economic Calendar &amp; 56 Forex pairs</li>
+            <li data-en="Native 6-Tool MCP Server (yfinance-ta-mcp)"
+                data-ru="Нативный MCP сервер (6 инструментов yfinance-ta-mcp)">Native 6-Tool MCP Server (yfinance-ta-mcp)</li>
           </ul>
 
           <div class="install-box">
