@@ -40,8 +40,9 @@
     "wildberries_parser": 0,
     "xlsx-viewer-pro-feedstock": 0,
     "xlsx_vievers": 2,
-    "yfinance-ta-patterns": 1
+    "yfinance-ta-patterns": 1,
+    "yfinance-ta-patterns-feedstock": 0
   },
-  "repos": 41,
+  "repos": 42,
   "stars": 45
 }
