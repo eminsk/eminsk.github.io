@@ -27,7 +27,7 @@
     "nanogemm-feedstock": 0,
     "nanorecall": 1,
     "nanovector": 8,
-    "ozon_parser": 1,
+    "ozon_parser": 2,
     "parser_avito": 0,
     "ppa": 0,
     "pyapk": 0,
@@ -44,5 +44,5 @@
     "yfinance-ta-patterns-feedstock": 0
   },
   "repos": 42,
-  "stars": 45
+  "stars": 46
 }
