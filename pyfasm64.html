@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PyFASM64 (pyfasm64 v2.3.7) — Bilingual Documentation (EN / RU)</title>
+  <title>PyFASM64 (pyfasm64 v2.7.0) — Bilingual Documentation (EN / RU)</title>
 
-  <meta name="description" content="Universal Native No-GIL Python-to-FASM x86_64 Compiler &amp; Project Bundler compiling Python 3.8-3.16 AST directly into Win64 PE+, DLL, ELF64, and Mach-O native binaries.">
-  <meta name="keywords" content="pyfasm, pyfasm64, python fasm compiler, python to exe native, python ast x86_64, no-gil compiler, fasm modern sdk">
+  <meta name="description" content="Dual-ABI Python-to-FASM Native AOT Compiler &amp; Project Bundler (v2.7.0): compiled-python (SSA/CFG IR + fasmg/AArch64 + CPython/No-GIL/PyPy C-ABI for numpy, pygame, customtkinter), zero-runtime pure-fasmg (~3 KB), and legacy pure with --callback-policy across CPython 3.8-3.16, No-GIL 3.13t-3.16t &amp; PyPy 3.8-3.12.">
+  <meta name="keywords" content="pyfasm, pyfasm64, fasmg, python compiler, aot python, compiled-python, pure-fasmg, nogil 3.13t 3.16t, pypy, apple silicon macho arm64, pe64 pdata unwind">
   <meta name="author" content="M_N_Nik (@eminsk)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://eminsk.github.io/pyfasm64.html">
@@ -18,8 +18,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://eminsk.github.io/pyfasm64.html">
   <meta property="og:site_name" content="M_N_Nik (@eminsk) Developer Portal">
-  <meta property="og:title" content="PyFASM64 (pyfasm64 v2.3.7) — Complete Documentation (EN / RU)">
-  <meta property="og:description" content="Universal Native No-GIL Python-to-FASM x86_64 Compiler &amp; Project Bundler compiling Python 3.8-3.16 AST directly into Win64 PE+, DLL, ELF64, and Mach-O native binaries.">
+  <meta property="og:title" content="PyFASM64 (pyfasm64 v2.7.0) — Complete Documentation &amp; Compatibility (EN / RU)">
+  <meta property="og:description" content="Dual-ABI SSA/CFG IR + fasmg + AArch64 native Python compiler supporting CPython 3.8-3.16, No-GIL 3.13t-3.16t, PyPy 3.8-3.12, customtkinter/numpy/pygame, SEH .pdata/.xdata, and standalone pure-fasmg (~3 KB).">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
 
@@ -28,42 +28,40 @@
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "@id": "https://eminsk.github.io/pyfasm64.html#article",
-      "headline": "PyFASM64 (pyfasm64 v2.3.7) — Technical Documentation & Reference",
-      "description": "Universal Native No-GIL Python-to-FASM x86_64 Compiler & Project Bundler compiling Python 3.8-3.16 AST directly into Win64 PE+, DLL, ELF64, and Mach-O native binaries.",
-      "url": "https://eminsk.github.io/pyfasm64.html",
-      "inLanguage": [
-        "en",
-        "ru"
-      ],
-      "dateModified": "2026-11-29",
-      "author": {
-        "@type": "Person",
-        "name": "M_N_Nik",
-        "alternateName": "eminsk",
-        "url": "https://github.com/eminsk"
-      },
-      "about": {
-        "@type": "SoftwareApplication",
-        "name": "PyFASM64",
-        "softwareVersion": "v2.3.7",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Windows, Linux, macOS",
-        "programmingLanguage": "Python",
-        "codeRepository": "https://github.com/eminsk/pyfasm",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://eminsk.github.io/pyfasm64.html#article",
+        "headline": "PyFASM64 (pyfasm64 v2.7.0) — Technical Documentation & Reference",
+        "description": "Dual-ABI Python-to-FASM Native AOT Compiler & Project Bundler across compiled-python, pure-fasmg, and pure profiles supporting CPython 3.8-3.16, No-GIL 3.13t-3.16t, and PyPy 3.8-3.12.",
+        "url": "https://eminsk.github.io/pyfasm64.html",
+        "inLanguage": ["en", "ru"],
+        "dateModified": "2026-12-14",
+        "author": {
+          "@type": "Person",
+          "name": "M_N_Nik",
+          "alternateName": "eminsk",
+          "url": "https://github.com/eminsk"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "PyFASM64",
+          "softwareVersion": "v2.7.0",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Windows, Linux, macOS",
+          "programmingLanguage": ["Python", "Assembly"],
+          "codeRepository": "https://github.com/eminsk/pyfasm",
+          "downloadUrl": "https://pypi.org/project/pyfasm64/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
         }
       }
-    }
-  ]
-}
+    ]
+  }
   </script>
 
   <style>
@@ -170,7 +168,7 @@
     .pill.purple { background: rgba(176, 112, 255, 0.14); border-color: rgba(176, 112, 255, 0.35); color: var(--accent-purple); }
     .pill.amber { background: rgba(251, 176, 52, 0.12); border-color: rgba(251, 176, 52, 0.35); color: var(--accent-amber); }
     .doc-hero h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; color: #fff; }
-    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 860px; margin-bottom: 20px; }
+    .doc-hero p { color: var(--text-muted); font-size: 15px; max-width: 880px; margin-bottom: 20px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-link {
       display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 8px;
@@ -197,6 +195,10 @@
     .callout.warn { border-left-color: var(--accent-amber); background: rgba(251, 176, 52, 0.08); }
     .callout.tip { border-left-color: var(--accent-green); background: rgba(0, 255, 163, 0.07); }
     .callout strong { color: #fff; display: block; margin-bottom: 4px; }
+    .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+    .metric-card { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .metric-val { font-size: 22px; font-weight: 800; color: var(--accent-green); font-family: var(--font-mono); }
+    .metric-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
     .code-wrap { background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; overflow: hidden; }
     .code-head {
       display: flex; align-items: center; justify-content: space-between; padding: 7px 14px;
@@ -255,18 +257,18 @@
       <div class="brand">
         <div class="avatar">PF</div>
         <div class="brand-text">
-          <h1>PyFASM64 Docs</h1>
-          <p data-en="v2.3.7 • Python AST to Pure x86_64 FASM Compiler" data-ru="v2.3.7 • Нативный компилятор AST Python в x86_64 FASM">v2.3.7 • Python AST to Pure x86_64 FASM Compiler</p>
+          <h1>PyFASM64 <span style="color: var(--accent-cyan);">v2.7.0</span></h1>
+          <p data-en="Dual-ABI Python-to-FASM Native AOT Compiler &amp; Bundler" data-ru="Dual-ABI нативный AOT-компилятор Python в FASM и бандлер проектов">Dual-ABI Python-to-FASM Native AOT Compiler &amp; Bundler</p>
         </div>
       </div>
       <div class="header-actions">
-        <a href="index.html" class="nav-link"><span data-en="← Portal" data-ru="← Портал">← Portal</span></a>
-        <a href="avito-sdk.html" class="nav-link">Avito SDK</a>
-        <a href="wb-sdk-pro.html" class="nav-link">WB SDK</a>
-        <a href="ozon-sdk-pro.html" class="nav-link">Ozon SDK</a>
-        <a href="pyfasm64.html" class="nav-link">PyFASM64</a>
-        <a href="pureapk.html" class="nav-link">pureapk</a>
-        <a href="https://eminsk.github.io/ppa/" class="nav-link">PPA</a>
+        <a href="index.html" class="nav-link"><span data-en="← All Projects" data-ru="← Все проекты">← All Projects</span></a>
+        <a href="#overview" class="nav-link" data-en="Architecture" data-ru="Архитектура">Architecture</a>
+        <a href="#install" class="nav-link" data-en="Runtimes" data-ru="Рантаймы">Runtimes</a>
+        <a href="#ecosystems" class="nav-link" data-en="Ecosystems" data-ru="Библиотеки">Ecosystems</a>
+        <a href="#benchmarks" class="nav-link" data-en="Benchmarks" data-ru="Бенчмарки">Benchmarks</a>
+        <a href="#cli" class="nav-link">CLI</a>
+        <a href="#api" class="nav-link">API</a>
         <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">
           <span id="langFlag">🇷🇺</span>
           <span id="langText">RU</span>
@@ -277,97 +279,200 @@
 
   <div class="container docs-layout">
     <aside class="toc">
-      <div class="toc-title" data-en="Documentation Sections" data-ru="Разделы документации">Documentation Sections</div>
+      <div class="toc-title" data-en="On This Page" data-ru="Разделы документации">On This Page</div>
       <ul class="toc-list">
-        <li><a href="#install"><span data-en="1. Installation &amp; Targets" data-ru="1. Установка и платформы">1. Installation &amp; Targets</span></a></li>
-<li><a href="#quickstart"><span data-en="2. Quickstart &amp; Python API" data-ru="2. Быстрый старт и API">2. Quickstart &amp; Python API</span></a></li>
-<li><a href="#cli"><span data-en="3. CLI Commands &amp; Flags" data-ru="3. CLI-команды и флаги">3. CLI Commands &amp; Flags</span></a></li>
-<li><a href="#v237"><span data-en="4. Frameworks &amp; v2.3.7 Fixes" data-ru="4. Фреймворки и исправления v2.3.7">4. Frameworks &amp; v2.3.7 Fixes</span></a></li>
+        <li><a href="#overview"><span data-en="1. Dual-ABI Architecture &amp; Profiles" data-ru="1. Dual-ABI архитектура и профили">1. Dual-ABI Architecture &amp; Profiles</span></a></li>
+        <li><a href="#install"><span data-en="2. Install, 18 Runtimes &amp; Targets" data-ru="2. Установка, 18 рантаймов и ОС">2. Install, 18 Runtimes &amp; Targets</span></a></li>
+        <li><a href="#ecosystems"><span data-en="3. Real Libraries &amp; Shard Cache" data-ru="3. Реальные библиотеки и кэш шардов">3. Real Libraries &amp; Shard Cache</span></a></li>
+        <li><a href="#benchmarks"><span data-en="4. Performance Benchmarks" data-ru="4. Бенчмарки производительности">4. Performance Benchmarks</span></a></li>
+        <li><a href="#cli"><span data-en="5. CLI Reference &amp; Callback Policy" data-ru="5. CLI и политики callback">5. CLI Reference &amp; Callback Policy</span></a></li>
+        <li><a href="#api"><span data-en="6. Python API &amp; IR Pipeline" data-ru="6. Программный Python API и IR">6. Python API &amp; IR Pipeline</span></a></li>
       </ul>
       <div class="toc-meta">
-        <a href="https://github.com/eminsk/pyfasm" target="_blank" rel="noopener">Repository: PyFASM64 ↗</a><a href="https://pypi.org/project/pyfasm64/" target="_blank" rel="noopener">PyPI Package ↗</a><a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">APT: python3-pyfasm64 ↗</a>
+        <a href="https://github.com/eminsk/pyfasm" target="_blank" rel="noopener">⭐ GitHub: eminsk/pyfasm ↗</a>
+        <a href="https://github.com/eminsk/pyfasm/blob/main/docs/COMPATIBILITY_MATRIX.md" target="_blank" rel="noopener">✅ Compatibility Matrix ↗</a>
+        <a href="https://pypi.org/project/pyfasm64/" target="_blank" rel="noopener">🐍 PyPI: pyfasm64 ↗</a>
+        <a href="https://anaconda.org/m_n_nik/pyfasm64" target="_blank" rel="noopener">🧬 Conda: pyfasm64 ↗</a>
+        <a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener">🐧 APT: python3-pyfasm64 ↗</a>
       </div>
     </aside>
 
     <article class="doc-main">
-      <div class="doc-hero">
+      <section class="doc-hero">
         <div class="badge-row">
-          <span class="pill cyan">v2.3.7 Latest</span>
-<span class="pill green">Win64 / ELF64 / Mach-O / DLL</span>
-<span class="pill purple">Zero VM • Zero-GIL</span>
-<span class="pill amber">Bundled FASM 1.73.36 + fasmg</span>
+          <span class="pill cyan">v2.7.0 • 2026-12-14</span>
+          <span class="pill green">Dual-ABI SSA IR + fasmg + AArch64</span>
+          <span class="pill purple">CPython 3.8–3.16 • No-GIL 3.13t–3.16t • PyPy 3.8–3.12</span>
+          <span class="pill amber">Win64 • Linux x64/ARM64 • macOS x64/ARM64/Universal</span>
         </div>
-        <h2 data-en="PyFASM64 — Compile Python Directly to Pure x86_64 Assembly" data-ru="PyFASM64 — Компиляция Python напрямую в чистый x86_64 FASM">PyFASM64 — Compile Python Directly to Pure x86_64 Assembly</h2>
-        <p data-en="Translates Python AST into self-contained native executables (PE64 .exe, .dll, Linux ELF64, macOS Mach-O) with bundled FASM Modern SDK headers, native OOP/closures, Tkinter/PyQt/Flet/Pygame 2D graphics, FastAPI Winsock2 HTTP server, and FasmExporter standalone assembly export." data-ru="Транслирует AST Python в автономные нативные бинарники (PE64 .exe, .dll, Linux ELF64, macOS Mach-O) со встроенным FASM Modern SDK, поддержкой ООП/замыканий, GUI (Tkinter/PyQt/Flet/Pygame), FastAPI Winsock2 сервера и экспортом чистого ассемблера через FasmExporter.">Translates Python AST into self-contained native executables (PE64 .exe, .dll, Linux ELF64, macOS Mach-O) with bundled FASM Modern SDK headers, native OOP/closures, Tkinter/PyQt/Flet/Pygame 2D graphics, FastAPI Winsock2 HTTP server, and FasmExporter standalone assembly export.</p>
+        <h2 data-en="PyFASM64 — Dual-ABI Python-to-FASM Native Compiler &amp; Project Bundler" data-ru="PyFASM64 — Dual-ABI нативный компилятор Python в FASM и бандлер проектов">PyFASM64 — Dual-ABI Python-to-FASM Native Compiler &amp; Project Bundler</h2>
+        <p data-en="Compiles multi-package Python applications and third-party libraries (customtkinter, numpy, pygame, FastAPI) into native machine code via slotted SSA/CFG IR, fasmg, and AArch64Backend — alongside ~3 KB zero-runtime standalone binaries (--profile pure-fasmg) and full backward compatibility (--profile pure)." data-ru="Компилирует многопакетные Python-проекты и сторонние библиотеки (customtkinter, numpy, pygame, FastAPI) в нативный машинный код через slotted SSA/CFG IR, fasmg и AArch64Backend — наряду со сверхлёгкими автономными бинарниками ~3 КБ (--profile pure-fasmg) и классическим режимом (--profile pure).">Compiles multi-package Python applications and third-party libraries (<code>customtkinter</code>, <code>numpy</code>, <code>pygame</code>, FastAPI) into native machine code via slotted SSA/CFG IR, <code>fasmg</code>, and <code>AArch64Backend</code> — alongside ~3 KB zero-runtime standalone binaries (<code>--profile pure-fasmg</code>) and full backward compatibility (<code>--profile pure</code>).</p>
         <div class="cta-row">
-          <a href="https://github.com/eminsk/pyfasm" target="_blank" rel="noopener" class="btn-link primary">GitHub ↗</a><a href="https://pypi.org/project/pyfasm64/" target="_blank" rel="noopener" class="btn-link">PyPI ↗</a><a href="https://anaconda.org/conda-forge/pyfasm64" target="_blank" rel="noopener" class="btn-link">Conda-Forge ↗</a><a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener" class="btn-link">Debian PPA ↗</a>
+          <a href="https://github.com/eminsk/pyfasm" target="_blank" rel="noopener" class="btn-link primary">GitHub Repo ↗</a>
+          <a href="https://github.com/eminsk/pyfasm/blob/main/docs/COMPATIBILITY_MATRIX.md" target="_blank" rel="noopener" class="btn-link green">Compatibility Matrix ↗</a>
+          <a href="https://pypi.org/project/pyfasm64/" target="_blank" rel="noopener" class="btn-link">PyPI ↗</a>
+          <a href="https://anaconda.org/m_n_nik/pyfasm64" target="_blank" rel="noopener" class="btn-link">Conda ↗</a>
+          <a href="https://eminsk.github.io/ppa/" target="_blank" rel="noopener" class="btn-link">Debian PPA ↗</a>
         </div>
-      </div>
+      </section>
+
+      <section class="doc-section" id="overview">
+        <h3><span>🧭</span> <span data-en="1. Dual-ABI Architecture &amp; Three Profiles" data-ru="1. Dual-ABI архитектура и три профиля сборки">1. Dual-ABI Architecture &amp; Three Profiles</span></h3>
+        <div class="metric-row">
+          <div class="metric-card">
+            <div class="metric-val">18 / 18</div>
+            <div class="metric-lbl" data-en="CPython / No-GIL / PyPy Passed" data-ru="Проверенных рантаймов Python">CPython / No-GIL / PyPy Passed</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">26.1x</div>
+            <div class="metric-lbl" data-en="Peak Speedup (pure-fasmg)" data-ru="Пиковое ускорение (pure-fasmg)">Peak Speedup (pure-fasmg)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">3.0 KB</div>
+            <div class="metric-lbl" data-en="Zero-Runtime Binary Size" data-ru="Минимальный EXE без Python">Zero-Runtime Binary Size</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">3.56x</div>
+            <div class="metric-lbl" data-en="Warm Shard Cache Speedup (NumPy)" data-ru="Ускорение кэша шардов (NumPy)">Warm Shard Cache Speedup (NumPy)</div>
+          </div>
+        </div>
+
+        <p data-en="All modern codepaths lower Python AST into a verified slotted SSA/CFG Intermediate Representation (ir.py) and run algebraic strength reductions, bit-exact local SSA CSE, DCE, and scalarization (ir_opt.py) before emitting machine code." data-ru="Все современные пути компиляции преобразуют AST в типизированный SSA/CFG IR (ir.py) со slotted dataclass-узлами, алгебраическими упрощениями, побитовым локальным CSE и скаляризацией (ir_opt.py) перед генерацией машинного кода.">All modern codepaths lower Python AST into a verified slotted SSA/CFG Intermediate Representation (<code>ir.py</code>) and run algebraic strength reductions, bit-exact local SSA CSE, DCE, and scalarization (<code>ir_opt.py</code>) before emitting machine code.</p>
+
+        <div class="mini-grid">
+          <div class="mini-card">
+            <h5><code>--profile compiled-python</code></h5>
+            <p data-en="Full Python semantics over CPython/PyPy/No-GIL C-ABI. Compiles project &amp; site-packages into machine code via in-binary sys.meta_path Finder/Loader (zero .py package sources in _runtime), loading native .pyd/.so extensions cleanly." data-ru="Полная семантика Python поверх CPython/PyPy/No-GIL C-ABI. Компилирует проект и пакеты site-packages через встроенный sys.meta_path загрузчик (в _runtime нет .py исходников пакетов) с нативной загрузкой .pyd/.so.">Full Python semantics over CPython/PyPy/No-GIL C-ABI. Compiles project &amp; site-packages into machine code via in-binary <code>sys.meta_path</code> Finder/Loader (zero <code>.py</code> package sources in <code>_runtime</code>), loading native <code>.pyd</code>/<code>.so</code> extensions cleanly.</p>
+          </div>
+          <div class="mini-card">
+            <h5><code>--profile pure-fasmg</code></h5>
+            <p data-en="Zero-runtime checked native codegen emitting ~3 KB Win64 PE64 / Linux ELF64 / macOS Mach-O64 binaries with Python floor-div (// and %), INT64_MIN traps (exit 2/3/4), IEEE-754 NaN/inf/-0.0, and function-scoped arena reset." data-ru="Безрантаймовый профиль с бинарниками от ~3 КБ (PE64/ELF64/Mach-O64), точным floor-делением Python (// и %), проверками INT64_MIN/div0 (exit 2/3/4), IEEE-754 NaN/inf/-0.0 и сбросом арены при выходе.">Zero-runtime checked native codegen emitting ~3 KB Win64 PE64 / Linux ELF64 / macOS Mach-O64 binaries with Python floor-div (<code>//</code> and <code>%</code>), <code>INT64_MIN</code> traps (exit <code>2</code>/<code>3</code>/<code>4</code>), IEEE-754 <code>NaN</code>/<code>inf</code>/<code>-0.0</code>, and function-scoped arena reset.</p>
+          </div>
+          <div class="mini-card">
+            <h5><code>--profile pure</code> + <code>bundle</code></h5>
+            <p data-en="Frozen FASM 1.73 backend preserved for backward compatibility, enhanced with configurable --callback-policy=terminal|report across GUI (_pyfasm_invoke_cb), thread, and HTTP (HTTP 500) boundaries." data-ru="Классический бэкенд FASM 1.73 для обратной совместимости с добавленной политикой --callback-policy=terminal|report на границах GUI, потоков и HTTP-сервера (HTTP 500).">Frozen FASM 1.73 backend preserved for backward compatibility, enhanced with configurable <code>--callback-policy=terminal|report</code> across GUI (<code>_pyfasm_invoke_cb</code>), thread, and HTTP (HTTP 500) boundaries.</p>
+          </div>
+        </div>
+      </section>
 
       <section class="doc-section" id="install">
-  <h3><span>📦</span> <span data-en="1. Installation &amp; Compatibility Matrix" data-ru="1. Установка и матрица совместимости">1. Installation &amp; Compatibility Matrix</span></h3>
-  <div class="install-box">
-  <div class="install-tabs">
-    <button class="install-tab active" onclick='switchTab(this, "pip install pyfasm64")'>pip</button><button class="install-tab" onclick='switchTab(this, "uv add pyfasm64")'>uv</button><button class="install-tab" onclick='switchTab(this, "conda install -c conda-forge pyfasm64")'>conda</button><button class="install-tab" onclick='switchTab(this, "curl -sS https://eminsk.github.io/ppa/setup.sh | sudo bash && sudo apt install python3-pyfasm64")'>apt</button>
-  </div>
-  <div class="install-cmd-wrap">
-    <code class="install-cmd">pip install pyfasm64</code>
-    <button class="copy-btn" onclick="copyInstall(this)" title="Copy command">📋</button>
-  </div>
-</div><p data-en="Both pyfasm64 and pyfasm Python packages and CLI commands are synchronized identically, bundling FASM compiler binaries and Win64/POSIX SDK includes out of the box." data-ru="Пакеты и CLI-команды pyfasm64 и pyfasm полностью синхронизированы и содержат встроенные бинарники FASM и заголовочные файлы SDK без внешней настройки.">Both pyfasm64 and pyfasm Python packages and CLI commands are synchronized identically, bundling FASM compiler binaries and Win64/POSIX SDK includes out of the box.</p><div class="table-wrap"><table><thead><tr><th>Runtime / OS</th><th>Versions</th><th>Status &amp; Mode</th></tr></thead><tbody><tr><td><strong>CPython</strong></td><td>3.8 – 3.16</td><td>Full AST compilation & bundler</td></tr><tr><td><strong>Free-Threaded No-GIL</strong></td><td>3.13t – 3.16t (PEP 703)</td><td>Compile-time version folding & native 0-GIL threads</td></tr><tr><td><strong>PyPy JIT</strong></td><td>3.8 – 3.12</td><td>Compiler & bundler host support</td></tr><tr><td><strong>Operating Systems</strong></td><td>Windows / Linux / macOS</td><td>Win64 (.exe/.dll), Linux (ELF64), macOS (Mach-O), MyOS</td></tr></tbody></table></div>
-</section><section class="doc-section" id="quickstart">
-  <h3><span>⚡</span> <span data-en="2. Programmatic Compiler, Exporter &amp; Bundler API" data-ru="2. Программный API компилятора и экспортёра">2. Programmatic Compiler, Exporter &amp; Bundler API</span></h3>
-  <div class="code-wrap">
-  <div class="code-head">
-    <span>compile_demo.py</span>
-    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-  </div>
-  <pre><code>from pyfasm import PyFasmCompiler, FasmExporter, PeepholeOptimizer, optimize_fasm_code
+        <h3><span>📦</span> <span data-en="2. Installation, 18 Runtimes &amp; Target Platforms" data-ru="2. Установка, 18 рантаймов и поддерживаемые ОС">2. Installation, 18 Runtimes &amp; Target Platforms</span></h3>
+        <div class="install-box">
+          <div class="install-tabs">
+            <button class="install-tab active" onclick='switchTab(this, "uv add pyfasm64")'>uv</button>
+            <button class="install-tab" onclick='switchTab(this, "pip install pyfasm64")'>pip</button>
+            <button class="install-tab" onclick='switchTab(this, "conda install -c m_n_nik pyfasm64")'>conda</button>
+            <button class="install-tab" onclick='switchTab(this, "curl -sS https://eminsk.github.io/ppa/setup.sh | sudo bash && sudo apt install python3-pyfasm64")'>apt</button>
+          </div>
+          <div class="install-cmd-wrap">
+            <code class="install-cmd">uv add pyfasm64</code>
+            <button class="copy-btn" onclick="copyInstall(this)" title="Copy command">📋</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Target / Runtime</th><th>Coverage</th><th>Verification Scope</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CPython</strong></td><td><code>3.8 – 3.16</code> (all 9 minor releases)</td><td>Native execution verified (`9/9` passed on Win64)</td></tr>
+              <tr><td><strong>CPython Free-Threaded (`No-GIL`)</strong></td><td><code>3.13t – 3.16t</code> (PEP 703)</td><td>Native execution verified (`4/4` passed on Win64)</td></tr>
+              <tr><td><strong>PyPy</strong></td><td><code>3.8 – 3.12</code> (`PyPy*` fallback)</td><td>Native execution verified (`5/5` passed on Win64)</td></tr>
+              <tr><td><strong>Windows x64 (`win64`)</strong></td><td>PE64 + COFF64 shards + `.pdata`/`.xdata` unwind + `.reloc`</td><td><strong>1008 pytest passed</strong>, benchmarks &amp; ecosystems executed locally</td></tr>
+              <tr><td><strong>Linux (`linux`, `linux-arm64`)</strong></td><td>ELF64 x86-64 (`fasmg.x64`) &amp; AArch64 (`EM_AARCH64`)</td><td>Structural verified + x64 ELF execution in <code>ci-cross-os.yml</code></td></tr>
+              <tr><td><strong>macOS (`macos`, `macos-arm64`, `macos-universal`)</strong></td><td>Mach-O64, 16KB ARM64 (`LC_CODE_SIGNATURE`), Fat `0xCAFEBABE`, `.app`</td><td>Structural verified + ARM64/Intel CI execution in <code>ci-cross-os.yml</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="ecosystems">
+        <h3><span>🚀</span> <span data-en="3. Real-World Libraries &amp; Incremental Shard Cache" data-ru="3. Сторонние библиотеки и инкрементальный кэш шардов">3. Real-World Libraries &amp; Incremental Shard Cache</span></h3>
+        <p data-en="Tested end-to-end on Windows x64 (Python 3.12.16) using --profile compiled-python. After building, the original src/ directory is deleted and _runtime is verified to contain zero third-party .py files inside site-packages." data-ru="Сквозное тестирование на Windows x64 (Python 3.12.16) в --profile compiled-python с удалением каталога src/ после сборки и проверкой отсутствия .py-исходников пакетов в _runtime.">Tested end-to-end on Windows x64 (Python 3.12.16) using <code>--profile compiled-python</code>. After building, the original <code>src/</code> directory is deleted and <code>_runtime</code> is verified to contain zero third-party <code>.py</code> files inside <code>site-packages</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Library</th><th>Graph &amp; Shards</th><th>Cache &amp; Execution Result</th></tr></thead>
+            <tbody>
+              <tr><td><strong>customtkinter 6.0.0</strong></td><td><code>72</code> modules, <code>13</code> assets, <code>5</code> DLLs (<code>4</code> shards)</td><td><code>77.42s</code> compile, widget + ThemeManager verified (`rc=0`)</td></tr>
+              <tr><td><strong>numpy 2.5.5</strong></td><td><code>427</code> modules, <code>19</code> `.pyd`, <code>241</code> assets, <code>5</code> DLLs (<code>30</code> shards)</td><td>Cold <code>392.77s</code> → warm rebuild <strong><code>110.41s</code> (~3.56x faster, 31/31 cached)</strong>, SVD/matmul verified (`rc=0`)</td></tr>
+              <tr><td><strong>pygame 2.6.1</strong></td><td><code>600</code> modules, <code>60</code> `.pyd`, <code>584</code> assets, <code>16</code> DLLs (<code>38</code> shards)</td><td>Reused <code>28</code> cached stdlib shards immediately, draw + Font verified (`rc=0`)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="benchmarks">
+        <h3><span>⚡</span> <span data-en="4. Performance Benchmarks (Win64, CPython 3.15.2)" data-ru="4. Бенчмарки производительности (Win64, CPython 3.15.2)">4. Performance Benchmarks (Win64, CPython 3.15.2)</span></h3>
+        <p data-en="Median execution time across 5 runs after warmup (including process startup). Exact CPython differential parity verified on every benchmark." data-ru="Медиана 5 прогонов после прогрева (включая старт процесса), с проверкой точного совпадения вывода с CPython.">Median execution time across 5 runs after warmup (including process startup). Exact CPython differential parity verified on every benchmark.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Benchmark</th><th>CPython 3.15.2</th><th><code>--profile compiled-python</code></th><th><code>--profile pure-fasmg</code></th><th>Binary Size</th></tr></thead>
+            <tbody>
+              <tr><td><strong>startup_noop</strong></td><td><code>38.54 ms</code></td><td><code>28.75 ms</code></td><td><strong><code>4.00 ms</code></strong> (~9.6x)</td><td><code>3 072 B</code></td></tr>
+              <tr><td><strong>sum_int_loop</strong> (5M)</td><td><code>331.25 ms</code></td><td><code>35.41 ms</code> (~9.4x)</td><td><strong><code>12.70 ms</code></strong> (~26.1x)</td><td><code>3 072 B</code></td></tr>
+              <tr><td><strong>sum_float_loop</strong> (5M)</td><td><code>250.27 ms</code></td><td><code>42.87 ms</code> (~5.8x)</td><td><strong><code>19.29 ms</code></strong> (~13.0x)</td><td><code>3 072 B</code></td></tr>
+              <tr><td><strong>call_loop</strong> (3M)</td><td><code>452.98 ms</code></td><td><code>42.93 ms</code> (~10.6x)</td><td><strong><code>18.63 ms</code></strong> (~24.3x)</td><td><code>3 584 B</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="cli">
+        <h3><span>💻</span> <span data-en="5. CLI Reference &amp; Callback Policies" data-ru="5. Справочник CLI и политики Callback">5. CLI Reference &amp; Callback Policies</span></h3>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>CLI Examples</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># 1. Full project with numpy/pygame/customtkinter compiled natively
+pyfasm64 check ./my_app --profile compiled-python --strict
+pyfasm64 compile ./my_app --profile compiled-python -o dist/app.exe
+pyfasm64 compile ./my_app --profile compiled-python --onefile -o dist/app_onefile.exe
+
+# 2. Apple Silicon (.app bundle) &amp; Linux ELF64
+pyfasm64 compile ./my_app --profile compiled-python --target macos-arm64 --app-bundle --gui -o dist/MyApp
+pyfasm64 compile kernel.py --profile pure-fasmg --target linux -o kernel.elf
+
+# 3. Legacy --profile pure with stderr/HTTP-500 callback recovery
+pyfasm64 compile server.py --profile pure --callback-policy report -o server.exe</code></pre>
+        </div>
+
+        <div class="callout tip">
+          <strong data-en="PE64 SEH Unwind &amp; Persistent Cache Env Vars" data-ru="Переменные окружения для SEH Unwind и кэша шардов">PE64 SEH Unwind &amp; Persistent Cache Env Vars</strong>
+          <span><code>PYFASM_OBJ_CACHE</code> customizes persistent COFF64 shard storage (disable with <code>PYFASM_NO_CACHE=1</code>); <code>PYFASM_SHARD_THRESHOLD</code> controls sharded linking (default <code>1200</code> functions).</span>
+        </div>
+      </section>
+
+      <section class="doc-section" id="api">
+        <h3><span>🐍</span> <span data-en="6. Python Programmatic API" data-ru="6. Программный Python API">6. Python Programmatic API</span></h3>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>compiler_api_demo.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>from pyfasm import PyFasmCompiler
 
 compiler = PyFasmCompiler()
-asm_text = compiler.compile_source_to_asm(
-    &#x27;&#x27;&#x27;def fib(n: int) -&gt; int:
-    a, b = 0, 1
-    for _ in range(n):
-        a, b = b, a + b
-    return a
 
-def main() -&gt; int:
-    print(&quot;fib(20) =&quot;, fib(20))
-    return 0
-&#x27;&#x27;&#x27;,
-    target=&quot;win64&quot;,
+# Validate project strictly across any profile
+ok, report = compiler.check_file("./my_app", target="win64", profile="compiled-python", strict=True)
+assert ok, report.format_all()
+
+# Compile full project natively (CPython/PyPy/No-GIL C-ABI + sys.meta_path)
+ok, exe_path, log = compiler.compile_file(
+    "./my_app",
+    output_binary="./dist/my_app.exe",
+    target="win64",
+    profile="compiled-python",
 )
-optimized = optimize_fasm_code(asm_text)
 
-# Compile directly to standalone executable (~few KB)
-ok, exe_path, build_log = compiler.compile_file(&quot;app.py&quot;, output_binary=&quot;app.exe&quot;, target=&quot;win64&quot;)
-
-# Export standalone self-contained FASM source directory (main.asm + INCLUDE + build.bat/build.sh)
-FasmExporter.export(optimized, &quot;./exported_asm&quot;, app_name=&quot;app&quot;, target=&quot;win64&quot;)</code></pre>
-</div>
-</section><section class="doc-section" id="cli">
-  <h3><span>💻</span> <span data-en="3. Command-Line Interface (pyfasm64 / pyfasm)" data-ru="3. Командная строка (pyfasm64 / pyfasm)">3. Command-Line Interface (pyfasm64 / pyfasm)</span></h3>
-  <div class="table-wrap"><table><thead><tr><th>Command</th><th>Key Options</th><th>Description</th></tr></thead><tbody><tr><td><code>pyfasm64 compile &lt;src&gt;</code></td><td><code>-o</code>, <code>--target</code>, <code>--gui/-w</code>, <code>--console/-c</code>, <code>-O</code>, <code>--run</code>, <code>--export-fasm/-f</code>, <code>--strict</code>, <code>--icon</code></td><td>Compile Python script or folder into native binary</td></tr><tr><td><code>pyfasm64 check &lt;src&gt;</code></td><td><code>--target</code>, <code>--gui</code>, <code>--strict</code>, <code>-v</code></td><td>Validate Python AST support and diagnostics without assembling</td></tr><tr><td><code>pyfasm64 emit-asm &lt;src&gt;</code></td><td><code>-o</code>, <code>--target</code>, <code>--gui</code>, <code>--strict</code></td><td>Generate pure FASM x86_64 assembly listing</td></tr><tr><td><code>pyfasm64 bundle &lt;dir&gt;</code></td><td><code>-e/--entry</code>, <code>-o</code>, <code>--console</code>, <code>--include-bin</code>, <code>--include-venv</code>, <code>--dir-mode</code></td><td>Bundle multi-file Python project with assets & venv</td></tr><tr><td><code>pyfasm64 clean [path]</code></td><td><code>--all/-a</code>, <code>--apps</code>, <code>--dry-run/-n</code></td><td>Purge compiler cache and unpacked app artifacts</td></tr><tr><td><code>pyfasm64 docs</code></td><td><code>--ru</code>, <code>--open</code></td><td>Render bilingual documentation in terminal or viewer</td></tr></tbody></table></div><div class="code-wrap">
-  <div class="code-head">
-    <span>CLI examples</span>
-    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-  </div>
-  <pre><code>pyfasm64 compile app.py -o app.exe --target win64 --console -O --run
-pyfasm64 compile gui_app.py -o app.exe --gui --icon icon.ico --export-fasm ./fasm_src
-pyfasm64 compile server.py --target linux -o server.elf
-pyfasm64 bundle ./my_project --include-venv -o release/app.exe
-pyfasm64 docs --ru</code></pre>
-</div>
-</section><section class="doc-section" id="v237">
-  <h3><span>🛠️</span> <span data-en="4. Native Runtime Support &amp; v2.3.7 Fixes" data-ru="4. Нативные рантаймы и исправления v2.3.7">4. Native Runtime Support &amp; v2.3.7 Fixes</span></h3>
-  <ul>
-  <li><strong>Pygame 2D (<code>runtime_win64_pygame.py</code>):</strong> <span data-en="Tracks arbitrary Rect variable names (_pygame_rect_vars) across pygame.Rect, get_rect(), move(), inflate(), copy(), and clamp(), with accurate topleft/topright/bottomleft/bottomright/mid*/size coordinate math and offscreen 24bpp alpha blitting." data-ru="Отслеживание произвольных имён переменных Rect across pygame.Rect, get_rect(), move(), inflate(), copy(), clamp() с корректной геометрией topleft/bottomright/mid*/size и alpha-блиттингом.">Tracks arbitrary Rect variable names (_pygame_rect_vars) across pygame.Rect, get_rect(), move(), inflate(), copy(), and clamp(), with accurate topleft/topright/bottomleft/bottomright/mid*/size coordinate math and offscreen 24bpp alpha blitting.</span></li>
-  <li><strong>Desktop UI &amp; Plotting:</strong> <span data-en="Native Win32/GDI widgets and Fluent Dark UI bindings for Tkinter, CustomTkinter, Flet, PyQt5/6, plus offscreen/UI Matplotlib charts." data-ru="Нативные контролы Win32/GDI и Fluent Dark UI для Tkinter, CustomTkinter, Flet, PyQt5/6 и рендеринг графиков Matplotlib.">Native Win32/GDI widgets and Fluent Dark UI bindings for Tkinter, CustomTkinter, Flet, PyQt5/6, plus offscreen/UI Matplotlib charts.</span></li>
-  <li><strong>FastAPI / HTTP Server (<code>runtime_win64_http.py</code>):</strong> <span data-en="Compiles FastAPI routers and HTML/JSON endpoints directly on Winsock2 sockets." data-ru="Компилирует FastAPI-роутеры и JSON/HTML эндпоинты напрямую на сокетах Winsock2.">Compiles FastAPI routers and HTML/JSON endpoints directly on Winsock2 sockets.</span></li>
-  <li><strong>Windows NTFS Clean Checkout (v2.3.7):</strong> <span data-en="Removed colliding POSIX case-symlinks in include/API so ADVAPI32.INC, COMCTL32.INC, and COMDLG32.INC stay intact on Windows while dynamic case-folding runs on Linux/macOS." data-ru="Удалены конфликтующие POSIX-симлинки в include/API, сохранив работоспособность FasmExporter на Windows NTFS при сохранении динамического case-folding на Linux/macOS.">Removed colliding POSIX case-symlinks in include/API so ADVAPI32.INC, COMCTL32.INC, and COMDLG32.INC stay intact on Windows while dynamic case-folding runs on Linux/macOS.</span></li>
-</ul>
-</section>
+# Emit standalone zero-runtime fasmg assembly
+ok_asm, asm_text, diag = compiler.emit_asm_file(
+    "./fast_math.py",
+    target="linux",
+    profile="pure-fasmg",
+)</code></pre>
+        </div>
+      </section>
     </article>
   </div>
 
@@ -375,15 +480,15 @@ pyfasm64 docs --ru</code></pre>
     <div class="container">
       <div class="footer-links">
         <a href="index.html"><span data-en="Home Portal" data-ru="Главная страница">Home Portal</span></a>
-        <a href="avito-sdk.html">Avito SDK Pro</a>
-        <a href="wb-sdk-pro.html">WB SDK Pro</a>
-        <a href="ozon-sdk-pro.html">Ozon SDK Pro</a>
+        <a href="fasm-modern-sdk.html">fasm-modern-sdk</a>
+        <a href="nanogemm.html">NanoGEMM</a>
         <a href="https://github.com/eminsk/pyfasm" target="_blank" rel="noopener">GitHub</a>
-        <a href='https://pypi.org/project/pyfasm64/' target='_blank' rel='noopener'>PyPI</a>
+        <a href="https://pypi.org/project/pyfasm64/" target="_blank" rel="noopener">PyPI</a>
         <a href="https://eminsk.github.io/ppa/">Debian PPA</a>
-        <a href="https://t.me/avito_sdk_pro" target="_blank" rel="noopener">@avito_sdk_pro</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
       </div>
-      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • PyFASM64 v2.3.7 Documentation</p>
+      <p class="footer-copy">© 2026 M_N_Nik (@eminsk) • PyFASM64 v2.7.0 Documentation</p>
     </div>
   </footer>
 

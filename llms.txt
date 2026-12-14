@@ -15,7 +15,7 @@ Email: M_N_Nik@yahoo.com
 
 ## Quick Navigation
 - [pureapk (EN/RU Docs)](https://eminsk.github.io/pureapk.html): Pure Python Zero-Dependency Android APK Builder & Signer (Android 15 16KB Page Alignment, Multi-Store Packager)
-- [pyfasm / pyfasm64 (EN/RU Docs)](https://eminsk.github.io/pyfasm64.html): Universal Native No-GIL & PyPy to pure x86_64 FASM AOT Compiler (v2.3.7)
+- [pyfasm / pyfasm64 (EN/RU Docs)](https://eminsk.github.io/pyfasm64.html): Dual-ABI SSA/CFG IR + fasmg + AArch64 Python AOT Compiler & Project Bundler (v2.7.0, CPython 3.8–3.16 / No-GIL 3.13t–3.16t / PyPy 3.8–3.12, compiled-python & pure-fasmg)
 - [agentjit (EN/RU Docs)](https://eminsk.github.io/agentjit.html): Just-In-Time Compiler for AI Agent Trajectories (v0.1.10, `@jit`, Native MCP Server)
 - [nanovector (EN/RU Docs)](https://eminsk.github.io/nanovector.html): Embedded Vector Search & Episodic Memory for AI Agents in ~120KB (v0.1.8, AVX2+FMA, ARM NEON, C99/FASM)
 - [nanogemm (EN/RU Docs)](https://eminsk.github.io/nanogemm.html): Bare-metal AVX2+FMA, ARM NEON & FASM GEMM engine with adaptive NumPy hybrid routing and built-in ng.np (v0.4.2, up to 7.26x FP32 & 11.4x INT8 faster than NumPy)
@@ -64,13 +64,14 @@ Email: M_N_Nik@yahoo.com
 ---
 
 ## 2. pyfasm / pyfasm64
-- **Description**: Universal Native No-GIL (Python 3.13t–3.16t) & PyPy to pure x86_64 Flat Assembler (FASM) Native Compiler. Translates Python AST directly into self-contained standalone PE+ (`.exe`, `.dll`), ELF64, and Mach-O binaries (~9 KB) with zero virtual machine and zero runtime overhead.
+- **Description**: Dual-ABI Python-to-FASM Native AOT Compiler & Project Bundler (`--profile compiled-python` via SSA/CFG IR + `fasmg` / `AArch64Backend` + CPython/PyPy/No-GIL C-ABI with in-binary `sys.meta_path` loader for `customtkinter`, `numpy`, `pygame`; `--profile pure-fasmg` zero-runtime standalone PE64/ELF64/Mach-O64 binaries from ~3 KB up to 26.1x faster than CPython 3.15.2; `--profile pure` with `--callback-policy=terminal|report`). Supports all 18 Python runtimes (`CPython 3.8–3.16`, `No-GIL 3.13t–3.16t`, `PyPy 3.8–3.12`).
 - **Documentation (EN / RU)**: https://eminsk.github.io/pyfasm64.html
-- **Version**: v2.3.7 (PyPI, Debian PPA `python3-pyfasm64`, Conda-Forge `pyfasm64`)
+- **Version**: v2.7.0 (PyPI, Debian PPA `python3-pyfasm64`, Conda `m_n_nik/pyfasm64`)
 - **GitHub**: https://github.com/eminsk/pyfasm
 - **Usage**:
   ```bash
-  pyfasm64 compile main.py -o app.exe -O --console --run
+  pyfasm64 compile ./my_app --profile compiled-python -o dist/app.exe
+  pyfasm64 compile main.py --profile pure-fasmg --run
   ```
 
 ---

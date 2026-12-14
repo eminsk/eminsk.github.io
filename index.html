@@ -100,14 +100,14 @@
             "@type": "SoftwareApplication",
             "position": 2,
             "name": "pyfasm64",
-            "alternateName": ["pyfasm", "Python Flat Assembler AOT Compiler"],
+            "alternateName": ["pyfasm", "Python Flat Assembler Dual-ABI AOT Compiler"],
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Windows, Linux, macOS",
-            "programmingLanguage": ["Python", "Assembly x86_64"],
+            "programmingLanguage": ["Python", "Assembly"],
             "codeRepository": "https://github.com/eminsk/pyfasm",
             "downloadUrl": "https://pypi.org/project/pyfasm64/",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-            "description": "Universal Native No-GIL (3.13t-3.16t) & PyPy to pure x86_64 FASM AOT Compiler. Translates Python AST into standalone PE+/ELF64/Mach-O binaries (~9KB) with zero VM overhead."
+            "description": "Dual-ABI Python-to-FASM Native AOT Compiler & Project Bundler (v2.7.0) with --profile compiled-python (customtkinter, numpy, pygame across 18 Python 3.8-3.16 / No-GIL / PyPy runtimes) and ~3 KB standalone pure-fasmg executables."
           },
           {
             "@type": "SoftwareApplication",
@@ -1380,46 +1380,46 @@ KivyAppHelper.pack_app(
         <div class="card-top">
           <div class="card-meta">
             <span class="cat-badge cat-compiler">Compilers & Systems</span>
-            <span class="card-version">v2.3.7 • PyPI, Conda & APT</span>
+            <span class="card-version">v2.7.0 • PyPI, Conda & APT</span>
             <span class="repo-star-badge" data-repo="pyfasm">⭐ <span class="star-num">1</span></span>
           </div>
           <h3 class="card-title"><a href="pyfasm64.html">pyfasm / pyfasm64</a></h3>
-          <div class="card-subtitle">Universal Python AST to x86_64 FASM AOT Compiler</div>
-          <p class="card-desc" data-en="Translates Python AST directly into self-contained standalone PE+ (.exe, .dll), ELF64, and Mach-O binaries (~9KB). Zero virtual machine, zero Python runtime overhead. True multi-threaded concurrency (CreateThread)."
-             data-ru="Транслирует AST Python напрямую в чистый ассемблер FASM x86_64 в автономные PE+ (.exe, .dll), ELF64 и Mach-O (~9КБ) без виртуальной машины и оверхеда Python. Настоящие No-GIL потоки ОС.">
-            Translates Python AST directly into self-contained standalone PE+ (.exe, .dll), ELF64, and Mach-O binaries (~9KB). Zero virtual machine, zero Python runtime overhead. True multi-threaded concurrency (CreateThread).
+          <div class="card-subtitle">Dual-ABI Python-to-FASM Native AOT Compiler &amp; Project Bundler</div>
+          <p class="card-desc" data-en="Compiles full Python apps &amp; libraries (customtkinter, numpy, pygame) via SSA/CFG IR + fasmg + C-ABI across 18 Python runtimes (compiled-python), or emits ~3 KB zero-runtime standalone executables up to 26x faster than CPython (pure-fasmg)."
+             data-ru="Компилирует проекты и библиотеки Python (customtkinter, numpy, pygame) через SSA/CFG IR + fasmg + C-ABI на 18 рантаймах Python (compiled-python) или собирает ~3 КБ автономные бинарники до 26x быстрее CPython (pure-fasmg).">
+            Compiles full Python apps &amp; libraries (<code>customtkinter</code>, <code>numpy</code>, <code>pygame</code>) via SSA/CFG IR + <code>fasmg</code> + C-ABI across 18 Python runtimes (<code>compiled-python</code>), or emits ~3 KB zero-runtime standalone executables up to 26x faster than CPython (<code>pure-fasmg</code>).
           </p>
           <ul class="feature-list">
-            <li data-en="Produces pure 9KB native binaries without Python DLL or interpreter"
-                data-ru="Генерирует нативные бинарники 9КБ без Python DLL и интерпретатора">Produces pure 9KB native binaries without Python DLL or interpreter</li>
-            <li data-en="Supports Python 3.8–3.16, Free-Threaded No-GIL (3.13t-3.16t) & PyPy"
-                data-ru="Поддержка Python 3.8–3.16, No-GIL (3.13t-3.16t) и PyPy">Supports Python 3.8–3.16, Free-Threaded No-GIL (3.13t-3.16t) & PyPy</li>
-            <li data-en="True hardware multi-core parallelism with lock-free atomic primitives"
-                data-ru="Истинная параллельность на ядрах CPU с атомарными lock-free примитивами">True hardware multi-core parallelism with lock-free atomic primitives</li>
-            <li data-en="Pygame 2D Rect tracking, Tkinter/PyQt/Flet UI, FastAPI &amp; FasmExporter"
-                data-ru="Pygame 2D (Rect), Tkinter/PyQt/Flet UI, FastAPI HTTP и экспорт через FasmExporter">Pygame 2D Rect tracking, Tkinter/PyQt/Flet UI, FastAPI &amp; FasmExporter</li>
+            <li data-en="Dual-ABI IR: --profile compiled-python (sys.meta_path, zero site-packages .py in _runtime) &amp; 3 KB pure-fasmg"
+                data-ru="Dual-ABI IR: --profile compiled-python (sys.meta_path, без .py в _runtime) и 3 КБ pure-fasmg">Dual-ABI IR: <code>--profile compiled-python</code> (<code>sys.meta_path</code>, zero <code>.py</code> in <code>_runtime</code>) &amp; 3 KB <code>pure-fasmg</code></li>
+            <li data-en="18/18 verified on Win64: CPython 3.8–3.16, No-GIL 3.13t–3.16t &amp; PyPy 3.8–3.12"
+                data-ru="18/18 проверено на Win64: CPython 3.8–3.16, No-GIL 3.13t–3.16t и PyPy 3.8–3.12">18/18 verified on Win64: CPython 3.8–3.16, No-GIL 3.13t–3.16t &amp; PyPy 3.8–3.12</li>
+            <li data-en="PE64 .pdata/.xdata SEH unwind + persistent shard .obj cache (3.56x faster NumPy rebuilds)"
+                data-ru="PE64 .pdata/.xdata SEH unwind + персистентный кэш .obj-шардов (ускорение пересборки NumPy в 3.56x)">PE64 <code>.pdata</code>/<code>.xdata</code> SEH unwind + persistent shard <code>.obj</code> cache (3.56x faster NumPy rebuilds)</li>
+            <li data-en="Win64 PE64, Linux ELF64 x64/ARM64, macOS Intel &amp; Apple Silicon (.app + codesign) + --callback-policy"
+                data-ru="Win64 PE64, Linux ELF64 x64/ARM64, macOS Intel и Apple Silicon (.app + codesign) + --callback-policy">Win64 PE64, Linux ELF64 x64/ARM64, macOS Intel &amp; Apple Silicon (<code>.app</code>) + <code>--callback-policy</code></li>
           </ul>
 
           <div class="install-box">
             <div class="install-tabs">
-              <button class="install-tab active" onclick="switchInstall(this, 'pip install pyfasm64')">pip</button>
-              <button class="install-tab" onclick="switchInstall(this, 'uv add pyfasm64')">uv</button>
-              <button class="install-tab" onclick="switchInstall(this, 'conda install -c conda-forge pyfasm64')">conda</button>
+              <button class="install-tab active" onclick="switchInstall(this, 'uv add pyfasm64')">uv</button>
+              <button class="install-tab" onclick="switchInstall(this, 'pip install pyfasm64')">pip</button>
+              <button class="install-tab" onclick="switchInstall(this, 'conda install -c m_n_nik pyfasm64')">conda</button>
               <button class="install-tab" onclick="switchInstall(this, 'sudo apt install python3-pyfasm64')">apt</button>
             </div>
             <div class="install-cmd-wrap">
-              <code class="install-cmd">pip install pyfasm64</code>
+              <code class="install-cmd">uv add pyfasm64</code>
               <button class="copy-btn" onclick="copyCmd(this)" title="Copy Command">📋</button>
             </div>
           </div>
 
           <details class="code-details">
             <summary data-i18n="show_code">Show Code Example</summary>
-            <pre><code># CLI Compilation to standalone native binary
-pyfasm64 compile main.py -o app.exe -O --console --run
+            <pre><code># Full project with libraries compiled natively
+pyfasm64 compile ./my_app --profile compiled-python -o dist/app.exe
 
-# Export standalone FASM assembly project with headers &amp; build scripts
-pyfasm64 compile main.py --export-fasm ./fasm_src</code></pre>
+# Zero-runtime 3 KB executable (Win64 / Linux / macOS)
+pyfasm64 compile main.py --profile pure-fasmg --run</code></pre>
           </details>
         </div>
 

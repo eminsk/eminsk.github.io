@@ -54,17 +54,16 @@ Author Profile:
 ---
 
 ### 2. pyfasm / pyfasm64
-- **Primary Package Name**: `pyfasm64` v2.3.7 on PyPI, Conda-Forge & Debian PPA (`python3-pyfasm64`)
+- **Primary Package Name**: `pyfasm64` v2.7.0 on PyPI, Conda (`m_n_nik/pyfasm64`) & Debian PPA (`python3-pyfasm64`)
 - **Documentation (EN / RU)**: https://eminsk.github.io/pyfasm64.html
 - **GitHub**: https://github.com/eminsk/pyfasm
-- **Architecture**: Direct Python AST to Flat Assembler (FASM) x86_64 AOT Compiler.
+- **Architecture**: Dual-ABI Slotted SSA/CFG IR + `fasmg` / `AArch64Backend` + CPython/PyPy/No-GIL C-ABI (`--profile compiled-python`), standalone zero-runtime x64 (`--profile pure-fasmg`), and legacy FASM 1.73 (`--profile pure` + `--callback-policy`).
 - **Key Technical Capabilities**:
-  1. Translates Python Abstract Syntax Tree (AST) directly into pure x86_64 assembly code.
-  2. Compiles to native standalone PE+ (`.exe`, `.dll` on Windows), ELF64 (Linux), and Mach-O (macOS) binaries measuring only ~9 KB.
-  3. Completely eliminates Python runtime, bytecode interpreter, and virtual machine overhead.
-  4. Supports Python 3.8 through 3.16, Free-Threaded No-GIL (3.13t-3.16t), and PyPy (3.8-3.12).
-  5. Multi-threaded native concurrency via `CreateThread`, Pygame 2D Rect tracking, Tkinter/PyQt/Flet UI, and FastAPI Winsock2 runtime.
-  6. `FasmExporter` standalone FASM directory export (NTFS-clean on Windows and dynamic case-folding on Linux/macOS).
+  1. Compiles Python apps and pure-Python `site-packages` into machine code loaded in-process via `sys.meta_path` (`_runtime` keeps zero package `.py` sources), while collecting `.pyd`/`.so` extensions, DLLs, and assets (`customtkinter 6.0.0`, `numpy 2.5.5`, `pygame 2.6.1`).
+  2. Verified by native Win64 execution across all 18 Python runtimes: `CPython 3.8–3.16`, Free-Threaded `No-GIL 3.13t–3.16t`, and `PyPy 3.8–3.12`.
+  3. `--profile pure-fasmg` emits ~3 KB standalone PE64 / ELF64 / Mach-O64 executables up to ~26.1x faster than CPython 3.15.2 (`4.00 ms` startup, exact Python `//`/`%`, `INT64_MIN // -1` traps, IEEE-754 `NaN`/`inf`/`-0.0`, function-scoped arena reset).
+  4. Win64 PE64 `.pdata`/`.xdata` SEH unwind tables + library-first persistent COFF64 `.obj` shard cache (`PYFASM_OBJ_CACHE`, ~3.56x faster warm NumPy rebuilds).
+  5. Cross-OS targets: Win64 PE64, Linux ELF64 (x64 & ARM64), macOS Mach-O64, Apple Silicon 16KB `macos-arm64` (`LC_CODE_SIGNATURE` + `.app`), Universal Fat `0xCAFEBABE`, DWARF-4, and `PyObject_RichCompare` `NaN` parity.
 
 ---
 
