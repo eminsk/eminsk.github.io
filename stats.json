@@ -31,7 +31,7 @@
     "parser_avito": 0,
     "ppa": 0,
     "pyapk": 0,
-    "pyfasm": 1,
+    "pyfasm": 0,
     "rich": 0,
     "sqlfluff": 0,
     "staged-recipes": 0,
@@ -44,5 +44,5 @@
     "yfinance-ta-patterns-feedstock": 0
   },
   "repos": 42,
-  "stars": 46
+  "stars": 45
 }
