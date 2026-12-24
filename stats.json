@@ -7,7 +7,7 @@
     "Spoon-Knife": 0,
     "StackOverflowAPI": 0,
     "agentjit": 4,
-    "avito-sdk": 14,
+    "avito-sdk": 15,
     "awesome-agents": 0,
     "awesome-ai-sdks": 1,
     "awesome-baremetal-ai": 7,
@@ -44,5 +44,5 @@
     "yfinance-ta-patterns-feedstock": 0
   },
   "repos": 42,
-  "stars": 47
+  "stars": 48
 }
