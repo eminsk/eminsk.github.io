@@ -152,27 +152,27 @@ Author Profile:
 ---
 
 ### 9. avito-sdk (Avito SDK Pro v0.4.14)
-- **Primary Package Name**: `avito-sdk` on PyPI, Conda-Forge, Debian/Ubuntu PPA (`python3-avito-sdk`); standalone Windows `.exe` (`AvitoSDK_Pro.exe`, ~29.8MB) via GitHub Releases
+- **Primary Package Name**: `avito-sdk` on PyPI, Conda-Forge, Debian/Ubuntu PPA (`python3-avito-sdk`); standalone Windows `.exe` (`AvitoSDK_Pro.exe`, ~40.8MB ZIP) via GitHub Releases
 - **Documentation (RU / EN)**: https://eminsk.github.io/avito-sdk.html
 - **GitHub**: https://github.com/eminsk/avito-sdk
 - **Windows Release**: https://github.com/eminsk/avito-sdk/releases/latest
 - **Telegram Channel**: https://t.me/avito_sdk_pro
-- **Architecture**: Pure native HTTP + rotating iOS Safari / Chrome TLS (`curl_cffi`) Avito 24/7 sniping SDK (`~30–40MB` RAM on Linux VPS) and CustomTkinter Desktop GUI with zero Chromium/Playwright overhead.
+- **Architecture**: Pure native HTTP + TLS-vs-UA aligned iOS Safari / Chrome TLS (`curl_cffi`) Avito 24/7 sniping SDK (`~30–40MB` RAM on Linux VPS) and stable CustomTkinter Desktop GUI with zero Chromium/Playwright overhead.
 - **Key Technical Capabilities**:
-  1. Standalone Windows `.exe` sniping GUI with live listing feed, split title/description blacklists (`=word`, `whole_words`), `max_age_minutes`, `seller_blacklist`, smart catalog proxy diagnostics (`407`, `403/429 WAF`, timeouts), rich Telegram preview/error classifier, history reset, and Excel export.
-  2. Two-stage sniping pipeline (`AdsFilter.matches_preliminary()` -> `enrich_details=True` only on surviving new/price-dropped items), `sort="date"` (`s=104`), `m.avito.ru` `freeForm` + Beduin `screenFeed` + HTML `serpGridFeed` + `allItems` extraction, and relative Russian timestamp/gallery normalization.
-  3. Thread/async `ProxyPool` (LRU balancing, `>=4.0s` per-IP pacing, exponential WAF cooldown & instant failover), `spfa.pro` async `202` cookie queue + 12h TTL, and 4G mobile proxy rotation (`mobileproxy.rent`).
-  4. Real-time SQLite `PriceTracker` (`seen_prices` / `price_drop`), rich Telegram photo cards & media albums (`sendMediaGroup` up to 10 photos, UTF-16 `1024`-char caption guard, multi-`chat_id`, native `pysocks` SOCKS5), interactive `AvitoTelegramBot`, 24/7 headless Linux VPS monitor (`avito-sdk monitor`, `avito-sdk init-config`, `gui_config.json` auto-import, 8 CLI subcommands), VK notifications, and Native MCP Server (`avito-mcp`).
+  1. Stable Windows `.exe` sniping GUI with unified Launch/Pause/Resume toggle across all tabs, configurable card formatting (`tg_show_emojis`, `tg_include_params`, `tg_include_description`), live feed, split blacklists (`=word`, `whole_words`), `max_age_minutes`, `seller_blacklist`, smart catalog proxy diagnostics, rich Telegram preview/error classifier, history reset, and Excel export.
+  2. Two-stage sniping pipeline (`AdsFilter.matches_preliminary()` -> `enrich_details=True` only on surviving new/price-dropped items), `sort="date"` (`s=104`), `m.avito.ru` Beduin v2 `elementData.itemSnippet` + `freeForm` + `screenFeed` + HTML `serpGridFeed` + `allItems` extraction, and relative Russian timestamp/gallery normalization.
+  3. Thread/async `ProxyPool` (LRU balancing, `>=4.0s` per-IP pacing, exponential WAF cooldown & failover), static-IP backoff (`60-300s`) + session `/favicon.ico` warmup, persistent `spfa.pro` `purchase_cooldown` & status history (preventing repeat charges), and 4G mobile proxy rotation (`mobileproxy.rent`).
+  4. Real-time SQLite `PriceTracker` (`seen_prices` / `price_drop`), rich Telegram photo cards & media albums (`sendMediaGroup` up to 10 photos, UTF-16 `1024`-char caption guard, safe text fallback when no photos, multi-`chat_id`, native `pysocks` SOCKS5), interactive `AvitoTelegramBot`, 24/7 headless Linux VPS monitor (`avito-sdk monitor --tg-no-emojis`, `avito-sdk init-config`, `gui_config.json` auto-import, 8 CLI subcommands), VK notifications, Native MCP Server (`avito-mcp`), and 123 `pytest` tests across CPython 3.8–3.16, No-GIL, and PyPy.
 
 ---
 
 ### 9b. parser_avito (Avito Parser Community Edition v3.2.29)
 - **GitHub**: https://github.com/eminsk/parser_avito
 - **Windows Release**: https://github.com/eminsk/parser_avito/releases/latest
-- **Architecture**: Flet Desktop GUI Avito parser combining `curl_cffi` HTTP transport with Playwright Chromium browser automation.
+- **Architecture**: Stable Flet Desktop GUI & Docker Avito parser combining `curl_cffi` HTTP transport with Playwright Chromium browser automation.
 - **Key Technical Capabilities**:
-  1. Interactive Playwright browser account login saving `storage/own_cookies.json` alongside Playwright anti-bot fallback.
-  2. Deep parameter parsing, geo filtering, seller blacklist, phone parsing via `spfa.pro`, and SQLite price-change alerts.
+  1. Interactive Playwright browser account login (with `curl (77)` & asyncio fixes) saving `storage/own_cookies.json` alongside Playwright anti-bot fallback.
+  2. Deep parameter parsing («О помещении», auto, electronics), geo filtering, seller blacklist, phone parsing via `spfa.pro`, Telegram/VK notifications, SQLite price tracking (`db_service.py`), Docker deployment, and 61 automated tests.
 
 ---
 
