@@ -10,7 +10,7 @@
     "avito-sdk": 16,
     "awesome-agents": 0,
     "awesome-ai-sdks": 1,
-    "awesome-baremetal-ai": 7,
+    "awesome-baremetal-ai": 8,
     "awesome-c": 0,
     "awesome-mcp-servers": 0,
     "awesome-mcp-servers-list": 1,
@@ -18,7 +18,7 @@
     "awesome-simd": 0,
     "awesome-vector-search": 0,
     "eminsk": 0,
-    "eminsk.github.io": 0,
+    "eminsk.github.io": 1,
     "fasm-modern-sdk": 0,
     "flet": 0,
     "gpt4free": 0,
@@ -44,5 +44,5 @@
     "yfinance-ta-patterns-feedstock": 0
   },
   "repos": 42,
-  "stars": 49
+  "stars": 51
 }
