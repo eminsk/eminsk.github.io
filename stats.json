@@ -10,7 +10,7 @@
     "avito-sdk": 16,
     "awesome-agents": 0,
     "awesome-ai-sdks": 1,
-    "awesome-baremetal-ai": 8,
+    "awesome-baremetal-ai": 9,
     "awesome-c": 0,
     "awesome-mcp-servers": 0,
     "awesome-mcp-servers-list": 1,
@@ -44,5 +44,5 @@
     "yfinance-ta-patterns-feedstock": 0
   },
   "repos": 42,
-  "stars": 51
+  "stars": 52
 }
